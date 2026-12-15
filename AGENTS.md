@@ -1,7 +1,7 @@
 # Agents
 
 <!-- kiorex-handoff:begin -->
-## Kiorex and Kiorly: read the workspace handoff first
+## Kiorly and Kiorly: read the workspace handoff first
 - Start with `_docs/LLM_HANDOFF.md` in the workspace repo `mshall/kiorex-workspace` (canonical handoff), then its `AGENT_ONBOARDING_PROMPT.md`, and the engine, event and flow registries in `platform/traceability/`.
 - This repo: Kiorly staff app (`com.kiorly.app`). `npm test` (jest), `npm run typecheck`, `npm start` (Expo 8081).
 - Rules: no deploy, no real credentials or PHI, providers stay mock, never touch Dr Ahmed's live data, additive migrations, evidence labels only (BUILT, FIXTURE_TESTED, DEPLOYED, UNVERIFIED...), fetch and rebase before pushing, never force-push.

@@ -30,7 +30,7 @@ flowchart LR
   V --> M[Medicines, samples, abort<br/>existing round screen]
 ```
 
-**Server side (landed 4 Dec, not deployed):** Clinic `cfd45788` / kiorex `80921c77` (bootstrap module `clinic.field`, `org.packs`, flags map; physio plans list; visit photos; Idempotency-Key, `expectedRev` and `recordedAt` on vitals, record and sign) and Dental `e51917b` (`GET /v1/patients/:ref/perio`).
+**Server side (landed 4 Dec, not deployed):** Clinic `cfd45788` / kiorly `80921c77` (bootstrap module `clinic.field`, `org.packs`, flags map; physio plans list; visit photos; Idempotency-Key, `expectedRev` and `recordedAt` on vitals, record and sign) and Dental `e51917b` (`GET /v1/patients/:ref/perio`).
 - A server that sends the flags map decides `clinic.field` alone (by role and profession). The edition and pack fallback applies only to older servers.
 - Parts hide on 404, and on 403 `FIELD_SCOPE_REQUIRED` or `PHYSIO_PACK_REQUIRED`.
 - A queued note is guarded by the record `rev`. The server also refuses a stale `expectedRev` with 409 `RECORD_CHANGED`; a second device's sign-off gets 409 `VISIT_RECORD_LOCKED`.
