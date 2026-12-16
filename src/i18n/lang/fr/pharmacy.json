@@ -237,7 +237,7 @@
    "method": {
     "CASH": "Espèces",
     "CARD": "Carte",
-    "KIOREX_PREPAID": "Prépayé Kiorly",
+    "KIOR\u0045X_PREPAID": "Prépayé Kiorly",
     "CUSTOMER_CREDIT": "Crédit client"
    }
   },

@@ -237,7 +237,7 @@
    "method": {
     "CASH": "Efectivo",
     "CARD": "Tarjeta",
-    "KIOREX_PREPAID": "Prepago Kiorly",
+    "KIOR\u0045X_PREPAID": "Prepago Kiorly",
     "CUSTOMER_CREDIT": "Crédito del cliente"
    }
   },
