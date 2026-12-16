@@ -1,0 +1,327 @@
+{
+ "lite": {
+  "benefit": {
+   "clinic": {
+    "field": {
+     "default": "Gestione toda la jornada de visitas a domicilio desde su teléfono, incluso sin señal."
+    }
+   },
+   "dental": {
+    "register": {
+     "default": "Registre a los nuevos pacientes en recepción desde su teléfono."
+    },
+    "forms": {
+     "default": "Apruebe los borradores de formularios de consentimiento desde su teléfono."
+    }
+   }
+  }
+ },
+ "signIn": {
+  "choosePractice": "Elegir el consultorio",
+  "choosePracticeHint": "Su Kiorly Passport está invitado a más de un consultorio. Elija en cuál desea iniciar sesión ahora."
+ },
+ "tiles": {
+  "clinic": {
+   "field": {
+    "title": "Visitas de campo",
+    "desc": "Visitas a domicilio de hoy: signos vitales, notas, fotos, SOS"
+   }
+  },
+  "dental": {
+   "register": {
+    "title": "Registrar paciente",
+    "desc": "Agregar un paciente nuevo en recepción"
+   },
+   "forms": {
+    "title": "Formularios de consentimiento",
+    "desc": "Aprobar borradores de formularios"
+   }
+  }
+ },
+ "wcStaff": {
+  "ph": {
+   "stock": "Niveles de existencias",
+   "stockHint": "Todos los artículos disponibles en esta sucursal",
+   "search": "Buscar por nombre",
+   "lowOnly": "Solo existencias bajas",
+   "stockEmpty": "Sin coincidencias",
+   "stockEmptyHint": "Pruebe con otro nombre o desactive Solo existencias bajas.",
+   "stockCount_one": "{{count}} artículo",
+   "stockCount": "{{count}} artículos",
+   "stockCount_many": "{{count}} de artículos",
+   "stockCount_other": "{{count}} artículos",
+   "sellable": "Vendible",
+   "blocked": "Bloqueado",
+   "low": "Bajo",
+   "out": "Agotado",
+   "approvals": "Pedidos por aprobar",
+   "approvalsHint": "Órdenes de compra en borrador a la espera de aprobación",
+   "noDrafts": "No hay pedidos en borrador",
+   "noDraftsHint": "Las órdenes de compra en borrador aparecen aquí hasta que se envían.",
+   "approval": {
+    "notRequired": "No requiere aprobación",
+    "ready": "Aprobado",
+    "needs_one": "Falta {{count}} aprobación",
+    "needs": "Faltan {{count}} aprobaciones",
+    "needs_many": "Faltan {{count}} de aprobaciones",
+    "needs_other": "Faltan {{count}} aprobaciones"
+   },
+   "supplier": "Proveedor",
+   "total": "Total",
+   "lines": "Líneas",
+   "votes": "Aprobaciones",
+   "approve": "Aprobar",
+   "approved": "Su aprobación quedó registrada",
+   "noPolicy": "Esta farmacia no requiere aprobación. Los pedidos se envían desde la web.",
+   "approveNotAllowed": "Su rol no permite aprobar órdenes de compra.",
+   "purchasingOff": "Las compras no forman parte del plan de esta farmacia.",
+   "err": {
+    "REQUESTER_CANNOT_APPROVE": "La persona que creó un pedido no puede aprobarlo.",
+    "ALREADY_APPROVED": "Ya aprobó este pedido.",
+    "PO_NOT_DRAFT": "Este pedido ya no es un borrador.",
+    "PO_APPROVAL_REQUIRED": "Este pedido necesita más aprobaciones antes de poder enviarse."
+   }
+  },
+  "dental": {
+   "register": "Registrar paciente",
+   "reg": {
+    "name": "Nombre completo",
+    "dob": "Fecha de nacimiento",
+    "phone": "Número de teléfono",
+    "ref": "Número de paciente",
+    "language": "Idioma preferido",
+    "alerts": "Alertas médicas",
+    "allergies": "Alergias (separadas por comas)",
+    "anticoagulant": "Toma anticoagulantes",
+    "optIn": "Acepta recibir recordatorios por mensaje",
+    "save": "Registrar",
+    "err": {
+     "ref": "Use letras, dígitos y guiones (de 2 a 64).",
+     "name": "Escriba el nombre completo.",
+     "dob": "Escriba la fecha con el formato AAAA-MM-DD.",
+     "dobFuture": "La fecha de nacimiento es futura.",
+     "phone": "Escriba un número de teléfono válido."
+    }
+   },
+   "err": {
+    "PRICE_MISSING": "Un procedimiento no tiene precio en el arancel de tarifas. Defínalo primero en la web.",
+    "ITEM_CANCELLED": "Un elemento seleccionado fue cancelado.",
+    "VERSION_CONFLICT": "Otra persona modificó estos datos. Deslice hacia abajo para actualizar e intente de nuevo.",
+    "SIGNED_IMMUTABLE": "Un formulario aprobado no se puede modificar.",
+    "FORBIDDEN": "Su rol no permite realizar esta acción.",
+    "DUPLICATE": "Ya existe un paciente con este número.",
+    "ALREADY_EXISTS": "Esto ya existe.",
+    "NOT_FOUND": "No se encontró. Deslice hacia abajo para actualizar."
+   },
+   "newInvoice": "Nueva factura",
+   "draftInvoice_one": "Factura en borrador ({{count}} elemento)",
+   "draftInvoice": "Factura en borrador ({{count}} elementos)",
+   "draftInvoice_many": "Factura en borrador ({{count}} de elementos)",
+   "draftInvoice_other": "Factura en borrador ({{count}} elementos)",
+   "drafted": "Factura en borrador creada",
+   "nothingToBill": "No queda nada por facturar en los planes de este paciente",
+   "pricesFromServer": "Los precios provienen del arancel de tarifas del consultorio.",
+   "issue": "Emitir",
+   "issueTitle": "¿Emitir la factura {{number}}?",
+   "issueBody": "Al emitirla se registra el importe pendiente. Después no se puede modificar, solo anular desde la web.",
+   "issued": "Factura emitida",
+   "forms": "Formularios de consentimiento",
+   "formsEmpty": "Aún no hay formularios",
+   "formsReadOnly": "Solo un revisor legal puede aprobar formularios. Usted puede ver su estado.",
+   "tapToApprove": "Toque para aprobar",
+   "formState": {
+    "DRAFT": "Borrador",
+    "APPROVED": "Aprobado",
+    "RETIRED": "Retirado"
+   },
+   "formKind": {
+    "GENERAL_TREATMENT": "Tratamiento general",
+    "PROCEDURE": "Procedimiento",
+    "ANAESTHESIA": "Anestesia",
+    "EXTRACTION_SURGERY": "Extracción y cirugía",
+    "IMPLANT": "Implante",
+    "ORTHODONTIC": "Ortodoncia",
+    "IMAGING": "Diagnóstico por imagen",
+    "PHOTO_USE": "Uso de fotografías",
+    "DATA_PROCESSING": "Tratamiento de datos",
+    "TREATMENT_PLAN": "Plan de tratamiento"
+   },
+   "approveTitle": "¿Aprobar este formulario?",
+   "approveBody": "Los pacientes firmarán esta versión a partir de ahora. La versión aprobada anterior del mismo tipo se retira.",
+   "approve": "Aprobar",
+   "approved": "Formulario aprobado",
+   "legalRef": "Referencia de la revisión legal",
+   "legalRefHint": "De 3 a 120 caracteres, tal como figuran en la revisión."
+  },
+  "perio": {
+   "noneHint": "Inicie una ficha periodontal para registrar los seis sitios de cada diente.",
+   "start": "Iniciar ficha periodontal",
+   "newExam": "Iniciar un nuevo examen periodontal",
+   "plaque": "Placa",
+   "plaqueShort": "Placa",
+   "meanCal": "Nivel de inserción medio",
+   "gridHint": "Toque un diente para registrar sus seis sitios. El número indica la bolsa más profunda.",
+   "toothA11y": "Diente {{tooth}}, {{name}}: {{n}} de 6 sitios, más profundo {{max}} mm",
+   "sign": "Firmar la ficha periodontal",
+   "signTitle": "¿Firmar la ficha periodontal?",
+   "signBody": "Una ficha firmada no se puede modificar. Un examen posterior crea una nueva versión.",
+   "facial": "Lado de la mejilla",
+   "palatal": "Lado del paladar",
+   "lingual": "Lado de la lengua",
+   "pd": "Profundidad",
+   "rec": "Recesión",
+   "bop": "Sangrado",
+   "mobility": "Movilidad",
+   "furcation": "Furcación",
+   "implant": "Implante",
+   "invalid": "Algunos valores están fuera de rango (profundidad de 0 a 15 mm, recesión de -10 a 15 mm).",
+   "saveNext": "Guardar, siguiente {{tooth}}",
+   "readOnly": "Esta ficha está firmada. Se muestra solo de lectura.",
+   "voiceLater": "La entrada por voz llegará con el servicio de dictado compartido.",
+   "compareTitle": "Cambios desde la versión {{n}} del examen",
+   "worse_one": "{{count}} sitio ha empeorado",
+   "worse": "{{count}} sitios han empeorado",
+   "worse_many": "{{count}} de sitios han empeorado",
+   "worse_other": "{{count}} sitios han empeorado",
+   "better_one": "{{count}} sitio ha mejorado",
+   "better": "{{count}} sitios han mejorado",
+   "better_many": "{{count}} de sitios han mejorado",
+   "better_other": "{{count}} sitios han mejorado",
+   "changedTeeth_one": "{{count}} diente cambió",
+   "changedTeeth": "{{count}} dientes cambiaron",
+   "changedTeeth_many": "{{count}} de dientes cambiaron",
+   "changedTeeth_other": "{{count}} dientes cambiaron",
+   "noChange": "Ningún sitio cambió más allá del límite del consultorio.",
+   "compareNone": "No hay un examen periodontal firmado anterior con el que comparar.",
+   "compareLater": "La comparación con el último examen requiere un servidor Dental más reciente.",
+   "trendTitle": "Profundidad en los últimos {{n}} exámenes",
+   "trendA11y": "Sitio {{site}}, profundidades {{values}} milímetros",
+   "worse2": "Empeoró 2 mm o más",
+   "barWorse": "Sitio {{site}}, empeoró {{mm}} mm",
+   "barBetter": "Sitio {{site}}, mejoró {{mm}} mm"
+  },
+  "field": {
+   "title": {
+    "nurse": "Visitas de enfermería a domicilio",
+    "physio": "Visitas de fisioterapia a domicilio",
+    "both": "Visitas de campo"
+   },
+   "open": "Por hacer",
+   "done": "Hecho",
+   "noVisits": "Hoy no hay visitas a domicilio",
+   "noVisitsHint": "Las visitas que le asignen para hoy aparecen aquí en orden.",
+   "waiting_one": "{{count}} cambio en espera de sincronizar",
+   "waiting": "{{count}} cambios en espera de sincronizar",
+   "waiting_many": "{{count}} de cambios en espera de sincronizar",
+   "waiting_other": "{{count}} cambios en espera de sincronizar",
+   "offlineQueued": "Está sin conexión. Los signos vitales, las notas y las firmas se guardan en este teléfono y se envían cuando vuelva a tener conexión.",
+   "offlineBlocked": "Está sin conexión. Guardar datos de campo requiere conexión para este establecimiento.",
+   "step": {
+    "travel": "Traslado",
+    "arrive": "Llegada",
+    "vitals": "Signos vitales",
+    "record": "Nota",
+    "sign": "Firma",
+    "depart": "Finalizar",
+    "done": "Hecho"
+   },
+   "stepNow": "Siguiente paso: {{step}}",
+   "time": "Hora",
+   "address": "Dirección",
+   "finishNeedsSign": "Firme la nota de la visita antes de finalizarla.",
+   "vitals": "Signos vitales",
+   "vital": {
+    "systolic": "Sistólica",
+    "diastolic": "Diastólica",
+    "pulse": "Pulso",
+    "temperatureC": "Temperatura °C",
+    "spo2": "SpO2 %",
+    "respiratoryRate": "Respiraciones por min",
+    "glucoseMgDl": "Glucosa mg/dL",
+    "painScore": "Dolor 0-10"
+   },
+   "vitalsBad": "Revise: {{list}}",
+   "vitalsHint": "El servidor compara los valores con los límites del consultorio y avisa al médico cuando es necesario.",
+   "saveVitals": "Guardar signos vitales",
+   "vitalsSaved": "Signos vitales guardados",
+   "queued": "Guardado en este teléfono. Se enviará cuando tenga conexión.",
+   "note": "Nota clínica",
+   "noteLabel": "Lo que encontró e hizo (al menos 10 caracteres)",
+   "sign": "Firmar",
+   "signed": "Nota de la visita firmada",
+   "signedBadge": "Firmada",
+   "signQueued": "Firmada en este teléfono. Se enviará después de la nota.",
+   "signTitle": "¿Firmar la nota de la visita?",
+   "signBody": "Una nota firmada no se puede modificar.",
+   "signBodyOffline": "Está sin conexión. La nota y su firma se guardan en este teléfono y se envían en orden. Si el registro cambió mientras tanto, se le preguntará antes de sobrescribir nada.",
+   "onlineOnly": "Las notas requieren conexión para este establecimiento.",
+   "photos": "Fotos",
+   "photosHint": "Las fotos van directamente al registro del paciente. No se guarda nada en la galería del teléfono.",
+   "takePhoto": "Tomar foto",
+   "capture": "Capturar y subir",
+   "kindWound": "Herida",
+   "kindOther": "Otro",
+   "photoConsent": "El paciente aceptó esta foto",
+   "photoSaved": "Foto guardada en el registro",
+   "family": "Novedades para la familia",
+   "familyTo": "Se enviará a: {{names}}",
+   "familyNone": "Ningún familiar ha aceptado recibir novedades.",
+   "sendFamily": "Enviar novedades de la visita",
+   "familySent": "Novedades enviadas a la familia",
+   "hep": "Programa de ejercicios en casa",
+   "hepReady": "Programa listo para compartir",
+   "hepMissing": "Aún no hay un programa redactado (web)",
+   "hepShare": "Compartir",
+   "hepShared": "Programa compartido con el paciente",
+   "sosHold": "Mantenga pulsado para SOS",
+   "sosHint": "Mantenga pulsado durante un segundo aproximadamente para avisar a su contacto de seguridad.",
+   "sosCall": "Llamar a emergencias {{n}}",
+   "sosFailed": "El SOS no pudo comunicarse con el servidor. Se está llamando al número de emergencias.",
+   "physioNote": "Nota de la sesión",
+   "physio": {
+    "subjective": "Lo que refiere el paciente",
+    "intervention": "Tratamiento aplicado",
+    "response": "Respuesta al tratamiento",
+    "nextPlan": "Plan para la próxima sesión"
+   },
+   "physioSave": "Guardar nota de la sesión",
+   "physioSaved": "Nota de la sesión guardada",
+   "physioOnline": "Las notas de sesión requieren conexión (cada una usa una sesión prevista).",
+   "physioRemaining_one": "Guardado. Queda {{count}} sesión prevista.",
+   "physioRemaining": "Guardado. Quedan {{count}} sesiones previstas.",
+   "physioRemaining_many": "Guardado. Quedan {{count}} de sesiones previstas.",
+   "physioRemaining_other": "Guardado. Quedan {{count}} sesiones previstas.",
+   "overCap": "Esta sesión excede lo que autorizó la aseguradora. Continúe solo si el paciente aceptó pagarla.",
+   "overCapContinue": "Paga el paciente: continuar",
+   "more": "Medicamentos, muestras y seguridad",
+   "moreHint": "Dosis, muestras de laboratorio y suspensión de una visita insegura",
+   "discardClinicalConfirm": "Sí, descartar este registro clínico",
+   "discardClinicalBody_one": "Este es un registro clínico que no ha llegado al servidor. Descartarlo también elimina {{count}} firma en espera. Esta acción no se puede deshacer.",
+   "discardClinicalBody": "Este es un registro clínico que no ha llegado al servidor. Descartarlo también elimina {{count}} elementos en espera. Esta acción no se puede deshacer.",
+   "discardClinicalBody_many": "Este es un registro clínico que no ha llegado al servidor. Descartarlo también elimina {{count}} de elementos en espera. Esta acción no se puede deshacer.",
+   "discardClinicalBody_other": "Este es un registro clínico que no ha llegado al servidor. Descartarlo también elimina {{count}} elementos en espera. Esta acción no se puede deshacer.",
+   "err": {
+    "PHYSIO_PLAN_CLOSED": "Este plan está cerrado por alta.",
+    "PHYSIO_SESSIONS_EXHAUSTED": "Se usaron todas las sesiones previstas. Amplíe el plan en la web.",
+    "AUTHORISED_SESSIONS_EXCEEDED": "Excede las sesiones autorizadas por la aseguradora.",
+    "CONSENT_REQUIRED": "Registre el consentimiento del paciente antes de tomar una foto.",
+    "VISIT_RECORD_LOCKED": "Esta nota de visita ya fue firmada desde otro dispositivo.",
+    "RECORDED_AT_INVALID": "Esto se registró hace más de 72 horas y no se puede enviar. Vuelva a escribirlo.",
+    "FIELD_SCOPE_REQUIRED": "Las visitas de campo no forman parte de este establecimiento.",
+    "PHYSIO_PACK_REQUIRED": "La fisioterapia no está activada para este establecimiento.",
+    "OFFLINE": "Está sin conexión. Intente de nuevo cuando se conecte.",
+    "FEATURE_DISABLED": "Esta función está desactivada para su establecimiento.",
+    "SCOPE_NOT_ALLOWED": "Su profesión no permite registrar esto.",
+    "RECORD_SIGNED": "Este registro ya está firmado.",
+    "RECORD_CHANGED": "El registro cambió en el servidor. Revíselo antes de guardar de nuevo.",
+    "NO_FAMILY_CONSENT": "Ningún familiar ha aceptado recibir novedades.",
+    "NO_FAMILY_CONTACT": "No hay ningún contacto familiar.",
+    "NO_HOME_PROGRAMME": "No hay un programa de ejercicios para compartir.",
+    "OUTSIDE_COVERAGE": "Está fuera del área de la visita.",
+    "PHOTO_TOO_LARGE": "La foto es demasiado grande.",
+    "UPLOAD_QUARANTINED": "La foto no superó el análisis de seguridad.",
+    "NOT_AVAILABLE": "Aún no está disponible en este servidor."
+   }
+  }
+ }
+}

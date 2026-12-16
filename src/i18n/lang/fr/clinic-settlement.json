@@ -1,0 +1,66 @@
+{
+ "clinic": {
+  "settlement": {
+   "rate": {
+    "title": "Votre taux de commission",
+    "hint": "Kiorly fixe ce taux. Vous pouvez le consulter ici, mais pas le modifier. Chaque commande Kiorly conserve le taux en vigueur au moment de son enregistrement.",
+    "notSet": "Taux non défini",
+    "notSetHint": "Aucun taux n’est encore configuré : aucune commission Kiorly n’est donc facturée. Le service finance de Kiorly fixe le taux.",
+    "sourceOVERRIDE": "Taux propre convenu pour vous",
+    "sourceDEFAULT": "Taux par défaut",
+    "counselLabel": "Examen du flux de fonds par Kiorly",
+    "counsel": {
+     "NOT_REVIEWED": "Pas encore examiné",
+     "APPROVED_WITH_CONDITIONS": "Approuvé sous conditions",
+     "APPROVED": "Approuvé",
+     "REJECTED": "Non approuvé"
+    },
+    "rateDisclosure": "Information sur le taux",
+    "termsSummary": "Résumé des conditions de commission"
+   },
+   "percentOf": "{{pct}} des frais",
+   "flatPer": "{{amount}} par opération",
+   "min": "minimum",
+   "max": "maximum",
+   "stmt": {
+    "title": "Relevé de règlement",
+    "prev": "Mois précédent",
+    "next": "Mois suivant",
+    "notConnected": "Le relevé Kiorly n’est pas connecté dans cet environnement.",
+    "source": "Ce sont les mêmes chiffres que ceux que voit le service finance de Kiorly pour votre organisation.",
+    "bankOnly": "Les versements sont effectués uniquement par virement bancaire sur votre compte bancaire. Kiorly ne détient ni ne verse jamais d’espèces : toute commission sur un paiement en espèces est comptabilisée et déduite de votre prochain règlement.",
+    "reconciliation": "Rapprochement",
+    "recon": {
+     "MATCHED": "Rapproché",
+     "UNMATCHED": "Non rapproché",
+     "DISPUTED": "Contesté",
+     "NO_PAYOUT": "Aucun versement ce mois-ci"
+    },
+    "cOnline": "Encaissements en ligne",
+    "cCashAccrued": "Commission sur espèces comptabilisée",
+    "cCashNetted": "Commission sur espèces déduite",
+    "cCashOpen": "Commission sur espèces encore ouverte",
+    "cCashOnlyAccrued": "Dont espèces lors de la consultation : comptabilisée",
+    "cCashOnlyNetted": "Dont espèces lors de la consultation : déduite",
+    "cCashTransferAccrued": "Dont virement en espèces : comptabilisé",
+    "cCashTransferNetted": "Dont virement en espèces : déduit",
+    "cUnknownTender": "Consultations dont le mode de paiement n’a pas été indiqué (exception)",
+    "cDedCommission": "Déduction : commission",
+    "cDedFees": "Déduction : frais",
+    "cDedRefunds": "Déduction : remboursements",
+    "cDedChargebacks": "Déduction : rétrofacturations",
+    "cNet": "Net à verser",
+    "cPaid": "Payé par virement bancaire",
+    "payouts": "Versements",
+    "noPayouts": "Aucun versement ce mois-ci.",
+    "colDeducted": "Commission retenue"
+   }
+  },
+  "settlementPage": {
+   "title": "Commission Kiorly",
+   "intro": "Votre taux de commission et votre relevé de règlement. Kiorly les fixe ; vous pouvez les consulter ici, mais pas les modifier.",
+   "forbidden": "Les chiffres de commission sont visibles par le service finance et, si votre organisation l’autorise, par les administrateurs.",
+   "open": "Relevé de commission Kiorly"
+  }
+ }
+}

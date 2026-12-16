@@ -1,0 +1,163 @@
+{
+ "lab": {
+  "growth": {
+   "title": "Crecimiento",
+   "intro": "Comparta su propio enlace de Kiorly y su código QR, y vea cuántas reservas le traen. Solo recuentos.",
+   "readOnly": "Su rol puede ver y compartir los enlaces. Crear o pausar enlaces es tarea de propietarios y responsables.",
+   "profile": {
+    "title": "Su página de Kiorly",
+    "share": "Compartir",
+    "whatsapp": "WhatsApp",
+    "sms": "SMS",
+    "copy": "Copiar",
+    "qr": "Mostrar QR",
+    "copied": "Copiado",
+    "shareFailed": "No se pudo compartir. Copie el enlace en su lugar.",
+    "none": "Cree su primer enlace más abajo para obtener una página que pueda compartir."
+   },
+   "qr": {
+    "title": "Código QR",
+    "hint": "Imprímalo para su recepción o muéstrelo en el teléfono.",
+    "loading": "Cargando el código QR",
+    "forLink": "Código QR de {{name}}"
+   },
+   "links": {
+    "title": "Sus enlaces",
+    "create": "Nuevo enlace",
+    "createTitle": "Crear un enlace",
+    "label": "Nombre",
+    "labelHint": "Por ejemplo: recepción",
+    "channel": "¿Dónde lo usará?",
+    "save": "Crear",
+    "channelKind": {
+     "WHATSAPP_SHARE": "WhatsApp",
+     "QR_DESK": "QR para la recepción",
+     "SOCIAL": "Redes sociales",
+     "WEB_LINK": "Sitio web",
+     "QR_POSTER": "Cartel",
+     "SMS": "Mensaje SMS",
+     "EMAIL_SIG": "Correo electrónico",
+     "GOOGLE_PROFILE": "Perfil de Google"
+    },
+    "scope": {
+     "ORG": "Toda la organización",
+     "BRANCH": "Una sede",
+     "DESK": "recepción"
+    },
+    "empty": "Aún no hay enlaces.",
+    "emptyHint": "Cree uno para empezar a contar visitas y pedidos.",
+    "plan": "{{used}} de {{max}} enlaces activos en uso",
+    "visits": "Visitas",
+    "orders": "Reservas",
+    "completed": "Completadas",
+    "last30": "Últimos 30 días",
+    "active": "Activo",
+    "pausedBadge": "En pausa",
+    "pause": "Pausar enlace",
+    "resume": "Reanudar enlace",
+    "paused": "Enlace en pausa",
+    "resumed": "Enlace reanudado",
+    "created": "Enlace creado",
+    "limitReached": "Se alcanzó el límite de enlaces de su plan. Pause un enlace o consulte a Kiorly sobre un plan mayor.",
+    "needsOnline": "Se necesita conexión.",
+    "actionsTitle": "Enlace"
+   },
+   "perf": {
+    "title": "Últimos 30 días",
+    "none": "Aún no hay reservas desde Kiorly.",
+    "fromLinks": "Desde sus enlaces",
+    "fromKiorly": "Le encontraron en Kiorly",
+    "orders": "Reservas",
+    "completed": "Completadas",
+    "share": "El {{percent}} % de sus reservas de Kiorly llegó desde sus propios enlaces.",
+    "conversion": "De la visita a la reserva",
+    "pending": "Las reservas de sus enlaces aparecerán aquí cuando Kiorly envíe el origen de cada una.",
+    "note": "Solo recuentos. Sin nombres de clientes ni importes."
+   },
+   "recs": {
+    "title": "Sugerencias",
+    "CREATE_FIRST_LINK": "Cree su primer enlace y compártalo con sus clientes.",
+    "PRINT_COUNTER_CARD": "Imprima la tarjeta QR para su recepción.",
+    "BRANCH_NOT_LISTED_one": "{{count}} de sus sedes aún no figura en Kiorly. Conéctela desde el espacio de trabajo web.",
+    "BRANCH_NOT_LISTED": "{{count}} de sus sedes aún no figuran en Kiorly. Conéctelas desde el espacio de trabajo web.",
+    "BRANCH_NOT_LISTED_many": "{{count}} de sus sedes aún no figuran en Kiorly. Conéctelas desde el espacio de trabajo web.",
+    "BRANCH_NOT_LISTED_other": "{{count}} de sus sedes aún no figuran en Kiorly. Conéctelas desde el espacio de trabajo web.",
+    "LINKS_UNUSED_one": "{{count}} enlace no tuvo visitas. Compártalo de nuevo o páuselo.",
+    "LINKS_UNUSED": "{{count}} enlaces no tuvieron visitas. Compártalos de nuevo o páuselos.",
+    "LINKS_UNUSED_many": "{{count}} de enlaces no tuvieron visitas. Compártalos de nuevo o páuselos.",
+    "LINKS_UNUSED_other": "{{count}} enlaces no tuvieron visitas. Compártalos de nuevo o páuselos.",
+    "HIGH_REJECTION": "Alrededor del {{percent}} % de sus pedidos de Kiorly fueron rechazados o cancelados. Revise las existencias y el horario de atención en el espacio de trabajo web."
+   },
+   "statement": {
+    "title": "Estado de comisiones",
+    "none": "No hay ninguna comisión configurada."
+   },
+   "commission": {
+    "rate": {
+     "title": "Su tasa de comisión",
+     "hint": "Kiorly fija esta tasa. Puede verla aquí, pero no cambiarla. Cada pedido de Kiorly conserva la tasa vigente cuando se registró.",
+     "notSet": "Tasa no definida",
+     "notSetHint": "Aún no hay ninguna tasa configurada, por lo que no se cobra comisión de Kiorly. El área de finanzas de Kiorly fija la tasa.",
+     "sourceOVERRIDE": "Tasa propia acordada con usted",
+     "sourceDEFAULT": "Tasa predeterminada",
+     "counselLabel": "Revisión del flujo de fondos de Kiorly",
+     "counsel": {
+      "NOT_REVIEWED": "Aún no revisado",
+      "APPROVED_WITH_CONDITIONS": "Aprobado con condiciones",
+      "APPROVED": "Aprobado",
+      "REJECTED": "No aprobado"
+     },
+     "rateDisclosure": "Información sobre la tasa",
+     "termsSummary": "Resumen de las condiciones de la comisión"
+    },
+    "percentOf": "{{pct}} de la tarifa",
+    "flatPer": "{{amount}} por cobro",
+    "min": "mín.",
+    "max": "máx.",
+    "stmt": {
+     "title": "Estado de liquidación",
+     "prev": "Mes anterior",
+     "next": "Mes siguiente",
+     "notConnected": "El estado de cuenta de Kiorly no está conectado en este entorno.",
+     "source": "Son las mismas cifras que ve el área de finanzas de Kiorly para su organización.",
+     "bankOnly": "Los pagos se realizan únicamente por transferencia bancaria a su cuenta bancaria. Kiorly nunca retiene ni paga efectivo: toda comisión sobre un pago en efectivo se devenga y se compensa en su próxima liquidación.",
+     "reconciliation": "Conciliación",
+     "recon": {
+      "MATCHED": "Conciliado",
+      "UNMATCHED": "No conciliado",
+      "DISPUTED": "En disputa",
+      "NO_PAYOUT": "Sin pago en este mes"
+     },
+     "cOnline": "Cobros en línea",
+     "cCashAccrued": "Comisión en efectivo devengada",
+     "cCashNetted": "Comisión en efectivo compensada",
+     "cCashOpen": "Comisión en efectivo aún abierta",
+     "cCashOnlyAccrued": "De la cual, efectivo en la visita: devengada",
+     "cCashOnlyNetted": "De la cual, efectivo en la visita: compensada",
+     "cCashTransferAccrued": "De la cual, transferencia de efectivo: devengada",
+     "cCashTransferNetted": "De la cual, transferencia de efectivo: compensada",
+     "cUnknownTender": "Visitas sin método de pago informado (excepción)",
+     "cDedCommission": "Deducción: comisión",
+     "cDedFees": "Deducción: tarifas",
+     "cDedRefunds": "Deducción: reembolsos",
+     "cDedChargebacks": "Deducción: contracargos",
+     "cNet": "Neto a pagar",
+     "cPaid": "Pagado por transferencia bancaria",
+     "payouts": "Pagos",
+     "noPayouts": "Sin pago en este mes.",
+     "colDeducted": "Comisión retenida"
+    }
+   },
+   "notConnected": {
+    "title": "No conectado a Kiorly",
+    "body": "Conecte su cuenta a Kiorly desde el espacio de trabajo web para usar enlaces y códigos QR."
+   },
+   "notAllowed": "Su rol no tiene la pestaña Crecimiento.",
+   "web": {
+    "hint": "Los carteles, las tarjetas imprimibles y el espacio de trabajo completo están en la web.",
+    "open": "Abrir el espacio de trabajo web"
+   },
+   "offline": "Se muestra la última copia guardada."
+  }
+ }
+}

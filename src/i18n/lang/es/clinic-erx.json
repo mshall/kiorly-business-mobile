@@ -1,0 +1,47 @@
+{
+ "clinic": {
+  "erx": {
+   "title": "Receta electrónica",
+   "headline": {
+    "none": "No emitida de forma electrónica",
+    "active": "Activa",
+    "cancelled": "Cancelada",
+    "awaitingResign": "Modificada, firme de nuevo para volver a emitirla"
+   },
+   "sent": "Enviada a una farmacia o al historial del paciente",
+   "notSent": "No enviada fuera del consultorio",
+   "versions": "Versiones",
+   "version": "Versión {{n}}",
+   "status": {
+    "ISSUED": "Emitida",
+    "SUPERSEDED": "Reemplazada",
+    "CANCELLED": "Cancelada"
+   },
+   "issuedOn": "Emitida el {{d}}",
+   "cancelledOn": "Cancelada el {{d}}",
+   "cancel": "Cancelar la receta",
+   "cancelTitle": "¿Cancelar esta receta?",
+   "cancelBody": "Su código QR y su PDF dejarán de poder verificarse, y se avisa a la farmacia o al historial del paciente que ya la tenga. Indique el motivo (de 3 a 500 caracteres).",
+   "cancelWhy": "Motivo",
+   "cancelKeep": "Conservar la receta",
+   "cancelConfirm": "Cancelar la receta",
+   "cancelled": "Receta cancelada",
+   "reason": {
+    "ISSUED_IN_ERROR": "Emitida por error",
+    "CLINICAL_CHANGE": "Cambio clínico",
+    "PATIENT_REQUEST": "Solicitud del paciente",
+    "SAFETY": "Problema de seguridad",
+    "OTHER": "Otro"
+   },
+   "err": {
+    "offline": "No tiene conexión. Una cancelación nunca se guarda para más tarde: no se envió nada.",
+    "reasonRequired": "Se requiere un motivo de al menos 3 caracteres.",
+    "notAllowed": "Su rol no permite cancelar recetas.",
+    "notOwner": "Solo el médico que la prescribió o un supervisor puede cancelar esta receta.",
+    "alreadyCancelled": "Esta receta ya está cancelada o fue reemplazada. Actualice.",
+    "unknown": "No hubo respuesta del servidor. Es posible que la receta se haya cancelado o no. Actualice y compruebe antes de intentarlo de nuevo.",
+    "other": "No se pudo cancelar la receta."
+   }
+  }
+ }
+}

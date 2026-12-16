@@ -1,0 +1,62 @@
+{
+ "deskPay": {
+  "title": "Cobrar un pago",
+  "open": "Pago",
+  "noSubject": "Abra esta pantalla desde una reserva o una factura.",
+  "due": "Importe pendiente",
+  "online": "Pagar en línea",
+  "cash": "Efectivo en recepción",
+  "history": "Pago",
+  "full": "Importe total",
+  "deposit": "Anticipo",
+  "amountOptional": "Importe (déjelo vacío para el saldo completo)",
+  "createLink": "Crear enlace de pago y QR",
+  "linkReady": "Enlace de pago listo. Muestre el QR al paciente.",
+  "scan": "Pida al paciente que escanee este código para pagar {{amount}}.",
+  "qrA11y": "Código QR del enlace de pago",
+  "shareLink": "Enviar enlace",
+  "check": "Verificar estado",
+  "signedNote": "Solo se marca como pagado cuando la pasarela de pago lo confirma. Abrir el enlace no es un pago.",
+  "cashRadiology": "Registra la reserva como pagada en efectivo.",
+  "cashAmount": "Importe recibido en efectivo",
+  "recordCash": "Registrar efectivo",
+  "cashRecorded": "Efectivo registrado",
+  "none": "Aún no hay pagos en línea",
+  "state": {
+   "paid": "Pagado",
+   "refunded": "Reembolsado",
+   "pending": "Esperando al paciente",
+   "failed": "No pagado"
+  },
+  "purpose": {
+   "DEPOSIT": "Anticipo",
+   "FULL": "Pago completo",
+   "PARTIAL": "Pago parcial"
+  },
+  "refunded": "{{amount}} reembolsado",
+  "refundLine": "Reembolso de {{amount}}: {{status}}",
+  "refundState": {
+   "PENDING": "en curso",
+   "SUCCEEDED": "realizado",
+   "FAILED": "fallido"
+  },
+  "offline": "Sin conexión. Las acciones de pago nunca se guardan para más tarde: no se enviará nada.",
+  "err": {
+   "offline": "Sin conexión. No se envió nada.",
+   "unknown": "No hay respuesta del servidor. Verifique el estado del pago antes de intentarlo de nuevo.",
+   "forbidden": "Su rol no permite cobrar pagos.",
+   "generic": "No se pudo completar la operación. No se cobró nada.",
+   "FEATURE_DISABLED": "El pago en línea no está activado para su organización. Registre el pago en efectivo.",
+   "ONLINE_PAY_NOT_CONFIGURED": "El pago en línea aún no está configurado para su organización.",
+   "PAY_NOT_CONFIGURED": "El pago en línea aún no está configurado. No se cobró nada.",
+   "PAY_UNAVAILABLE": "El servicio de pago está ocupado. No se cobró nada; inténtelo de nuevo en unos instantes.",
+   "NOTHING_DUE": "No hay nada pendiente de pago.",
+   "OVERPAYMENT": "Ese importe supera el saldo pendiente.",
+   "REFUND_EXCEEDS_PAID": "El reembolso supera lo pagado.",
+   "REFUND_TOO_LARGE": "El reembolso supera lo pagado.",
+   "USE_KIORLY_PAY": "Los pagos en línea se hacen mediante el enlace de pago.",
+   "VERSION_CONFLICT": "La factura cambió. Actualice e inténtelo de nuevo.",
+   "MARKETPLACE_PAYMENT_NOT_ENABLED": "Esta reserva llegó a través de Kiorly. Cobre el pago en el centro (efectivo o terminal de tarjeta del centro)."
+  }
+ }
+}

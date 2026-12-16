@@ -30,7 +30,7 @@ describe("language control: ONE menu button (globe + code), never two pills", ()
     expect(ar.props.accessibilityLabel).toBe("العربية"); expect(en.props.accessibilityLabel).toBe("English");
     expect(ar.props.accessibilityRole).toBe("radio"); expect(en.props.accessibilityState).toMatchObject({ selected: true, checked: true });
     expect(ar.props.accessibilityState).toMatchObject({ selected: false, checked: false });
-    expect(LANGUAGES.map((l) => l.name)).toEqual(["العربية", "English"]);
+    expect(LANGUAGES.map((l) => l.name)).toEqual(["العربية", "English", "Français", "Español"]); expect(screen.queryByTestId("language-menu-fr")).toBeNull(); expect(screen.queryByTestId("language-menu-es")).toBeNull();
   });
   it("picking the other language switches i18n and closes the sheet", async () => {
     await wrap(<LanguageMenu />);

@@ -1,0 +1,143 @@
+{
+ "tiles": {
+  "dental": {
+   "chairs": {
+    "title": "Sillones de hoy",
+    "desc": "Sillones y pacientes con cita"
+   },
+   "odontogram": {
+    "title": "Odontograma",
+    "desc": "Esquema dental, solo lectura"
+   },
+   "sterilization": {
+    "title": "Control de paquetes",
+    "desc": "¿Es seguro usar este paquete de instrumentos?"
+   }
+  }
+ },
+ "dental": {
+  "unavailable": "El módulo dental no está activado para su cuenta.",
+  "chairs": {
+   "empty": "Ningún sillón tiene reservas hoy",
+   "chair": "Sillón",
+   "free": "Sin reservas",
+   "open": "Abrir el odontograma de {{name}}",
+   "a11y_one": "{{chair}}, {{count}} reserva",
+   "a11y": "{{chair}}, {{count}} reservas",
+   "a11y_many": "{{chair}}, {{count}} de reservas",
+   "a11y_other": "{{chair}}, {{count}} reservas"
+  },
+  "odontogram": {
+   "numbering": "Numeración dental",
+   "FDI": "Numeración FDI",
+   "UNIVERSAL": "Numeración universal",
+   "PALMER": "Notación de Palmer",
+   "needPatient": "Abra esta pantalla desde una reserva de sillón o desde la página de un paciente.",
+   "readOnly": "Solo lectura. El registro se hace en la aplicación web.",
+   "version": "Versión del odontograma {{n}}",
+   "signed": "Firmado",
+   "unsigned": "Sin firmar",
+   "empty": "No hay hallazgos registrados",
+   "select": "Seleccione un diente para ver sus hallazgos",
+   "noFindings": "No hay hallazgos en este diente",
+   "upper": "Superior",
+   "lower": "Inferior",
+   "permanentTeeth": "Dientes permanentes",
+   "primaryTeeth": "Dientes temporales",
+   "tooth": "Diente {{code}}, {{name}}",
+   "findings": "Hallazgos",
+   "surfaces": "Superficies",
+   "otherFinding": "Otro hallazgo"
+  },
+  "toothName": {
+   "permanent": "{{arch}} {{side}} {{name}}",
+   "primary": "{{arch}} {{side}} {{name}}",
+   "arch": {
+    "UPPER": "Superior",
+    "LOWER": "Inferior"
+   },
+   "side": {
+    "RIGHT": "derecha",
+    "LEFT": "izquierda"
+   }
+  },
+  "pos": {
+   "permanent": {
+    "1": "incisivo central",
+    "2": "incisivo lateral",
+    "3": "canino",
+    "4": "primer premolar",
+    "5": "segundo premolar",
+    "6": "primer molar",
+    "7": "segundo molar",
+    "8": "tercer molar"
+   },
+   "primary": {
+    "1": "incisivo central temporal",
+    "2": "incisivo lateral temporal",
+    "3": "canino temporal",
+    "4": "primer molar temporal",
+    "5": "segundo molar temporal"
+   }
+  },
+  "condition": {
+   "CARIES": "Caries dental",
+   "RESTORATION": "Restauración",
+   "SEALANT": "Sellante",
+   "FRACTURE": "Fractura",
+   "WEAR": "Desgaste",
+   "CROWN": "Corona",
+   "VENEER": "Carilla",
+   "ROOT_CANAL_TREATED": "Tratamiento de conducto",
+   "IMPLANT": "Implante",
+   "PONTIC": "Póntico de puente",
+   "MISSING": "Ausente",
+   "UNERUPTED": "Sin erupcionar",
+   "PARTIALLY_ERUPTED": "Parcialmente erupcionado",
+   "IMPACTED": "Impactado",
+   "RETAINED_ROOT": "Raíz retenida",
+   "PERIAPICAL_LESION": "Lesión periapical",
+   "DISCOLORATION": "Decoloración"
+  },
+  "surface": {
+   "M": "Cara mesial",
+   "D": "Cara distal",
+   "B": "Cara vestibular / labial",
+   "L": "Cara lingual",
+   "P": "Cara palatina",
+   "O": "Cara oclusal",
+   "I": "Cara incisal"
+  },
+  "pack": {
+   "title": "Control de paquete de instrumentos",
+   "hint": "Escriba o escanee el identificador del paquete. La respuesta proviene del registro de esterilización; esta pantalla no puede modificarla.",
+   "placeholder": "Identificador del paquete",
+   "checking": "Verificando el paquete",
+   "result": "Paquete {{id}}",
+   "status": {
+    "RELEASED": "Liberado",
+    "QUARANTINED": "En cuarentena",
+    "FAILED": "Fallido",
+    "EXPIRED": "Vencido",
+    "ALREADY_USED": "Ya usado",
+    "UNKNOWN": "Sin confirmar"
+   },
+   "verdict": {
+    "RELEASED": "Liberado: se puede usar",
+    "QUARANTINED": "En cuarentena: no usar",
+    "FAILED": "Fallido: no usar",
+    "EXPIRED": "Vencido: no usar, reprocese el paquete",
+    "ALREADY_USED": "Ya usado: no usar, reprocese el paquete",
+    "UNKNOWN": "Estado sin confirmar: no usar"
+   },
+   "noOverride": "No hay excepción posible. Un paquete que no está liberado no se puede usar: déjelo aparte e informe al responsable de esterilización.",
+   "reasons": "Motivos",
+   "expires": "Vence el {{d}}",
+   "usedAt": "Usado el {{d}}",
+   "notFound": "No se encontró este identificador de paquete. No use el paquete.",
+   "offline": "Sin conexión, por lo que no se pudo verificar el paquete. No use el paquete hasta verificarlo.",
+   "error": "No se pudo verificar el paquete. No use el paquete hasta verificarlo. {{message}}",
+   "again": "Verificar otro paquete"
+  }
+ }
+}

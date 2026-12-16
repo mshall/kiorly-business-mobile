@@ -1,0 +1,42 @@
+{
+ "clinic": {
+  "growth": {
+   "b2b": {
+    "title": "Recomendar una empresa",
+    "intro": "¿Conoce una empresa que podría ofrecer un beneficio de Kiorly a su personal? Informe a Kiorly. Kiorly se pondrá en contacto directamente con la empresa.",
+    "noReward": "Solo seguimiento: recomendar una empresa no da derecho a ninguna recompensa, crédito ni parte de las tarifas para su establecimiento.",
+    "name": "Nombre de la empresa",
+    "size": "Número de empleados",
+    "sizes": {
+     "UNKNOWN": "No lo sé",
+     "1_49": "1 a 49",
+     "50_199": "50 a 199",
+     "200_999": "200 a 999",
+     "1000_PLUS": "1000 o más"
+    },
+    "contactRef": "Su propia referencia del contacto (opcional)",
+    "contactHint": "Nunca un nombre, un número de teléfono ni una dirección de correo electrónico.",
+    "send": "Enviar a Kiorly",
+    "sent": "Enviado. Kiorly se pondrá en contacto con la empresa.",
+    "listTitle": "Empresas recomendadas",
+    "empty": "Aún no ha recomendado ninguna empresa.",
+    "status": {
+     "SUBMITTED": "Enviado a Kiorly"
+    },
+    "problem": {
+     "NAME": "Escriba el nombre de la empresa (de 2 a 120 caracteres).",
+     "PERSONAL": "Recomiende una empresa, no una persona. Elimine cualquier nombre, número de teléfono o dirección de correo electrónico.",
+     "REF_LENGTH": "La referencia puede tener 80 caracteres como máximo."
+    },
+    "error": {
+     "B2B_DUPLICATE": "Ya recomendó esta empresa recientemente.",
+     "B2B_RATE_LIMITED": "Alcanzó el límite de hoy. Intente de nuevo mañana.",
+     "B2B_PERSONAL_DATA": "Recomiende una empresa, no una persona.",
+     "GROWTH_FORBIDDEN": "Su rol no permite recomendar una empresa.",
+     "GENERIC": "No se pudo enviar. Intente de nuevo."
+    },
+    "needsConnection": "Se necesita conexión."
+   }
+  }
+ }
+}

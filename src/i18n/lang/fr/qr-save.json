@@ -1,0 +1,9 @@
+{
+ "qrSave": {
+  "label": "Enregistrer l’image du QR code",
+  "shared": "Image du QR code prête : choisissez Enregistrer l’image",
+  "downloaded": "Image du QR code téléchargée",
+  "androidFallback": "L’enregistrement d’une image n’est pas disponible ici. Le lien est partagé à la place.",
+  "failed": "Impossible de créer l’image du QR code. Réessayez."
+ }
+}

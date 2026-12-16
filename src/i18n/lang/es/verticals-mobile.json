@@ -1,0 +1,77 @@
+{
+ "radiology": {
+  "viewer": {
+   "open": "Abrir imágenes",
+   "openA11y": "Abrir las imágenes de este examen en el visor",
+   "note": "Para su revisión. El enlace dura 5 minutos y cada visualización queda registrada.",
+   "err": {
+    "offline": "No tiene conexión. Las imágenes solo se abren con conexión.",
+    "featureOff": "El visor de imágenes no está activado para su organización.",
+    "notConfigured": "Aún no hay un visor de imágenes configurado para su organización.",
+    "noStudy": "Las imágenes de este examen aún no están vinculadas.",
+    "forbidden": "Su rol no permite ver imágenes.",
+    "insecure": "El enlace del visor no era seguro, por lo que no se abrió.",
+    "generic": "No se pudo abrir el visor. Intente de nuevo."
+   }
+  }
+ },
+ "dental": {
+  "billing": {
+   "none": "No hay facturas para este paciente",
+   "invoiced": "Facturado",
+   "paid": "Pagado",
+   "balance": "Importe pendiente",
+   "due": "Pendiente: {{amount}}",
+   "drafts_one": "{{count}} factura en borrador aún sin emitir",
+   "drafts_many": "{{count}} de facturas en borrador aún sin emitir",
+   "drafts_other": "{{count}} facturas en borrador aún sin emitir",
+   "state": {
+    "DRAFT": "Borrador",
+    "UNPAID": "Sin pagar",
+    "PARTIALLY_PAID": "Pagada parcialmente",
+    "PAID": "Pagada",
+    "OVERPAID": "Pago en exceso",
+    "VOID": "Anulada"
+   },
+   "webOnly": "Los reembolsos y las anulaciones se hacen en la web."
+  }
+ },
+ "clinic": {
+  "mar": {
+   "title": "Medicamentos",
+   "open": "Medicamentos",
+   "needPatient": "Abra esta pantalla desde una visita a domicilio.",
+   "orders": "Indicaciones del médico",
+   "given": "Administrados recientemente",
+   "noOrders": "No hay indicaciones del médico para este paciente",
+   "noGiven": "Aún no hay nada registrado",
+   "by": "Por {{name}} · hasta el {{date}}",
+   "expired": "Vencida",
+   "revoked": "Revocada",
+   "controlled": "Controlado",
+   "record": "Registrar como administrado",
+   "recordTitle": "¿Registrar esta dosis?",
+   "recordBody": "{{name}}, {{dose}}, {{route}}. El servidor comprueba la indicación, las alergias, el horario y el testigo antes de guardar.",
+   "witness": "Nombre del testigo (medicamento controlado)",
+   "confirm": "Registrar dosis",
+   "recorded": "Dosis registrada",
+   "missingDoseRoute": "Esta línea no tiene dosis ni vía de administración; regístrela en la nota de la consulta.",
+   "offline": "No tiene conexión. Los registros de medicamentos nunca se guardan para más tarde: no se envió nada.",
+   "err": {
+    "unknown": "No hubo respuesta del servidor. Actualice y compruebe antes de volver a registrar.",
+    "featureOff": "Los registros estructurados de medicamentos no están activados. Use la nota de la consulta.",
+    "notAllowed": "Su rol no permite registrar medicamentos.",
+    "generic": "No se pudo registrar la dosis.",
+    "DOCTOR_ORDER_REQUIRED": "Se requiere una indicación del médico.",
+    "ORDER_PATIENT_MISMATCH": "Esta indicación pertenece a otro paciente.",
+    "ORDER_REVOKED": "La indicación ya no está vigente.",
+    "ORDER_EXPIRED": "La indicación venció.",
+    "MEDICINE_NOT_IN_ORDER": "Este medicamento no figura en la indicación.",
+    "CONTROLLED_REQUIRES_WITNESS": "Se requiere un testigo para un medicamento controlado.",
+    "ALLERGY_CONFLICT": "Deténgase: coincide con una alergia registrada.",
+    "DUPLICATE_ADMINISTRATION": "Ya se administró dentro del intervalo mínimo.",
+    "VISIT_RECORD_LOCKED": "El registro de la consulta está firmado y bloqueado."
+   }
+  }
+ }
+}

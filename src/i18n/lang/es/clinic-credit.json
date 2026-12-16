@@ -1,0 +1,49 @@
+{
+ "clinic": {
+  "growth": {
+   "credit": {
+    "title": "Crédito de Kiorly",
+    "balance": "Saldo",
+    "hint": "Crédito disponible en su cuenta. Sirve para pagar las tarifas de Kiorly, la suscripción y el uso, no es dinero en efectivo y no se puede retirar.",
+    "expires": "{{amount}} vence en {{days}} días",
+    "none": "No hay crédito en su cuenta.",
+    "spendable": "Puede pagar",
+    "uses": {
+     "KIOREX_FEES": "Tarifas de Kiorly",
+     "SUBSCRIPTION": "Suscripción",
+     "USAGE": "Uso",
+     "PROMOTIONS": "Promociones",
+     "MARKETING": "Marketing"
+    },
+    "web": "Estado de cuenta e historial en el espacio web"
+   },
+   "promo": {
+    "title": "Promociones patrocinadas",
+    "hint": "Ofertas que usted financia con su propio presupuesto. Kiorly revisa el texto; puede pausarlas en cualquier momento.",
+    "empty": "Aún no hay promociones. Cree una en el espacio web.",
+    "budget": "Presupuesto restante {{left}} de {{cap}}",
+    "used": "{{percent}} % utilizado",
+    "window": "{{from}} al {{to}}",
+    "status": {
+     "DRAFT": "Borrador",
+     "SUBMITTED": "Enviada",
+     "IN_REVIEW": "En revisión",
+     "APPROVED": "Aprobada",
+     "ACTIVE": "Activa",
+     "PAUSED": "En pausa",
+     "EXHAUSTED": "Presupuesto agotado",
+     "EXPIRED": "Finalizada",
+     "REJECTED": "No aprobada",
+     "ARCHIVED": "Archivada"
+    },
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "paused": "Promoción en pausa",
+    "resumed": "Promoción reanudada",
+    "needsOnline": "Se necesita conexión. Conéctese e intente de nuevo.",
+    "failed": "Esta promoción no se puede modificar en este momento.",
+    "web": "Crear y editar en el espacio web"
+   }
+  }
+ }
+}
