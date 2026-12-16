@@ -1,0 +1,62 @@
+{
+ "deskPay": {
+  "title": "Encaisser un paiement",
+  "open": "Paiement",
+  "noSubject": "Ouvrez cet écran depuis une réservation ou une facture.",
+  "due": "Montant à payer",
+  "online": "Payer en ligne",
+  "cash": "Espèces à l’accueil",
+  "history": "Paiement",
+  "full": "Montant total",
+  "deposit": "Acompte",
+  "amountOptional": "Montant (laissez vide pour le solde complet)",
+  "createLink": "Créer le lien de paiement et le QR",
+  "linkReady": "Lien de paiement prêt. Présentez le QR au patient.",
+  "scan": "Demandez au patient de scanner ce code pour payer {{amount}}.",
+  "qrA11y": "QR code du lien de paiement",
+  "shareLink": "Envoyer le lien",
+  "check": "Vérifier le statut",
+  "signedNote": "Le paiement n’est marqué comme payé que lorsque la passerelle de paiement le confirme. Ouvrir le lien ne vaut pas paiement.",
+  "cashRadiology": "Enregistre la réservation comme payée en espèces.",
+  "cashAmount": "Montant reçu en espèces",
+  "recordCash": "Enregistrer les espèces",
+  "cashRecorded": "Espèces enregistrées",
+  "none": "Aucun paiement en ligne pour le moment",
+  "state": {
+   "paid": "Payé",
+   "refunded": "Remboursé",
+   "pending": "En attente du patient",
+   "failed": "Non payé"
+  },
+  "purpose": {
+   "DEPOSIT": "Acompte",
+   "FULL": "Paiement complet",
+   "PARTIAL": "Paiement partiel"
+  },
+  "refunded": "{{amount}} remboursé",
+  "refundLine": "Remboursement de {{amount}} : {{status}}",
+  "refundState": {
+   "PENDING": "en cours",
+   "SUCCEEDED": "effectué",
+   "FAILED": "échoué"
+  },
+  "offline": "Vous êtes hors ligne. Les actions de paiement ne sont jamais enregistrées pour plus tard : rien ne sera envoyé.",
+  "err": {
+   "offline": "Vous êtes hors ligne. Rien n’a été envoyé.",
+   "unknown": "Aucune réponse du serveur. Vérifiez le statut du paiement avant de réessayer.",
+   "forbidden": "Votre rôle ne permet pas d’encaisser des paiements.",
+   "generic": "L’opération a échoué. Aucun montant n’a été débité.",
+   "FEATURE_DISABLED": "Le paiement en ligne n’est pas activé pour votre organisation. Enregistrez plutôt un paiement en espèces.",
+   "ONLINE_PAY_NOT_CONFIGURED": "Le paiement en ligne n’est pas encore configuré pour votre organisation.",
+   "PAY_NOT_CONFIGURED": "Le paiement en ligne n’est pas encore configuré. Aucun montant n’a été débité.",
+   "PAY_UNAVAILABLE": "Le service de paiement est occupé. Aucun montant n’a été débité ; réessayez dans un instant.",
+   "NOTHING_DUE": "Aucun montant n’est dû pour cet élément.",
+   "OVERPAYMENT": "Ce montant dépasse le solde à payer.",
+   "REFUND_EXCEEDS_PAID": "Le remboursement dépasse le montant payé.",
+   "REFUND_TOO_LARGE": "Le remboursement dépasse le montant payé.",
+   "USE_KIORLY_PAY": "Les paiements en ligne passent par le lien de paiement.",
+   "VERSION_CONFLICT": "La facture a changé. Actualisez puis réessayez.",
+   "MARKETPLACE_PAYMENT_NOT_ENABLED": "Cette réservation provient de Kiorly. Encaissez le paiement au centre (espèces ou terminal de carte du centre)."
+  }
+ }
+}

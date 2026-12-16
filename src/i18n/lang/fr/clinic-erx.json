@@ -1,0 +1,47 @@
+{
+ "clinic": {
+  "erx": {
+   "title": "Ordonnance électronique",
+   "headline": {
+    "none": "Non émise sous forme électronique",
+    "active": "Valide",
+    "cancelled": "Annulée",
+    "awaitingResign": "Modifiée, à signer à nouveau pour la réémettre"
+   },
+   "sent": "Envoyée à une pharmacie ou au dossier du patient",
+   "notSent": "Non envoyée hors du cabinet",
+   "versions": "Versions",
+   "version": "Version {{n}}",
+   "status": {
+    "ISSUED": "Émise",
+    "SUPERSEDED": "Remplacée",
+    "CANCELLED": "Annulée"
+   },
+   "issuedOn": "Émise le {{d}}",
+   "cancelledOn": "Annulée le {{d}}",
+   "cancel": "Annuler l’ordonnance",
+   "cancelTitle": "Annuler cette ordonnance ?",
+   "cancelBody": "Son code QR et son PDF ne seront plus vérifiables, et une pharmacie ou un dossier patient qui la possède déjà en est informé. Indiquez la raison (3 à 500 caractères).",
+   "cancelWhy": "Motif",
+   "cancelKeep": "Conserver l’ordonnance",
+   "cancelConfirm": "Annuler l’ordonnance",
+   "cancelled": "Ordonnance annulée",
+   "reason": {
+    "ISSUED_IN_ERROR": "Émise par erreur",
+    "CLINICAL_CHANGE": "Changement clinique",
+    "PATIENT_REQUEST": "Demande du patient",
+    "SAFETY": "Problème de sécurité",
+    "OTHER": "Autre"
+   },
+   "err": {
+    "offline": "Vous êtes hors ligne. Une annulation n’est jamais enregistrée pour plus tard : rien n’a été envoyé.",
+    "reasonRequired": "Un motif d’au moins 3 caractères est requis.",
+    "notAllowed": "Votre rôle ne permet pas d’annuler des ordonnances.",
+    "notOwner": "Seul le médecin prescripteur ou un responsable peut annuler cette ordonnance.",
+    "alreadyCancelled": "Cette ordonnance est déjà annulée ou a été remplacée. Actualisez.",
+    "unknown": "Aucune réponse du serveur. L’ordonnance a peut-être été annulée, peut-être pas. Actualisez et vérifiez avant de réessayer.",
+    "other": "Impossible d’annuler l’ordonnance."
+   }
+  }
+ }
+}

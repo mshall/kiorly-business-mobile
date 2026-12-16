@@ -1,0 +1,36 @@
+{
+ "tiles": {
+  "dental": {
+   "workorders": {
+    "title": "Órdenes de laboratorio",
+    "desc": "Coronas, puentes y prótesis en el laboratorio"
+   }
+  }
+ },
+ "dental": {
+  "workorders": {
+   "empty": "No hay órdenes de laboratorio.",
+   "due": "Vencimiento",
+   "overdue": "Atrasada",
+   "remakes": "Rehacer trabajos",
+   "items": "Artículos",
+   "vendorIN_HOUSE": "Laboratorio propio",
+   "vendorEXTERNAL": "Laboratorio externo",
+   "note": "La creación y el envío de órdenes se realizan en el espacio de trabajo web. Esta lista es de solo lectura.",
+   "state": {
+    "DRAFT": "Borrador",
+    "SENT": "Enviada al laboratorio",
+    "ACCEPTED_BY_VENDOR": "Aceptada por el laboratorio",
+    "IN_PRODUCTION": "En producción",
+    "SHIPPED": "Despachada",
+    "RECEIVED": "Recibida",
+    "TRY_IN": "Prueba en boca",
+    "COMPLETED": "Completada",
+    "REMAKE_REQUESTED": "Rehacer solicitado",
+    "REJECTED_BY_VENDOR": "Rechazada por el laboratorio",
+    "CANCELLED": "Cancelada",
+    "OTHER": "Otro"
+   }
+  }
+ }
+}

@@ -1,0 +1,904 @@
+{
+ "update": {
+  "title": "Actualizar la aplicación",
+  "body": "Esta versión ya no es compatible. Instale la última versión para continuar."
+ },
+ "app": {
+  "name": "Kiorly",
+  "tagline": "Una sola aplicación para el trabajo de su consultorio, farmacia, laboratorio, imagen y odontología"
+ },
+ "product": {
+  "clinic": "Consultorio",
+  "pharmacy": "Farmacia",
+  "lab": "Laboratorio",
+  "nurse": "Enfermero / enfermera",
+  "radiology": "Radiología",
+  "dental": "Dental"
+ },
+ "common": {
+  "close": "Cerrar",
+  "cancel": "Cancelar",
+  "save": "Guardar",
+  "done": "Listo",
+  "back": "Atrás",
+  "retry": "Intentar de nuevo",
+  "refresh": "Actualizar",
+  "search": "Buscar",
+  "scan": "Escanear",
+  "confirm": "Confirmar",
+  "continue": "Continuar",
+  "yes": "Sí",
+  "no": "No",
+  "open": "Abrir",
+  "view": "Ver",
+  "none": "Ninguno",
+  "optional": "Opcional",
+  "all": "Todo",
+  "today": "Hoy",
+  "loading": "Cargando",
+  "offlineSaved": "Guardado sin conexión. Se sincronizará cuando vuelva a tener conexión.",
+  "saved": "Guardado",
+  "failed": "Algo salió mal",
+  "notAllowed": "Su rol no permite esta acción",
+  "enterCode": "Escribir el código",
+  "orTypeCode": "o escriba el código",
+  "items_one": "{{count}} elemento",
+  "items": "{{count}} elementos",
+  "items_many": "{{count}} de elementos",
+  "items_other": "{{count}} elementos",
+  "min": "min",
+  "units": "unidades",
+  "patient": "Paciente",
+  "status": "Estado",
+  "notes": "Notas",
+  "reason": "Motivo",
+  "name": "Nombre",
+  "phone": "Teléfono",
+  "total": "Total",
+  "viewAll": "Ver todo",
+  "lastUpdated": "Actualizado {{time}}",
+  "cachedCopy": "Se muestra la última copia guardada (sin conexión)"
+ },
+ "states": {
+  "loading": "Cargando",
+  "errorTitle": "No se pudo cargar este contenido",
+  "errorBody": "Revise su conexión e intente de nuevo.",
+  "retry": "Intentar de nuevo",
+  "forbiddenTitle": "Su rol no incluye este acceso",
+  "forbiddenBody": "Si necesita acceso, consulte a un administrador de su organización.",
+  "mfaTitle": "Se requiere verificación en dos pasos",
+  "mfaBody": "Esta parte de Kiorly requiere verificación en dos pasos. Actívela en Kiorly Passport (Seguridad) y vuelva a iniciar sesión.",
+  "emptyTitle": "Aún no hay nada aquí",
+  "emptyHint": "Los elementos nuevos aparecerán aquí."
+ },
+ "unavailable": {
+  "title": "No disponible temporalmente",
+  "body": "Esta función se ha desactivado para su organización. Sus datos están a salvo.",
+  "gateTitle": "Próximamente",
+  "gateBody": "Esta función está pendiente de aprobación antes de poder usarse."
+ },
+ "signIn": {
+  "method": "Método de inicio de sesión",
+  "methodPassport": "Kiorly Passport",
+  "methodPassword": "Contraseña",
+  "title": "Iniciar sesión",
+  "subtitle": "Elija el producto de su lugar de trabajo",
+  "email": "Correo electrónico",
+  "password": "Contraseña",
+  "org": "Organización del laboratorio",
+  "orgHint": "Código de la organización",
+  "submit": "Iniciar sesión",
+  "passport": "Iniciar sesión con Kiorly Passport",
+  "passportHint": "Usa su número de teléfono verificado. Su propietario lo vincula a su cuenta de miembro del equipo.",
+  "passportOr": "o",
+  "passportCancelled": "Se canceló el inicio de sesión.",
+  "passportDismissedTitle": "No se completó el inicio de sesión",
+  "passportDismissed": "El navegador se cerró antes de que Kiorly Passport respondiera. Si este teléfono no está vinculado a una cuenta de miembro del equipo de {{product}}, pida a su propietario que agregue su número de teléfono verificado, o elija otro producto.",
+  "tryAgain": "Intentar de nuevo",
+  "chooseProduct": "Elegir otro producto",
+  "passportFailed": "Kiorly Passport no pudo iniciar su sesión. Intente de nuevo.",
+  "passportNetwork": "No se puede conectar con Kiorly Passport. Revise su conexión.",
+  "passportNotLinked": "Este Kiorly Passport no está vinculado a una cuenta de miembro del equipo de {{product}}. Pida a su propietario que agregue su número de teléfono verificado.",
+  "passportUnsupported": "{{product}} aún no admite el inicio de sesión con Kiorly Passport. Use el acceso de su producto.",
+  "invalid": "Correo electrónico o contraseña incorrectos",
+  "network": "No se puede conectar con el servidor. Revise su conexión.",
+  "mfa": "Código de verificación",
+  "connected": "Conectado",
+  "addAccount": "Agregar otro producto",
+  "planBasic": "Basic",
+  "planPro": "Pro",
+  "planEnterprise": "Enterprise",
+  "nurseHint": "El personal de enfermería, los auxiliares y los coordinadores inician sesión con su cuenta de Kiorly Clinic. Llegará a las visitas a domicilio de hoy.",
+  "radiologyOrg": "Organización de radiología",
+  "radiologyRole": "Rol (recepción, técnico, radiólogo, administrador)",
+  "dentalOrg": "Organización dental",
+  "dentalRole": "Rol (dentista, higienista, asistente, administrador)",
+  "notFound": "No encontramos esa organización o ese servicio. Revise el código e intente de nuevo."
+ },
+ "tabs": {
+  "home": "Inicio",
+  "work": "Trabajo",
+  "inbox": "Mensajes",
+  "calendar": "Calendario",
+  "more": "Más"
+ },
+ "calendar": {
+  "title": "Calendario",
+  "empty": "Aún no hay agendas",
+  "emptyHint": "Las agendas aparecen aquí cuando su espacio de trabajo incluye citas o visitas."
+ },
+ "home": {
+  "greeting": "Hola, {{name}}",
+  "greetingMorning": "Buenos días, {{name}}",
+  "greetingEvening": "Buenas tardes, {{name}}",
+  "quick": "Acciones rápidas",
+  "modules": "Sus módulos",
+  "attention": "Requiere atención",
+  "allClear": "Todo en orden. Nada urgente por ahora.",
+  "scanNow": "Escanear",
+  "searchAll": "Buscar pacientes, medicamentos, pedidos",
+  "upgradeCard": "{{product}} está en el plan {{plan}}",
+  "upgradeCta": "Ver qué aporta Pro",
+  "safetyOnly": "Solo alertas de seguridad"
+ },
+ "work": {
+  "title": "Trabajo",
+  "empty": "Aún no hay módulos activados para su rol",
+  "emptyHint": "Pida a su administrador que revise su rol.",
+  "locked": "Pro",
+  "proOnly": "Disponible en Pro y Enterprise"
+ },
+ "inbox": {
+  "title": "Bandeja de entrada",
+  "alerts": "Alertas de seguridad",
+  "messages": "Mensajes",
+  "noAlerts": "No hay alertas de seguridad abiertas",
+  "noAlertsHint": "Los valores críticos de laboratorio, las discrepancias de medicamentos controlados y las alertas de seguridad de enfermería aparecen aquí en todos los planes.",
+  "noMessages": "Aún no hay mensajes",
+  "ack": "Dar por enterado",
+  "acked": "Enterado",
+  "ackedBy": "Enterado por {{name}}",
+  "ackNote": "Nota (opcional)",
+  "ackSuccess": "Alerta registrada como enterada",
+  "markAll": "Marcar todo como leído",
+  "unread_one": "{{count}} sin leer",
+  "unread": "{{count}} sin leer",
+  "unread_many": "{{count}} sin leer",
+  "unread_other": "{{count}} sin leer",
+  "open_one": "{{count}} abierta",
+  "open": "{{count}} abiertas",
+  "open_many": "{{count}} abiertas",
+  "open_other": "{{count}} abiertas",
+  "critical": "Crítica",
+  "high": "Alta",
+  "medium": "Media",
+  "sendTest": "Enviar una notificación de prueba",
+  "testSent": "Notificación de prueba enviada",
+  "justNow": "Ahora mismo",
+  "safetyFree": "Las alertas de seguridad están incluidas en todos los planes",
+  "needsPro": "Los mensajes requieren el plan Pro"
+ },
+ "me": {
+  "title": "Mi perfil",
+  "accounts": "Cuentas conectadas",
+  "security": "Seguridad",
+  "preferences": "Preferencias",
+  "language": "Idioma",
+  "languageBusy": "Termine lo que está haciendo y luego cambie el idioma.",
+  "languageLabel": "Idioma: {{name}}",
+  "theme": "Apariencia",
+  "light": "Claro",
+  "dark": "Oscuro",
+  "system": "Sistema",
+  "arabic": "العربية",
+  "english": "English",
+  "restartHint": "Reinicie la aplicación para invertir la dirección del diseño.",
+  "lock": "Bloqueo biométrico de la aplicación",
+  "lockHint": "Pedir Face ID o huella digital cuando vuelva a la aplicación",
+  "lockUnavailable": "La biometría no está disponible en este dispositivo",
+  "lockGrace": "Bloquear después de",
+  "devices": "Dispositivos y sesiones",
+  "devicesHint": "Vea dónde tiene la sesión iniciada y ciérrela de forma remota",
+  "sync": "Sincronización y modo sin conexión",
+  "syncHint": "Cambios en cola y conflictos",
+  "signOut": "Cerrar sesión",
+  "signOutAll": "Cerrar todas las sesiones",
+  "about": "Acerca de",
+  "version": "Versión {{v}}",
+  "privacy": "Los datos de los pacientes permanecen en los servidores del producto. No se guarda nada clínico fuera del almacenamiento seguro de este dispositivo.",
+  "seconds": "{{count}} s",
+  "immediately": "Inmediatamente",
+  "demoReset": "Borrar la caché local"
+ },
+ "signOutDlg": {
+  "unsent_one": "{{count}} registro aún no ha llegado al servidor. Al cerrar sesión se eliminará de este teléfono.",
+  "unsent": "{{count}} registros aún no han llegado al servidor. Al cerrar sesión se eliminarán de este teléfono.",
+  "unsent_many": "{{count}} de registros aún no han llegado al servidor. Al cerrar sesión se eliminarán de este teléfono.",
+  "unsent_other": "{{count}} registros aún no han llegado al servidor. Al cerrar sesión se eliminarán de este teléfono.",
+  "title": "Cerrar sesión",
+  "open": "Cerrar sesión",
+  "menuHint": "Elija de qué desea cerrar sesión",
+  "confirmOne": "¿Cerrar sesión en {{product}}?",
+  "confirmAll": "¿Cerrar sesión en todas las cuentas de este dispositivo?",
+  "bodyOne": "Se cerrará la sesión de {{name}} en {{product}} en este dispositivo, y el dispositivo dejará de recibir notificaciones push de este producto.",
+  "bodyAll": "Se cerrará su sesión en todos los productos conectados, este dispositivo dejará de recibir notificaciones push y volverá a la pantalla de inicio de sesión.",
+  "confirm": "Cerrar sesión",
+  "avatar": "Menú de la cuenta, cerrar sesión",
+  "account": "Cuenta"
+ },
+ "upgrade": {
+  "title": "Desbloquear Kiorly",
+  "subtitle": "{{product}} · {{org}} está en el plan {{plan}}",
+  "body": "Kiorly pone sus tareas diarias en su bolsillo. Está incluido desde el plan Pro.",
+  "flagOff": "El administrador desactivó Kiorly para su organización.",
+  "cta": "Pedir a su propietario que cambie de plan",
+  "contact": "Comuníquese con el propietario de su cuenta de Kiorly o con soporte para pasar a Pro.",
+  "included": "Lo que obtiene con Pro",
+  "safetyTitle": "Las alertas de seguridad nunca se bloquean",
+  "safetyBody": "Los resultados críticos, las discrepancias de medicamentos controlados y las alertas de seguridad de visitas a domicilio le siguen llegando en todos los planes.",
+  "viewAlerts": "Abrir alertas de seguridad",
+  "signOut": "Cerrar sesión en {{product}}",
+  "feat1": "El trabajo del día, las colas y las listas de trabajo",
+  "feat2": "Escaneo de códigos de barras y códigos QR",
+  "feat3": "Funcionamiento sin conexión con manejo seguro de conflictos",
+  "feat4": "Notificaciones push y acciones rápidas",
+  "feat5": "Bloqueo biométrico y cierre de sesión remoto"
+ },
+ "devices": {
+  "title": "Dispositivos y sesiones",
+  "thisDevice": "Este dispositivo",
+  "lastSeen": "Última actividad {{time}}",
+  "revoke": "Cerrar sesión en este dispositivo",
+  "revoked": "Sesión cerrada",
+  "revokeConfirm": "¿Cerrar la sesión de este dispositivo en {{product}}? Deberá iniciar sesión de nuevo.",
+  "empty": "No hay dispositivos registrados",
+  "yours": "Sus dispositivos",
+  "team": "Dispositivos del equipo",
+  "active": "Activo"
+ },
+ "sync": {
+  "title": "Sincronización y modo sin conexión",
+  "online": "Con conexión",
+  "offline": "Sin conexión",
+  "synced": "Todo sincronizado",
+  "syncing": "Sincronizando",
+  "pending": "{{count}} en espera",
+  "conflicts_one": "{{count}} conflicto",
+  "conflicts": "{{count}} conflictos",
+  "conflicts_many": "{{count}} de conflictos",
+  "conflicts_other": "{{count}} conflictos",
+  "failed_one": "{{count}} fallido",
+  "failed": "{{count}} fallidos",
+  "failed_many": "{{count}} fallidos",
+  "failed_other": "{{count}} fallidos",
+  "syncNow": "Sincronizar ahora",
+  "queue": "Cambios en cola",
+  "emptyQueue": "No hay nada en espera de sincronizar",
+  "conflictTitle": "Este registro cambió en el servidor",
+  "conflictBody": "Otra persona lo actualizó mientras usted estaba sin conexión. Revise la copia del servidor y luego conserve su cambio o descártelo.",
+  "keepMine": "Conservar mi cambio",
+  "discard": "Descartar",
+  "retry": "Intentar de nuevo",
+  "lastSync": "Última sincronización {{time}}",
+  "offlineBanner": "Está sin conexión. Los cambios se guardan en este dispositivo.",
+  "never": "nunca",
+  "serverCopy": "Copia del servidor",
+  "mine": "Mi cambio",
+  "opStatus": {
+   "pending": "En espera",
+   "conflict": "Conflicto",
+   "failed": "Fallido"
+  },
+  "queuedToast": "Guardado sin conexión"
+ },
+ "search": {
+  "title": "Buscar",
+  "placeholder": "Pacientes, medicamentos, pedidos, muestras",
+  "hint": "Escriba al menos 2 caracteres",
+  "noResults": "Sin resultados",
+  "patients": "Pacientes",
+  "drugs": "Medicamentos",
+  "customers": "Clientes",
+  "prescriptions": "Recetas",
+  "orders": "Pedidos",
+  "specimens": "Muestras",
+  "appointments": "Cita"
+ },
+ "scan": {
+  "title": "Escanear",
+  "hint": "Apunte la cámara a un código de barras o código QR",
+  "permission": "Se necesita acceso a la cámara para escanear",
+  "grant": "Permitir la cámara",
+  "manual": "Escribir o pegar un código",
+  "go": "Ir",
+  "unsupported": "El escaneo con cámara no está disponible aquí. Escriba el código.",
+  "scanned": "Código escaneado: {{code}}",
+  "unknown": "Código no reconocido"
+ },
+ "lock": {
+  "title": "Kiorly está bloqueado",
+  "body": "Desbloquee para ver los datos de pacientes y de existencias.",
+  "unlock": "Desbloquear"
+ },
+ "notice": {
+  "expired": "Su sesión de {{product}} caducó. Inicie sesión de nuevo.",
+  "revoked": "Se cerró de forma remota la sesión de este dispositivo en {{product}}.",
+  "entitlement": "{{product}} ya no está incluido en su plan. Las alertas de seguridad siguen disponibles."
+ },
+ "push": {
+  "title": "Notificaciones",
+  "enabled": "Las notificaciones push están activadas (proveedor simulado en desarrollo)",
+  "registered": "Este dispositivo quedó registrado para notificaciones push"
+ },
+ "tiles": {
+  "clinic": {
+   "schedule": {
+    "title": "Agenda de hoy",
+    "desc": "Cola y citas"
+   },
+   "patients": {
+    "title": "Pacientes",
+    "desc": "Resumen, alergias, medicamentos"
+   },
+   "visits": {
+    "title": "Consultas",
+    "desc": "Iniciar o continuar una consulta"
+   },
+   "prescriptions": {
+    "title": "Recetas",
+    "desc": "Revisar y firmar"
+   },
+   "labs": {
+    "title": "Resultados de laboratorio",
+    "desc": "Revisar y aprobar"
+   },
+   "vitals": {
+    "title": "Signos vitales rápidos",
+    "desc": "Registrar los signos vitales"
+   },
+   "homevisits": {
+    "title": "Ronda de visitas a domicilio",
+    "desc": "Ruta, llegada, botón de seguridad"
+   },
+   "revenue": {
+    "title": "Ingresos",
+    "desc": "Hoy y los últimos 7 días"
+   },
+   "growth": {
+    "title": "Crecimiento",
+    "desc": "Comparta su enlace y código QR, vea qué trae pacientes"
+   },
+   "b2b": {
+    "title": "Recomendar una empresa",
+    "desc": "Informe a Kiorly sobre una empresa (solo seguimiento)"
+   }
+  },
+  "pharmacy": {
+   "rx": {
+    "title": "Cola de recetas",
+    "desc": "Verificar y revisar la seguridad"
+   },
+   "barcode": {
+    "title": "Búsqueda por código de barras",
+    "desc": "Precio, existencias y lotes"
+   },
+   "receiving": {
+    "title": "Recepción",
+    "desc": "Escanear contra una orden de compra"
+   },
+   "stockcount": {
+    "title": "Conteo de existencias",
+    "desc": "Escanear y contar lotes"
+   },
+   "expiry": {
+    "title": "Vencimientos y existencias bajas",
+    "desc": "Lo que requiere acción"
+   },
+   "controlled": {
+    "title": "Registro de medicamentos controlados",
+    "desc": "Contrafirma de un testigo"
+   },
+   "shift": {
+    "title": "Caja del turno",
+    "desc": "Ventas y efectivo esperado"
+   },
+   "customers": {
+    "title": "Clientes",
+    "desc": "Búsqueda rápida"
+   },
+   "orders": {
+    "title": "Pedidos de Kiorly",
+    "desc": "Alertas de pedidos nuevos"
+   },
+   "growth": {
+    "title": "Crecimiento",
+    "desc": "Comparta su enlace de Kiorly y su código QR, vea los pedidos que genera"
+   }
+  },
+  "lab": {
+   "phlebotomy": {
+    "title": "Ronda de toma de muestras",
+    "desc": "Escanear etiquetas, cadena de custodia"
+   },
+   "accession": {
+    "title": "Registro de muestras",
+    "desc": "Escanear y recibir muestras"
+   },
+   "critical": {
+    "title": "Valores críticos",
+    "desc": "Dar por enterado y escalar"
+   },
+   "validation": {
+    "title": "Validación",
+    "desc": "Firmar los resultados"
+   },
+   "worklist": {
+    "title": "Lista de trabajo",
+    "desc": "Avance por sección"
+   },
+   "qc": {
+    "title": "Control de calidad",
+    "desc": "Bloqueos y corridas"
+   },
+   "tat": {
+    "title": "Tiempo de respuesta",
+    "desc": "En riesgo y excedidos"
+   },
+   "orders": {
+    "title": "Órdenes de hoy",
+    "desc": "Tablero de estados"
+   },
+   "reagents": {
+    "title": "Reactivos",
+    "desc": "Existencias bajas y vencimientos"
+   },
+   "growth": {
+    "title": "Crecimiento",
+    "desc": "Comparta su enlace de Kiorly y su código QR, vea las reservas que genera"
+   }
+  },
+  "radiology": {
+   "schedule": {
+    "title": "Agenda del día",
+    "desc": "Reservas por equipo"
+   },
+   "technician": {
+    "title": "Lista de trabajo del técnico",
+    "desc": "Estudios a la espera de imágenes"
+   },
+   "reporting": {
+    "title": "Lista de trabajo de informes",
+    "desc": "Informes por redactar o revisar"
+   },
+   "critical": {
+    "title": "Resultados críticos",
+    "desc": "Hallazgos a la espera de acuse"
+   },
+   "intake": {
+    "title": "Bandeja de derivaciones",
+    "desc": "Derivaciones enviadas a este centro"
+   }
+  }
+ },
+ "lite": {
+  "pro": "Pro",
+  "badge": "Lite",
+  "tileA11y": "{{title}}. {{desc}}. Función Pro, bloqueada. Abre los detalles.",
+  "meSee": "Ver qué aporta Pro",
+  "inboxNote": "Las alertas de seguridad están incluidas en su plan Lite. Aquí no hay nada bloqueado.",
+  "includedTitle": "Incluido en Lite",
+  "includedBody": "Las alertas de seguridad le llegan en todos los planes: véalas, abra los detalles y dé acuse de ellas. Su administrador puede cerrar su sesión de forma remota en un dispositivo perdido.",
+  "lockedTitle": "Herramientas Pro para su rol ({{count}})",
+  "seeAllTools_one": "Ver {{count}} herramienta Pro",
+  "seeAllTools": "Ver las {{count}} herramientas Pro",
+  "seeAllTools_many": "Ver las {{count}} de herramientas Pro",
+  "seeAllTools_other": "Ver las {{count}} herramientas Pro",
+  "forYou": "Lo que hace por usted",
+  "planNeeded": "Plan necesario",
+  "planValue": "Pro o Enterprise. Usted está en {{plan}}.",
+  "planBadge": "Requiere Pro",
+  "safetyStays": "Las alertas de seguridad siguen funcionando en todos los planes. Pedir un cambio de plan no modifica nada para usted hoy y no tiene costo.",
+  "seeAll": "Ver todo lo que aporta Pro",
+  "cta": {
+   "upgradePlan": "Cambiar de plan",
+   "askAdmin": "Pedir a su administrador que cambie de plan"
+  },
+  "sending": "Enviando…",
+  "retry": "Intentar de nuevo",
+  "requestedOn": "Solicitado el {{date}}",
+  "queued": "Guardado sin conexión. Lo enviaremos cuando vuelva a tener conexión.",
+  "error": "No pudimos enviar su solicitud. Revise su conexión e intente de nuevo.",
+  "hint": {
+   "admin": "Registramos su solicitud de cambio de plan. También puede cambiar de plan desde Facturación en la web.",
+   "staff": "Su solicitud llega al propietario de la cuenta. Es opcional y puede seguir trabajando como hasta ahora.",
+   "doneAdmin": "Solicitud registrada. También puede cambiar de plan desde Facturación en la web.",
+   "doneStaff": "Su propietario ya fue informado. No necesita hacer nada más.",
+   "queued": "Se enviará automáticamente. Revise Sincronización para verla."
+  },
+  "homeLast": "Consultó {{feature}}. Toque para ver qué aporta a su trabajo.",
+  "homeRequested": "{{feature}}: solicitado el {{date}}",
+  "roles": {
+   "manager": "Para propietarios y gerentes",
+   "doctor": "Para médicos",
+   "nurse": "Para el personal de enfermería",
+   "frontdesk": "Para recepción",
+   "pharmacist": "Para farmacéuticos",
+   "counter": "Para el personal de mostrador",
+   "signatory": "Para firmantes",
+   "tech": "Para técnicos",
+   "phleb": "Para flebotomistas",
+   "staff": "Para su rol"
+  },
+  "benefit": {
+   "clinic": {
+    "schedule": {
+     "default": "Vea la cola y las citas de hoy, y registre la llegada de los pacientes, desde su teléfono.",
+     "doctor": "Sepa quién sigue y quién espera antes de ir al consultorio.",
+     "frontdesk": "Registre la llegada de los pacientes y vea la cola en vivo sin volver al mostrador.",
+     "manager": "Vea de un vistazo cómo avanza el día en todos sus consultorios."
+    },
+    "patients": {
+     "default": "Consulte en segundos el resumen de un paciente, sus alergias y sus medicamentos actuales.",
+     "nurse": "Revise las alergias y los medicamentos actuales junto al paciente antes de administrar cualquier cosa.",
+     "frontdesk": "Encuentre rápidamente a un paciente y confirme sus datos en recepción o por teléfono."
+    },
+    "visits": {
+     "default": "Inicie o continúe una consulta y escriba notas desde cualquier lugar.",
+     "doctor": "Abra una consulta, agregue sus notas y ciérrela entre pacientes, sin necesidad de un equipo de escritorio."
+    },
+    "prescriptions": {
+     "default": "Revise y firme las recetas en cuanto estén listas.",
+     "doctor": "Firme las recetas pendientes con un toque en lugar de esperar a volver a su escritorio."
+    },
+    "labs": {
+     "default": "Reciba los resultados de laboratorio y apruébelos sin esperar.",
+     "doctor": "Revise y apruebe los resultados en cuanto lleguen, y atienda primero los anormales.",
+     "nurse": "Vea qué resultados ya llegaron para informar a los pacientes y preparar los pasos siguientes."
+    },
+    "vitals": {
+     "default": "Registre la presión arterial, el pulso, la temperatura y más junto al paciente.",
+     "nurse": "Escriba los signos vitales junto al paciente y reciba una advertencia inmediata cuando un valor sea crítico.",
+     "doctor": "Vea y registre los signos vitales durante la consulta sin pedir que alguien se los traiga.",
+     "manager": "Procure que los signos vitales se registren a tiempo en todo el equipo."
+    },
+    "homevisits": {
+     "default": "Planifique su ruta, registre su llegada a cada domicilio y use el botón de seguridad en las visitas a domicilio.",
+     "nurse": "Siga su ronda, registre su llegada a cada domicilio y presione el botón de seguridad si alguna vez se siente en peligro.",
+     "doctor": "Realice sus visitas a domicilio con ruta, registro de llegada y un botón de seguridad de un solo toque."
+    },
+    "revenue": {
+     "default": "Vea los ingresos de hoy y de los últimos 7 días.",
+     "manager": "Consulte los ingresos de hoy y de esta semana desde su teléfono, esté donde esté."
+    },
+    "growth": {
+     "default": "Comparta su enlace de Kiorly y su código QR, y vea qué enlaces traen pacientes.",
+     "manager": "Vea qué enlaces y búsquedas de Kiorly traen pacientes nuevos, y cuánto le cuesta cada uno.",
+     "doctor": "Comparta el enlace de su propio perfil de Kiorly y vea cuántos pacientes le trae."
+    },
+    "b2b": {
+     "default": "Recomiende una empresa que podría ofrecer a su personal un beneficio de Kiorly."
+    }
+   },
+   "pharmacy": {
+    "rx": {
+     "default": "Verifique las recetas y vea las revisiones de seguridad en una sola cola.",
+     "pharmacist": "Trabaje la cola de verificación y vea las revisiones de interacciones y alergias antes de dispensar."
+    },
+    "barcode": {
+     "default": "Escanee cualquier caja para ver el precio, las existencias y los lotes.",
+     "counter": "Escanee una caja y responda a un cliente sobre precio y existencias sin salir del mostrador."
+    },
+    "receiving": {
+     "default": "Escanee las entregas contra la orden de compra."
+    },
+    "stockcount": {
+     "default": "Cuente las existencias escaneando lotes en lugar de anotarlas."
+    },
+    "expiry": {
+     "default": "Vea qué está por vencer o agotarse antes de que se convierta en un problema.",
+     "manager": "Detecte a tiempo los vencimientos y las existencias bajas y evite pérdidas.",
+     "pharmacist": "Vea qué lotes vencen pronto para dar salida primero a esas existencias."
+    },
+    "controlled": {
+     "default": "Gestione el registro de medicamentos controlados y las contrafirmas de testigo.",
+     "pharmacist": "Contrafirme los movimientos de medicamentos controlados desde su teléfono en lugar de buscar a un colega.",
+     "manager": "Vea de un vistazo los saldos y las discrepancias del registro de medicamentos controlados."
+    },
+    "shift": {
+     "default": "Vea las ventas de su turno y el efectivo esperado.",
+     "counter": "Vea las ventas de su turno y el efectivo esperado antes de contar la caja.",
+     "manager": "Revise las ventas y el efectivo esperado de cada turno sin esperar el informe de fin de día."
+    },
+    "customers": {
+     "default": "Busque a un cliente rápidamente."
+    },
+    "orders": {
+     "default": "Reciba alertas de pedidos nuevos de Kiorly y responda a tiempo."
+    },
+    "growth": {
+     "default": "Comparta su enlace de Kiorly y su código QR, y vea cuántos pedidos trae su propio enlace."
+    }
+   },
+   "lab": {
+    "phlebotomy": {
+     "default": "Escanee etiquetas y mantenga la cadena de custodia en las rondas de toma de muestras.",
+     "phleb": "Escanee cada tubo junto al paciente y mantenga la cadena de custodia sin papel."
+    },
+    "accession": {
+     "default": "Escanee y reciba las muestras a medida que llegan."
+    },
+    "critical": {
+     "default": "Dé por enterado y escale los valores críticos.",
+     "signatory": "Dé por enterado de los resultados críticos y vea las escalaciones esté donde esté.",
+     "tech": "Dé por enterado de un resultado crítico en cuanto se genere y vea qué ocurre después.",
+     "manager": "Asegúrese de que cada valor crítico se registre como enterado a tiempo."
+    },
+    "validation": {
+     "default": "Revise y firme los resultados.",
+     "signatory": "Revise y firme los resultados desde su teléfono para que los informes no queden esperándole.",
+     "tech": "Valide técnicamente los resultados en el mesón de trabajo y avance más rápido."
+    },
+    "worklist": {
+     "default": "Vea el avance de la lista de trabajo por sección."
+    },
+    "qc": {
+     "default": "Vea el estado del control de calidad y los bloqueos antes de procesar pacientes.",
+     "tech": "Revise el estado del control de calidad y los gráficos de Levey-Jennings antes de liberar una corrida.",
+     "manager": "Vea qué analizadores están bloqueados por el control de calidad sin ir hasta el mesón de trabajo."
+    },
+    "tat": {
+     "default": "Vigile los tiempos de respuesta y sus excesos.",
+     "manager": "Vea qué órdenes están por exceder su tiempo de respuesta y actúe antes de que ocurra."
+    },
+    "orders": {
+     "default": "Consulte las órdenes de hoy y sus detalles."
+    },
+    "reagents": {
+     "default": "Vea los reactivos con existencias bajas o por vencer.",
+     "tech": "Sepa qué reactivos están bajos antes de que falle una corrida.",
+     "manager": "Reponga los reactivos antes de que se agoten en el mesón de trabajo."
+    },
+    "growth": {
+     "default": "Comparta su enlace de Kiorly y su código QR, y vea cuántas reservas trae su propio enlace."
+    }
+   },
+   "radiology": {
+    "schedule": {
+     "default": "Vea de un vistazo las reservas de hoy por equipo."
+    },
+    "technician": {
+     "default": "Sepa qué estudios esperan imágenes."
+    },
+    "reporting": {
+     "default": "Lleve el control de los informes pendientes de redactar o revisar."
+    },
+    "critical": {
+     "default": "No pierda nunca un hallazgo crítico: dé acuse de él aquí."
+    },
+    "intake": {
+     "default": "Acepte las derivaciones que otros consultorios envían a este centro, con el código de consentimiento del paciente."
+    }
+   },
+   "dental": {
+    "workorders": {
+     "default": "Siga las coronas y las dentaduras en el laboratorio y detecte las que van con retraso."
+    },
+    "schedule": {
+     "default": "Gestione el día: confirme, registre la llegada y ubique a los pacientes por sillón."
+    },
+    "patients": {
+     "default": "Busque a un paciente y registre dientes, planes y notas desde su teléfono."
+    },
+    "recalls": {
+     "default": "Vea quién debe volver y envíe un recordatorio."
+    },
+    "sterilization": {
+     "default": "Registre los ciclos y compruebe que un paquete de instrumental es seguro antes de usarlo."
+    }
+   }
+  },
+  "req": {
+   "title": "Solicitudes de cambio de plan",
+   "asked": "{{name}} solicitó {{feature}}",
+   "askedGeneral": "{{name}} solicitó el plan Pro",
+   "meta": "{{role}} · {{date}}",
+   "more_one": "{{count}} solicitud abierta más",
+   "more": "{{count}} solicitudes abiertas más",
+   "more_many": "{{count}} de solicitudes abiertas más",
+   "more_other": "{{count}} solicitudes abiertas más",
+   "countOnly": "El personal ha solicitado un cambio de plan",
+   "countA11y": "Solicitudes de cambio de plan: {{count}}",
+   "open": "Abrir esta solicitud",
+   "tab_one": "{{count}} solicitud de cambio de plan",
+   "tab": "{{count}} solicitudes de cambio de plan",
+   "tab_many": "{{count}} de solicitudes de cambio de plan",
+   "tab_other": "{{count}} solicitudes de cambio de plan",
+   "hint": "Su personal hizo la solicitud. No cambia nada hasta que usted cambie de plan desde Facturación en la web.",
+   "role": {
+    "manager": "Gerente",
+    "doctor": "Médico",
+    "nurse": "Enfermero / enfermera",
+    "frontdesk": "Recepcionista",
+    "pharmacist": "Farmacéutico",
+    "counter": "Personal de mostrador",
+    "signatory": "Firmante",
+    "tech": "Técnico",
+    "phleb": "Flebotomista",
+    "staff": "Personal"
+   }
+  },
+  "noteLabel": "Agregar una nota (opcional)",
+  "notePlaceholder": "Por qué la necesita, por ejemplo cómo ayudaría a su trabajo",
+  "noteCount": "{{n}}/{{max}}",
+  "webPlan": {
+   "title": "Los planes se gestionan en la web",
+   "body": "Los planes se compran, se renuevan y se cancelan en la web, no dentro de esta aplicación. Sus datos se conservan sea cual sea su plan.",
+   "open": "Abrir la página de planes en la web"
+  }
+ },
+ "pushPrompt": {
+  "title": "Manténgase al tanto de lo importante",
+  "body": "Active las notificaciones para que Kiorly pueda avisarle cuando algo requiera su atención. Puede cambiarlo en cualquier momento en Mi perfil.",
+  "pointCritical": "Alertas críticas: eventos de seguridad y emergencia que no debe perder.",
+  "pointRx": "Eventos de recetas: nuevas, firmadas o listas para dispensar.",
+  "pointLab": "Eventos de laboratorio: resultados listos y valores críticos.",
+  "footnote": "Solo enviamos notificaciones de trabajo. No se envía nada sin su permiso.",
+  "allow": "Activar las notificaciones",
+  "notNow": "Ahora no",
+  "settingsTitle": "Notificaciones",
+  "settingsRow": "Notificaciones push",
+  "stateOn": "Activadas: alertas críticas, recetas y eventos de laboratorio",
+  "stateOff": "Desactivadas. Actívelas para recibir alertas críticas, recetas y eventos de laboratorio",
+  "stateDenied": "Bloqueadas en la configuración del sistema",
+  "stateUnsupported": "No disponibles en este dispositivo",
+  "openSettings": "Abrir la configuración del sistema"
+ },
+ "direction": {
+  "restart": "Cierre y vuelva a abrir la aplicación para cambiar la dirección del diseño.",
+  "gotIt": "Entendido"
+ },
+ "radiology": {
+  "prevDay": "Día anterior",
+  "nextDay": "Día siguiente",
+  "scheduleEmpty": "No hay reservas este día.",
+  "worklistEmpty": "No hay nada en espera.",
+  "technicianNote": "Iniciar, terminar y revisar la calidad de los estudios.",
+  "reportingNote": "Redactar, enviar a revisión, firmar y liberar los informes.",
+  "state": {
+   "PENDING_PAYMENT": "Pendiente de pago",
+   "CONFIRMED": "Confirmado",
+   "CHECKED_IN": "Llegada registrada",
+   "IN_PROGRESS": "En curso",
+   "COMPLETED": "Completado",
+   "CANCELLED": "Cancelado",
+   "NO_SHOW": "Inasistencia a la cita",
+   "SCREENED": "Evaluación de seguridad realizada",
+   "SCHEDULED_ON_EQUIPMENT": "Programado en el equipo",
+   "ACQUIRED": "Imágenes adquiridas",
+   "IMAGES_RECEIVED": "Imágenes recibidas",
+   "DRAFT": "Informe en borrador",
+   "IN_REVIEW": "En revisión",
+   "OTHER": "Otro",
+   "REQUESTED": "Solicitado",
+   "SIGNED": "Firmado",
+   "RELEASED": "Liberado",
+   "QC_PASSED": "Calidad aprobada",
+   "QC_FAILED": "Calidad no aprobada",
+   "INCOMPLETE": "Incompleto",
+   "TRANSFER_FAILED": "Transferencia fallida",
+   "REPEAT_REQUIRED": "Se requiere repetir",
+   "RESCHEDULED": "Reprogramado",
+   "AWAITING_SCREENING": "Pendiente de evaluación",
+   "SUPERSEDED": "Reemplazado",
+   "IDENTITY_HOLD": "Identidad por resolver",
+   "SCREENING_HOLD": "Evaluación en espera"
+  },
+  "actions": {
+   "start": "Iniciar el estudio",
+   "complete": "Adquisición completa",
+   "incomplete": "Marcar como incompleto",
+   "qcPass": "Calidad aprobada",
+   "qcFail": "Calidad no aprobada",
+   "confirm": "Confirmar",
+   "checkIn": "Registrar la llegada",
+   "noShow": "Inasistencia a la cita",
+   "cancel": "Cancelar la cita",
+   "idChecked": "Identificación verificada",
+   "placeOnMachine": "Colocar en el equipo reservado"
+  },
+  "confirmAsk": "¿Está seguro?",
+  "confirmYes": "Sí, continuar",
+  "done": "Listo.",
+  "report": {
+   "title": "Informe",
+   "technique": "Técnica",
+   "findings": "Hallazgos",
+   "impression": "Impresión diagnóstica",
+   "language": "Idioma del informe",
+   "save": "Guardar borrador",
+   "review": "Enviar a revisión por un colega",
+   "sign": "Firmar",
+   "release": "Liberar",
+   "saved": "Borrador guardado.",
+   "readOnly": "Esta versión ya no se puede editar.",
+   "version": "Versión",
+   "lockedNote": "La firma y la liberación son definitivas para esta versión. Los cambios posteriores se hacen como adenda o enmienda en la web."
+  },
+  "critical": {
+   "empty": "No hay resultados críticos.",
+   "acknowledge": "Dar por enterado",
+   "acknowledged": "Enterado",
+   "waiting": "En espera",
+   "phone": "Llame ahora al profesional de la salud",
+   "level": "Nivel de escalamiento",
+   "note": "Dé acuse solo cuando haya recibido personalmente el hallazgo."
+  },
+  "err": {
+   "generic": "No funcionó. Revise los datos e intente de nuevo.",
+   "FORBIDDEN": "Su rol no permite esta acción.",
+   "NOT_ASSIGNED_RADIOLOGIST": "Solo el radiólogo asignado puede hacerlo.",
+   "SIGNED_IMMUTABLE": "Un informe firmado no se puede editar.",
+   "PEER_REVIEW_REQUIRED": "Otro radiólogo debe aprobar primero este informe.",
+   "SELF_REVIEW_FORBIDDEN": "No puede revisar su propio informe.",
+   "INVALID_TRANSITION": "Ese paso no es posible ahora.",
+   "CANNOT_START": "El estudio aún no puede iniciar: revise la identidad, la evaluación, la derivación y el equipo.",
+   "CANNOT_RELEASE": "El informe aún no se puede liberar.",
+   "EMPTY_REPORT": "Los hallazgos y la impresión diagnóstica son obligatorios.",
+   "CREDENTIAL_NOT_VERIFIED": "Su credencial profesional no está verificada.",
+   "LICENCE_EXPIRED": "Su licencia ha vencido.",
+   "NOT_AUTHORISED_TO_ACKNOWLEDGE": "Solo el profesional de la salud responsable puede dar acuse.",
+   "SLOT_UNAVAILABLE": "Ese horario no está disponible.",
+   "STAFF_NOT_QUALIFIED": "No está habilitado para este equipo.",
+   "VERSION_CONFLICT": "Otra persona cambió esto. Actualice e intente de nuevo.",
+   "REFERRAL_NOT_VALID": "No se pudo verificar la derivación. Revise el código de consentimiento con el paciente.",
+   "REFERRAL_WITHDRAWN": "Esta derivación fue cancelada o reemplazada, o el paciente retiró su consentimiento.",
+   "INVALID_INPUT": "Faltan datos o no tienen el formato esperado."
+  },
+  "offline": "Está sin conexión. Las acciones no se envían hasta que vuelva a tener conexión.",
+  "intake": {
+   "note": "Derivaciones emitidas por otro consultorio para este centro. Solo incluyen el tipo de estudio; el motivo clínico permanece en el consultorio emisor. Acepte una con el código de consentimiento que se entregó al paciente.",
+   "empty": "No hay derivaciones en espera.",
+   "priority": "Prioridad",
+   "prio": {
+    "ROUTINE": "Rutina",
+    "URGENT": "Urgente",
+    "STAT": "Inmediata"
+   },
+   "status": {
+    "RECEIVED": "En espera",
+    "CANCELLED": "Cancelada",
+    "SUPERSEDED": "Reemplazada",
+    "CONSENT_REVOKED": "Consentimiento retirado"
+   },
+   "why": {
+    "CANCELLED": "El consultorio emisor canceló esta derivación. Las reservas y los estudios que no han comenzado no pueden realizarse.",
+    "SUPERSEDED": "El consultorio emisor reemplazó esta derivación por una versión nueva. Use la versión nueva; el trabajo no iniciado con esta no puede realizarse.",
+    "CONSENT_REVOKED": "El paciente retiró su consentimiento. El trabajo no iniciado no puede realizarse y se terminaron los accesos compartidos con otras personas."
+   },
+   "accept": "Aceptar la derivación",
+   "accepted": "Aceptada: ya se puede reservar.",
+   "patientKey": "Clave del expediente del paciente",
+   "consentToken": "Código de consentimiento del paciente",
+   "procedureCode": "Código del procedimiento",
+   "bodyRegion": "Región del cuerpo (por ejemplo HEAD)",
+   "confirm": "Aceptar",
+   "cancel": "Cancelar",
+   "done": "Derivación aceptada"
+  }
+ },
+ "homeLayout": {
+  "open": "Personalizar el inicio",
+  "hint": "Mueva u oculte secciones. Las alertas de seguridad siempre permanecen. Se guarda en este teléfono y en su cuenta de Clinic si tiene una.",
+  "up": "Subir",
+  "down": "Bajar",
+  "hide": "Ocultar",
+  "show": "Mostrar",
+  "hidden": "oculto",
+  "restore": "Restaurar el orden predeterminado",
+  "done": "Listo",
+  "upLabel": "Subir {{name}}",
+  "downLabel": "Bajar {{name}}",
+  "hideLabel": "Ocultar {{name}}",
+  "showLabel": "Mostrar {{name}}"
+ }
+}

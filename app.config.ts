@@ -49,6 +49,12 @@ export const DEV_CLIENT_PLUGINS = ["expo-dev-client", "./plugins/withDevMenuNoFa
 const exists = (p: string) => { try { return fs.existsSync(p); } catch { return false; } };
 const pick = (envName: string, local: string): string | undefined => process.env[envName] || (exists(local) ? local : undefined);
 
+/** Languages the native shell declares: ar and en always; fr and es only when their flag is ON for this build. Exported for the test. */
+export const nativeLanguages = (env: Record<string, string | undefined>): ("ar" | "en" | "fr" | "es")[] => {
+  const on = (v: string | undefined) => v === "1" || v === "true";
+  return ["ar", "en", ...(on(env.EXPO_PUBLIC_I18N_FR) ? (["fr"] as const) : []), ...(on(env.EXPO_PUBLIC_I18N_ES) ? (["es"] as const) : [])];
+};
+
 export default ({ config }: ConfigContext): ExpoConfig => {
   const profile = process.env.EAS_BUILD_PROFILE ?? process.env.APP_ENV ?? "development";
   const variant = variantFor(process.env.APP_ENV ?? process.env.EAS_BUILD_PROFILE);
@@ -57,7 +63,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   const name = displayName("business", variant);
   const id = applicationId("business", variant);
   // Localised launcher name per variant: iOS reads CFBundleDisplayName, Android the `android.app_name` entry.
-  const locales = Object.fromEntries((["en", "ar"] as const).map((l) => [l, { ...JSON.parse(fs.readFileSync(`${__dirname}/src/i18n/infoplist/${l}.json`, "utf8")), CFBundleDisplayName: displayName("business", variant, l), android: { app_name: displayName("business", variant, l) } }]));
+  // fr and es are registered with the OS (iOS per-app language list, Android locale list) only in builds where their rollout flag is ON (EXPO_PUBLIC_I18N_FR / _ES), so they stay hidden everywhere else.
+  const nativeLangs = nativeLanguages(process.env);
+  const locales = Object.fromEntries(nativeLangs.map((l) => { const nm = displayName("business", variant, l === "ar" ? "ar" : "en"); return [l, { ...JSON.parse(fs.readFileSync(`${__dirname}/src/i18n/infoplist/${l}.json`, "utf8")), CFBundleDisplayName: nm, android: { app_name: nm } }]; }));
   const icon = variant === "prod" ? config.icon : `./assets/env/icon-${variant}.png`;
   const adaptiveIcon = { ...config.android?.adaptiveIcon, ...(variant === "prod" ? {} : { foregroundImage: `./assets/env/adaptive-icon-${variant}.png` }) };
   const androidFile = pick("GOOGLE_SERVICES_JSON", "./config/firebase/google-services.json");
@@ -72,6 +80,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   const projectId = process.env.EAS_PROJECT_ID ?? (config.extra as { eas?: { projectId?: string } } | undefined)?.eas?.projectId;
   const devClient = isDevClientProfile(profile);
   const plugins = (config.plugins ?? []).filter((p) => devClient || !DEV_CLIENT_PLUGINS.includes((Array.isArray(p) ? p[0] : p) as (typeof DEV_CLIENT_PLUGINS)[number])).map((p) => (Array.isArray(p) ? p : [p, undefined]) as [string, Record<string, unknown> | undefined]).map(([name, opts]) =>
+    name === "expo-localization" ? ([name, { ...(opts ?? {}), supportedLocales: { ios: nativeLangs, android: nativeLangs } }] as [string, Record<string, unknown>]) :
     name === "expo-notifications" ? ([name, { ...(opts ?? {}), defaultChannel: "default", enableBackgroundRemoteNotifications: true }] as [string, Record<string, unknown>]) : opts ? ([name, opts] as [string, Record<string, unknown>]) : name,
   );
   return {

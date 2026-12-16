@@ -5,11 +5,14 @@ import i18next from "i18next";
 const COPY = {
   en: { title: "Something went wrong", body: "This screen stopped working. Your information is safe.", retry: "Try again", home: "Go to home" },
   ar: { title: "حدث خطأ ما", body: "توقفت هذه الشاشة عن العمل. بياناتك محفوظة.", retry: "حاول مرة أخرى", home: "العودة للرئيسية" },
+  fr: { title: "Un problème est survenu", body: "Cet écran ne fonctionne plus. Vos informations sont en sécurité.", retry: "Réessayer", home: "Aller à l’accueil" },
+  es: { title: "Algo salió mal", body: "Esta pantalla dejó de funcionar. Su información está segura.", retry: "Intentar de nuevo", home: "Ir al inicio" },
 };
 
 /** Route error boundary (expo-router `ErrorBoundary`): a screen that throws shows a way back instead of a blank page. Plain primitives only, so it still renders when a provider is the thing that failed. No error text is shown. */
 export function CrashScreen({ retry }: { error: Error; retry: () => Promise<void> | void }) {
-  const c = COPY[i18next.language?.startsWith("ar") ? "ar" : "en"];
+  const lng = i18next.language ?? "";
+  const c = COPY[lng.startsWith("ar") ? "ar" : lng.startsWith("fr") ? "fr" : lng.startsWith("es") ? "es" : "en"];
   const button = (label: string, testID: string, onPress: () => void) => (
     <Pressable testID={testID} accessibilityRole="button" onPress={onPress} style={{ minHeight: 48, minWidth: 200, borderRadius: 12, backgroundColor: "#3730A3", alignItems: "center", justifyContent: "center", paddingHorizontal: 20 }}>
       <Text style={{ color: "#FFFFFF", fontWeight: "600" }}>{label}</Text>

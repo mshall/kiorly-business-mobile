@@ -16,6 +16,7 @@ import { haptic } from "@/lib/haptics";
 import { useTheme } from "@/theme";
 import { getPosition } from "@/modules/clinic/location";
 import { activePlans, physioNoteBody, physioNoteReady, type PhysioNote, type PhysioPlanRow, FIELD_VITALS, canQueue, hiddenBy, recordPrecondition, emergencyNumber, fieldErrorKey, noteReady, parseVitals, recordSigned, vitalsBody, type FieldVisit, type FieldVital, type VisitRecord } from "@/modules/field/logic";
+import { intlTag } from "@/i18n/lang/languages";
 
 export interface CardCtx { v: FieldVisit; email: string; offlineOn: boolean; onProgress: (p: Partial<{ vitals: boolean; recorded: boolean; signed: boolean }>) => void }
 const useErr = () => { const { t } = useTranslation(); return (e: unknown) => { const a = e as ApiError; const k = fieldErrorKey(a); return k === "common.failed" && a?.message ? a.message : t(k); }; };
@@ -199,6 +200,6 @@ export function SosButton({ v, marketCode }: { v: FieldVisit; marketCode?: strin
 }
 
 export const VisitFacts = ({ v, lang }: { v: FieldVisit; lang: string }) => { const { t } = useTranslation(); return <View style={{ gap: 4 }}>
-  {v.plannedStartsAt ? <KV k={t("wcStaff.field.time")} v={new Date(v.plannedStartsAt).toLocaleTimeString(lang.startsWith("ar") ? "ar-EG-u-nu-latn" : "en-GB", { hour: "2-digit", minute: "2-digit" })} /> : null}
+  {v.plannedStartsAt ? <KV k={t("wcStaff.field.time")} v={new Date(v.plannedStartsAt).toLocaleTimeString(intlTag(lang), { hour: "2-digit", minute: "2-digit" })} /> : null}
   <KV k={t("wcStaff.field.address")} v={v.address?.masked ? t("clinic.rounds.masked") : v.address?.line1 ?? "-"} />
 </View>; };

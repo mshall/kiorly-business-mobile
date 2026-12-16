@@ -1,4 +1,5 @@
-const loc = (lang: string) => (lang.startsWith("ar") ? "ar-EG-u-nu-latn" : "en-GB");
+import { intlTag } from "@/i18n/lang/languages";
+const loc = (lang: string) => intlTag(lang);
 const TZ = "Africa/Cairo";
 /** Western digits 0-9 in every language (founder decision 28 Nov 2026). Some Hermes/iOS builds ignore `-u-nu-latn` for dates, so the result is normalised here too. */
 export const westernDigits = (s: string) => s.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x6f0));
@@ -37,7 +38,7 @@ export const localizeDigits = (value: string | number, _lang: string): string =>
 /** A whole number / count in the active language's digits (no grouping change for small counts; uses Intl grouping for large ones). */
 export const formatInt = (n: number, lang: string) => new Intl.NumberFormat(loc(lang), { maximumFractionDigits: 0 }).format(n);
 
-const UNITS = { en: { d: "d", h: "h", m: "m", over: "+" }, ar: { d: "ي", h: "س", m: "د", over: "+" } } as const;
+const UNITS = { en: { d: "d", h: "h", m: "m", over: "+" }, ar: { d: "ي", h: "س", m: "د", over: "+" }, fr: { d: "j", h: "h", m: "min", over: "+" }, es: { d: "d", h: "h", m: "min", over: "+" } } as const;
 /** Longest duration we print exactly; beyond this a stale timestamp or bad clock would show absurd values, so we cap it. */
 export const MAX_DURATION_DAYS = 999;
 
@@ -47,7 +48,7 @@ export const MAX_DURATION_DAYS = 999;
  */
 export function formatDuration(totalMinutes: number | null | undefined, lang: string): string {
   if (totalMinutes == null || !Number.isFinite(totalMinutes)) return "";
-  const u = lang.startsWith("ar") ? UNITS.ar : UNITS.en;
+  const u = lang.startsWith("ar") ? UNITS.ar : lang.startsWith("fr") ? UNITS.fr : lang.startsWith("es") ? UNITS.es : UNITS.en;
   const neg = totalMinutes < 0; const abs = Math.round(Math.abs(totalMinutes));
   const days = Math.floor(abs / 1440); const hours = Math.floor((abs % 1440) / 60); const mins = abs % 60;
   let body: string;

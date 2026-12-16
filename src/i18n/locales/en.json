@@ -168,6 +168,8 @@
     "security": "Security",
     "preferences": "Preferences",
     "language": "Language",
+    "languageBusy": "Finish what you are doing, then change the language.",
+    "languageLabel": "Language: {{name}}",
     "theme": "Appearance",
     "light": "Light",
     "dark": "Dark",

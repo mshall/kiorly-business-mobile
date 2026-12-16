@@ -1,18 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Platform, Pressable, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { layout, radii, useTheme } from "@/theme";
 import { Sheet, T } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { haptic } from "@/lib/haptics";
-import { setLanguage, type Lang } from "@/i18n";
-import { handleRestart } from "@/i18n/restart";
+import { switchLanguage } from "@/i18n";
+import { AUTONYM, SHORT, LANGS, selectableLangs, onLanguageSupportChange, toLang, type Lang } from "@/i18n/lang/languages";
 
 /** Each language is named in its OWN script (never translated), so a person who cannot read the current UI language can still find theirs. */
-export const LANGUAGES: ReadonlyArray<{ code: Lang; name: string; short: string }> = [
-  { code: "ar", name: "العربية", short: "AR" },
-  { code: "en", name: "English", short: "EN" },
-];
+export const LANGUAGES: ReadonlyArray<{ code: Lang; name: string; short: string }> = LANGS.map((code) => ({ code, name: AUTONYM[code], short: SHORT[code] }));
+/** The languages offered right now: fr and es appear only when their rollout flag is ON. Fixed order, autonyms only, never a flag icon. */
+const useOffered = () => {
+  const [, bump] = useState(0);
+  useEffect(() => onLanguageSupportChange(() => bump((n) => n + 1)), []);
+  return LANGUAGES.filter((l) => selectableLangs().includes(l.code));
+};
 
 /** ONE compact language control: a globe button with the current code that opens a bottom sheet (native feel, thumb reachable) listing العربية and English with a check on the current one.
  *  Selecting applies the language immediately; when the layout direction has to flip on a native build the app restarts through the shared restart helper.
@@ -21,16 +24,19 @@ export function LanguageMenu({ variant = "button", onChanged, testID = "language
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const [open, setOpen] = useState(false);
-  const cur: Lang = i18n.language.startsWith("ar") ? "ar" : "en";
+  const [busy, setBusy] = useState(false);
+  const offered = useOffered();
+  const cur: Lang = toLang(i18n.language);
   const info = LANGUAGES.find((l) => l.code === cur)!;
-  const label = `${t("me.language")}: ${info.name}`;
+  const label = t("me.languageLabel", { name: info.name });
   const pick = async (l: Lang) => {
-    setOpen(false);
-    if (l === cur) return;
+    setBusy(false);
+    if (l === cur) { setOpen(false); return; }
     haptic.select();
-    const flip = await setLanguage(l);
-    const restart = flip ? (await handleRestart({ force: false })) === "manual" : false;
-    onChanged?.(restart);
+    const r = await switchLanguage(l); // serialised; restarts only when the direction flips (Arabic <-> a Latin language); never writes twice
+    if (!r.ok) { if (r.reason === "busy") setBusy(true); else setOpen(false); return; } // busy: the sheet stays open and says why, before anything changed
+    setOpen(false);
+    onChanged?.(r.needsManualRestart);
   };
   return (
     <>
@@ -51,8 +57,9 @@ export function LanguageMenu({ variant = "button", onChanged, testID = "language
         </Pressable>
       )}
       <Sheet visible={open} onClose={() => setOpen(false)} title={t("me.language")} testID={`${testID}-sheet`}>
+        {busy ? <T variant="small" muted accessibilityLiveRegion="polite" testID={`${testID}-busy`}>{t("me.languageBusy")}</T> : null}
         <View accessibilityRole={Platform.OS === "web" ? undefined : "radiogroup"} style={{ gap: 8 }}>
-          {LANGUAGES.map((l) => {
+          {offered.map((l) => {
             const sel = l.code === cur;
             return (
               <Pressable key={l.code} testID={`${testID}-${l.code}`} onPress={() => void pick(l.code)} accessibilityRole="radio" accessibilityState={{ selected: sel, checked: sel }} accessibilityLabel={l.name}

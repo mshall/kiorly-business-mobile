@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 export { CrashScreen as ErrorBoundary } from "@/components/CrashScreen";
-import { Stack } from "expo-router";
+import { Stack, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import * as SplashScreen from "expo-splash-screen";
 import * as WebBrowser from "expo-web-browser";
@@ -11,7 +11,8 @@ import { Jost_400Regular, Jost_500Medium, Jost_600SemiBold, Jost_700Bold } from 
 import { IBMPlexSansArabic_400Regular, IBMPlexSansArabic_500Medium, IBMPlexSansArabic_600SemiBold, IBMPlexSansArabic_700Bold } from "@expo-google-fonts/ibm-plex-sans-arabic";
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
-import { bootstrapI18n } from "@/i18n";
+import { bootstrapI18n, switcher } from "@/i18n";
+import { setPendingRoute } from "@/lib/pendingRoute";
 import { handleRestart } from "@/i18n/restart";
 import { DirectionBanner } from "@/components/DirectionBanner";
 import { PushPrimer } from "@/components/PushPrimer";
@@ -42,6 +43,9 @@ function Shell() {
   const { colors, scheme } = useTheme();
   const { products, ready } = useSessions();
   useDeepLinkReplay();
+  const pathname = usePathname();
+  // A language switch that restarts the app reopens this screen (plain routes only; see lang/switch.ts isSafeRestoreRoute).
+  useEffect(() => { switcher.setRouteProvider(() => pathname ?? null); }, [pathname]);
   const common = {
     headerStyle: { backgroundColor: colors.surface }, headerShadowVisible: false, animation: "slide_from_right" as const, headerTintColor: colors.ink,
     headerTitleStyle: { fontFamily: fontFamily(i18n.language, "semibold"), color: colors.text }, contentStyle: { backgroundColor: colors.ground }, headerBackButtonDisplayMode: "minimal" as const,
@@ -81,7 +85,7 @@ export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({ Jost_400Regular, Jost_500Medium, Jost_600SemiBold, Jost_700Bold, IBMPlexSansArabic_400Regular, IBMPlexSansArabic_500Medium, IBMPlexSansArabic_600SemiBold, IBMPlexSansArabic_700Bold });
   useEffect(() => {
     // `needsRestart`: RTL was just forced and only applies after a JS reload. Reload in a real build; in Expo Go raise a one-time "close and reopen" banner.
-    void bootstrapI18n().then((r) => { if (r.needsRestart) void handleRestart(); }).catch(() => {}).finally(() => setI18nReady(true));
+    void bootstrapI18n().then((r) => { if (r.resumeRoute) setPendingRoute(r.resumeRoute); if (r.needsRestart) void handleRestart(); }).catch(() => {}).finally(() => setI18nReady(true));
   }, []);
   const ready = i18nReady && (fontsLoaded || !!fontError);
   const [splash, setSplash] = useState(true);

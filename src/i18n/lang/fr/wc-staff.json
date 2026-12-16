@@ -1,0 +1,327 @@
+{
+ "lite": {
+  "benefit": {
+   "clinic": {
+    "field": {
+     "default": "Gérez toute la journée de visites à domicile depuis votre téléphone, même sans réseau."
+    }
+   },
+   "dental": {
+    "register": {
+     "default": "Enregistrez les nouveaux patients à l’accueil depuis votre téléphone."
+    },
+    "forms": {
+     "default": "Approuvez les brouillons de formulaires de consentement depuis votre téléphone."
+    }
+   }
+  }
+ },
+ "signIn": {
+  "choosePractice": "Choisir le cabinet",
+  "choosePracticeHint": "Votre Kiorly Passport est invité dans plusieurs cabinets. Choisissez celui où vous connecter maintenant."
+ },
+ "tiles": {
+  "clinic": {
+   "field": {
+    "title": "Visites sur le terrain",
+    "desc": "Visites à domicile du jour : signes vitaux, notes, photos, SOS"
+   }
+  },
+  "dental": {
+   "register": {
+    "title": "Enregistrer un patient",
+    "desc": "Ajouter un nouveau patient à l’accueil"
+   },
+   "forms": {
+    "title": "Formulaires de consentement",
+    "desc": "Approuver les brouillons de formulaires"
+   }
+  }
+ },
+ "wcStaff": {
+  "ph": {
+   "stock": "Niveaux de stock",
+   "stockHint": "Tous les articles en stock dans ce site",
+   "search": "Rechercher par nom",
+   "lowOnly": "Stock faible uniquement",
+   "stockEmpty": "Aucun résultat",
+   "stockEmptyHint": "Essayez un autre nom ou désactivez Stock faible uniquement.",
+   "stockCount_one": "{{count}} article",
+   "stockCount": "{{count}} articles",
+   "stockCount_many": "{{count}} d’articles",
+   "stockCount_other": "{{count}} articles",
+   "sellable": "Vendable",
+   "blocked": "Bloqué",
+   "low": "Faible",
+   "out": "Rupture de stock",
+   "approvals": "Commandes à approuver",
+   "approvalsHint": "Bons de commande en brouillon en attente d’approbation",
+   "noDrafts": "Aucune commande en brouillon",
+   "noDraftsHint": "Les bons de commande en brouillon s’affichent ici jusqu’à leur envoi.",
+   "approval": {
+    "notRequired": "Aucune approbation requise",
+    "ready": "Approuvée",
+    "needs_one": "Encore {{count}} approbation nécessaire",
+    "needs": "Encore {{count}} approbations nécessaires",
+    "needs_many": "Encore {{count}} d’approbations nécessaires",
+    "needs_other": "Encore {{count}} approbations nécessaires"
+   },
+   "supplier": "Fournisseur",
+   "total": "Total",
+   "lines": "Lignes",
+   "votes": "Approbations",
+   "approve": "Approuver",
+   "approved": "Votre approbation a été enregistrée",
+   "noPolicy": "Cette pharmacie n’exige pas d’approbation. Les commandes sont envoyées depuis le web.",
+   "approveNotAllowed": "Votre rôle ne permet pas d’approuver les bons de commande.",
+   "purchasingOff": "Les achats ne font pas partie de la formule de cette pharmacie.",
+   "err": {
+    "REQUESTER_CANNOT_APPROVE": "La personne qui a créé une commande ne peut pas l’approuver.",
+    "ALREADY_APPROVED": "Vous avez déjà approuvé cette commande.",
+    "PO_NOT_DRAFT": "Cette commande n’est plus un brouillon.",
+    "PO_APPROVAL_REQUIRED": "Cette commande nécessite d’autres approbations avant de pouvoir être envoyée."
+   }
+  },
+  "dental": {
+   "register": "Enregistrer un patient",
+   "reg": {
+    "name": "Nom complet",
+    "dob": "Date de naissance",
+    "phone": "Numéro de téléphone",
+    "ref": "Numéro de patient",
+    "language": "Langue préférée",
+    "alerts": "Alertes médicales",
+    "allergies": "Allergies (séparées par des virgules)",
+    "anticoagulant": "Prend des anticoagulants",
+    "optIn": "Accepte les rappels par message",
+    "save": "Enregistrer",
+    "err": {
+     "ref": "Utilisez des lettres, des chiffres et des tirets (2 à 64).",
+     "name": "Saisissez le nom complet.",
+     "dob": "Saisissez la date au format AAAA-MM-JJ.",
+     "dobFuture": "La date de naissance est dans le futur.",
+     "phone": "Saisissez un numéro de téléphone valide."
+    }
+   },
+   "err": {
+    "PRICE_MISSING": "Un acte n’a pas de prix dans le barème des tarifs. Définissez-le d’abord sur le web.",
+    "ITEM_CANCELLED": "Un élément sélectionné a été annulé.",
+    "VERSION_CONFLICT": "Quelqu’un d’autre a modifié ces données. Tirez pour actualiser et réessayez.",
+    "SIGNED_IMMUTABLE": "Un formulaire approuvé ne peut pas être modifié.",
+    "FORBIDDEN": "Votre rôle ne permet pas cette action.",
+    "DUPLICATE": "Un patient portant ce numéro existe déjà.",
+    "ALREADY_EXISTS": "Cet élément existe déjà.",
+    "NOT_FOUND": "Introuvable. Tirez pour actualiser."
+   },
+   "newInvoice": "Nouvelle facture",
+   "draftInvoice_one": "Facture en brouillon ({{count}} élément)",
+   "draftInvoice": "Facture en brouillon ({{count}} éléments)",
+   "draftInvoice_many": "Facture en brouillon ({{count}} d’éléments)",
+   "draftInvoice_other": "Facture en brouillon ({{count}} éléments)",
+   "drafted": "Facture en brouillon créée",
+   "nothingToBill": "Plus rien à facturer dans les plans de traitement de ce patient",
+   "pricesFromServer": "Les prix proviennent du barème des tarifs du cabinet.",
+   "issue": "Émettre",
+   "issueTitle": "Émettre la facture {{number}} ?",
+   "issueBody": "L’émission enregistre le montant à payer. La facture ne peut ensuite plus être modifiée, seulement annulée sur le web.",
+   "issued": "Facture émise",
+   "forms": "Formulaires de consentement",
+   "formsEmpty": "Aucun formulaire pour le moment",
+   "formsReadOnly": "Seul un réviseur juridique peut approuver les formulaires. Vous pouvez consulter leur état.",
+   "tapToApprove": "Touchez pour approuver",
+   "formState": {
+    "DRAFT": "Brouillon",
+    "APPROVED": "Approuvé",
+    "RETIRED": "Retiré"
+   },
+   "formKind": {
+    "GENERAL_TREATMENT": "Traitement général",
+    "PROCEDURE": "Acte",
+    "ANAESTHESIA": "Anesthésie",
+    "EXTRACTION_SURGERY": "Extraction et chirurgie",
+    "IMPLANT": "Implant",
+    "ORTHODONTIC": "Orthodontie",
+    "IMAGING": "Imagerie",
+    "PHOTO_USE": "Utilisation des photos",
+    "DATA_PROCESSING": "Traitement des données",
+    "TREATMENT_PLAN": "Plan de traitement"
+   },
+   "approveTitle": "Approuver ce formulaire ?",
+   "approveBody": "Les patients signeront cette version à partir de maintenant. La version approuvée précédente du même type est retirée.",
+   "approve": "Approuver",
+   "approved": "Formulaire approuvé",
+   "legalRef": "Référence de la révision juridique",
+   "legalRefHint": "3 à 120 caractères, tels qu’écrits dans la révision."
+  },
+  "perio": {
+   "noneHint": "Commencez une fiche parodontale pour enregistrer les six sites de chaque dent.",
+   "start": "Commencer une fiche parodontale",
+   "newExam": "Commencer un nouvel examen parodontal",
+   "plaque": "Plaque",
+   "plaqueShort": "Plaque",
+   "meanCal": "Niveau d’attache moyen",
+   "gridHint": "Touchez une dent pour enregistrer ses six sites. Le nombre indique la poche la plus profonde.",
+   "toothA11y": "Dent {{tooth}}, {{name}} : {{n}} sites sur 6, plus profond {{max}} mm",
+   "sign": "Signer la fiche parodontale",
+   "signTitle": "Signer la fiche parodontale ?",
+   "signBody": "Une fiche signée ne peut pas être modifiée. Un examen ultérieur crée une nouvelle version.",
+   "facial": "Côté joue",
+   "palatal": "Côté palais",
+   "lingual": "Côté langue",
+   "pd": "Profondeur",
+   "rec": "Récession",
+   "bop": "Saignement",
+   "mobility": "Mobilité",
+   "furcation": "Furcation",
+   "implant": "Implant",
+   "invalid": "Certaines valeurs sont hors limites (profondeur 0 à 15 mm, récession -10 à 15 mm).",
+   "saveNext": "Enregistrer, dent suivante {{tooth}}",
+   "readOnly": "Cette fiche est signée. Elle est affichée en lecture seule.",
+   "voiceLater": "La saisie vocale sera disponible avec le service de dictée partagé.",
+   "compareTitle": "Évolution depuis la version {{n}} de l’examen",
+   "worse_one": "{{count}} site en aggravation",
+   "worse": "{{count}} sites en aggravation",
+   "worse_many": "{{count}} de sites en aggravation",
+   "worse_other": "{{count}} sites en aggravation",
+   "better_one": "{{count}} site en amélioration",
+   "better": "{{count}} sites en amélioration",
+   "better_many": "{{count}} de sites en amélioration",
+   "better_other": "{{count}} sites en amélioration",
+   "changedTeeth_one": "{{count}} dent modifiée",
+   "changedTeeth": "{{count}} dents modifiées",
+   "changedTeeth_many": "{{count}} de dents modifiées",
+   "changedTeeth_other": "{{count}} dents modifiées",
+   "noChange": "Aucun site n’a changé au-delà de la limite du cabinet.",
+   "compareNone": "Aucun examen parodontal signé antérieur à comparer.",
+   "compareLater": "La comparaison avec le dernier examen nécessite un serveur Dental plus récent.",
+   "trendTitle": "Profondeur sur les {{n}} derniers examens",
+   "trendA11y": "Site {{site}}, profondeurs {{values}} millimètres",
+   "worse2": "Aggravation de 2 mm ou plus",
+   "barWorse": "Site {{site}}, aggravation de {{mm}} mm",
+   "barBetter": "Site {{site}}, amélioration de {{mm}} mm"
+  },
+  "field": {
+   "title": {
+    "nurse": "Visites infirmières à domicile",
+    "physio": "Visites de kinésithérapie à domicile",
+    "both": "Visites sur le terrain"
+   },
+   "open": "À faire",
+   "done": "Terminé",
+   "noVisits": "Aucune visite à domicile aujourd’hui",
+   "noVisitsHint": "Les visites qui vous sont attribuées pour aujourd’hui s’affichent ici dans l’ordre.",
+   "waiting_one": "{{count}} modification en attente de synchronisation",
+   "waiting": "{{count}} modifications en attente de synchronisation",
+   "waiting_many": "{{count}} de modifications en attente de synchronisation",
+   "waiting_other": "{{count}} modifications en attente de synchronisation",
+   "offlineQueued": "Vous êtes hors ligne. Les signes vitaux, les notes et les signatures sont conservés sur ce téléphone et envoyés dès que vous serez de nouveau en ligne.",
+   "offlineBlocked": "Vous êtes hors ligne. L’enregistrement des données de terrain nécessite une connexion pour cet établissement.",
+   "step": {
+    "travel": "Trajet",
+    "arrive": "Arrivée",
+    "vitals": "Signes vitaux",
+    "record": "Note",
+    "sign": "Signature",
+    "depart": "Fin",
+    "done": "Terminé"
+   },
+   "stepNow": "Étape suivante : {{step}}",
+   "time": "Heure",
+   "address": "Adresse",
+   "finishNeedsSign": "Signez la note de visite avant de terminer la visite.",
+   "vitals": "Signes vitaux",
+   "vital": {
+    "systolic": "Systolique",
+    "diastolic": "Diastolique",
+    "pulse": "Pouls",
+    "temperatureC": "Température °C",
+    "spo2": "SpO2 %",
+    "respiratoryRate": "Respirations par min",
+    "glucoseMgDl": "Glycémie mg/dL",
+    "painScore": "Douleur 0-10"
+   },
+   "vitalsBad": "À vérifier : {{list}}",
+   "vitalsHint": "Le serveur compare les valeurs aux limites du cabinet et alerte le médecin si nécessaire.",
+   "saveVitals": "Enregistrer les signes vitaux",
+   "vitalsSaved": "Signes vitaux enregistrés",
+   "queued": "Enregistré sur ce téléphone. Il sera envoyé dès que vous serez en ligne.",
+   "note": "Note clinique",
+   "noteLabel": "Ce que vous avez constaté et fait (10 caractères au minimum)",
+   "sign": "Signer",
+   "signed": "Note de visite signée",
+   "signedBadge": "Signée",
+   "signQueued": "Signée sur ce téléphone. Elle sera envoyée après la note.",
+   "signTitle": "Signer la note de visite ?",
+   "signBody": "Une note signée ne peut pas être modifiée.",
+   "signBodyOffline": "Vous êtes hors ligne. La note et votre signature sont conservées sur ce téléphone et envoyées dans l’ordre. Si le dossier a changé entre-temps, une confirmation vous sera demandée avant tout remplacement.",
+   "onlineOnly": "Les notes nécessitent une connexion pour cet établissement.",
+   "photos": "Photos",
+   "photosHint": "Les photos vont directement dans le dossier du patient. Rien n’est conservé dans la galerie du téléphone.",
+   "takePhoto": "Prendre une photo",
+   "capture": "Capturer et téléverser",
+   "kindWound": "Plaie",
+   "kindOther": "Autre",
+   "photoConsent": "Le patient a accepté cette photo",
+   "photoSaved": "Photo enregistrée dans le dossier",
+   "family": "Nouvelles à la famille",
+   "familyTo": "Envoi à : {{names}}",
+   "familyNone": "Aucun proche n’a accepté de recevoir des nouvelles.",
+   "sendFamily": "Envoyer les nouvelles de la visite",
+   "familySent": "Nouvelles envoyées à la famille",
+   "hep": "Programme d’exercices à domicile",
+   "hepReady": "Programme prêt à partager",
+   "hepMissing": "Aucun programme rédigé pour le moment (web)",
+   "hepShare": "Partager",
+   "hepShared": "Programme partagé avec le patient",
+   "sosHold": "Maintenir pour SOS",
+   "sosHint": "Appuyez et maintenez environ une seconde pour alerter votre contact de sécurité.",
+   "sosCall": "Appeler les urgences {{n}}",
+   "sosFailed": "Le SOS n’a pas pu joindre le serveur. Appel du numéro d’urgence.",
+   "physioNote": "Note de séance",
+   "physio": {
+    "subjective": "Ce que rapporte le patient",
+    "intervention": "Traitement administré",
+    "response": "Réponse au traitement",
+    "nextPlan": "Plan pour la prochaine séance"
+   },
+   "physioSave": "Enregistrer la note de séance",
+   "physioSaved": "Note de séance enregistrée",
+   "physioOnline": "Les notes de séance nécessitent une connexion (chacune utilise une séance prévue).",
+   "physioRemaining_one": "Enregistré. Il reste {{count}} séance prévue.",
+   "physioRemaining": "Enregistré. Il reste {{count}} séances prévues.",
+   "physioRemaining_many": "Enregistré. Il reste {{count}} de séances prévues.",
+   "physioRemaining_other": "Enregistré. Il reste {{count}} séances prévues.",
+   "overCap": "Cette séance dépasse ce que l’assureur a autorisé. Poursuivez uniquement si le patient a accepté de la payer.",
+   "overCapContinue": "Payée par le patient : continuer",
+   "more": "Médicaments, échantillons et sécurité",
+   "moreHint": "Doses, échantillons de laboratoire et arrêt d’une visite à risque",
+   "discardClinicalConfirm": "Oui, abandonner ce dossier clinique",
+   "discardClinicalBody_one": "Il s’agit d’un enregistrement clinique qui n’a pas atteint le serveur. L’abandonner supprime aussi {{count}} signature en attente. Cette action est irréversible.",
+   "discardClinicalBody": "Il s’agit d’un enregistrement clinique qui n’a pas atteint le serveur. L’abandonner supprime aussi {{count}} éléments en attente. Cette action est irréversible.",
+   "discardClinicalBody_many": "Il s’agit d’un enregistrement clinique qui n’a pas atteint le serveur. L’abandonner supprime aussi {{count}} d’éléments en attente. Cette action est irréversible.",
+   "discardClinicalBody_other": "Il s’agit d’un enregistrement clinique qui n’a pas atteint le serveur. L’abandonner supprime aussi {{count}} éléments en attente. Cette action est irréversible.",
+   "err": {
+    "PHYSIO_PLAN_CLOSED": "Ce plan est clôturé.",
+    "PHYSIO_SESSIONS_EXHAUSTED": "Toutes les séances prévues ont été utilisées. Prolongez le plan sur le web.",
+    "AUTHORISED_SESSIONS_EXCEEDED": "Au-delà des séances autorisées par l’assureur.",
+    "CONSENT_REQUIRED": "Enregistrez l’accord du patient avant de prendre une photo.",
+    "VISIT_RECORD_LOCKED": "Cette note de visite a déjà été signée depuis un autre appareil.",
+    "RECORDED_AT_INVALID": "Cet enregistrement date de plus de 72 heures et ne peut pas être envoyé. Saisissez-le de nouveau.",
+    "FIELD_SCOPE_REQUIRED": "Les visites sur le terrain ne font pas partie de cet établissement.",
+    "PHYSIO_PACK_REQUIRED": "La kinésithérapie n’est pas activée pour cet établissement.",
+    "OFFLINE": "Vous êtes hors ligne. Réessayez une fois connecté.",
+    "FEATURE_DISABLED": "Cette fonction est désactivée pour votre établissement.",
+    "SCOPE_NOT_ALLOWED": "Votre profession ne permet pas d’enregistrer ceci.",
+    "RECORD_SIGNED": "Cet enregistrement est déjà signé.",
+    "RECORD_CHANGED": "L’enregistrement a changé sur le serveur. Vérifiez-le avant d’enregistrer de nouveau.",
+    "NO_FAMILY_CONSENT": "Aucun proche n’a accepté de recevoir des nouvelles.",
+    "NO_FAMILY_CONTACT": "Il n’y a aucun proche à contacter.",
+    "NO_HOME_PROGRAMME": "Aucun programme d’exercices à partager.",
+    "OUTSIDE_COVERAGE": "Vous êtes en dehors de la zone de visite.",
+    "PHOTO_TOO_LARGE": "La photo est trop volumineuse.",
+    "UPLOAD_QUARANTINED": "La photo n’a pas passé l’analyse de sécurité.",
+    "NOT_AVAILABLE": "Pas encore disponible sur ce serveur."
+   }
+  }
+ }
+}

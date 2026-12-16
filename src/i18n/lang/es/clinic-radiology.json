@@ -1,0 +1,97 @@
+{
+ "clinic": {
+  "radiology": {
+   "title": "Derivaciones de radiología",
+   "open": "Derivaciones de radiología",
+   "forPatient": "Derivaciones de {{name}}",
+   "needPatient": "Abra esta pantalla desde la página de un paciente.",
+   "empty": "No hay derivaciones de radiología para este paciente",
+   "new": "Nueva derivación",
+   "status": {
+    "draft": "Borrador",
+    "issued": "Emitida",
+    "expired": "Caducada",
+    "cancelled": "Cancelada"
+   },
+   "priority": {
+    "label": "Prioridad",
+    "ROUTINE": "Rutinaria",
+    "URGENT": "Urgente",
+    "STAT": "Inmediata (STAT)"
+   },
+   "modality": {
+    "label": "Modalidad",
+    "XR": "Radiografía",
+    "US": "Ecografía",
+    "CT": "CT (TAC)",
+    "MR": "MRI (resonancia magnética)",
+    "MG": "Mamografía",
+    "DX": "Radiografía digital",
+    "NM": "Medicina nuclear",
+    "PT": "PET (tomografía por emisión de positrones)",
+    "FL": "Fluoroscopia",
+    "BMD": "Densidad ósea",
+    "OPG": "Panorámica dental",
+    "CBCT": "CBCT dental",
+    "CEPH": "Cefalometría dental",
+    "OTHER": "Otra"
+   },
+   "exams": "Exámenes",
+   "addExam": "Agregar examen",
+   "examName": "Examen (por ejemplo, radiografía de tórax PA)",
+   "minOne": "Agregue al menos un examen.",
+   "remove": "Quitar",
+   "clinicalInfo": "Pregunta clínica",
+   "clinicalInfoHint": "Hasta 500 caracteres",
+   "centre": "Centro preferido (opcional)",
+   "version": "Versión {{n}}",
+   "validUntil": "Válida hasta el {{d}}",
+   "expired": "La derivación emitida ha caducado",
+   "trust": "Certificado por la plataforma; no es una firma legal",
+   "integrityBad": "Falló la verificación de integridad. No confíe en esta versión.",
+   "saveDraft": "Guardar y emitir",
+   "issueDraft": "Emitir",
+   "edit": "Editar borrador",
+   "amend": "Modificar derivación",
+   "cancelReferral": "Cancelar derivación",
+   "issued": "Derivación emitida",
+   "amended": "Derivación modificada (nueva versión)",
+   "cancelled": "Derivación cancelada",
+   "draftSaved": "Borrador guardado. No se ha emitido.",
+   "reason": {
+    "AMENDED": "Modificada",
+    "MODALITY_CHANGED": "Modalidad cambiada",
+    "CORRECTED": "Corregida",
+    "OTHER": "Otro",
+    "ISSUED_IN_ERROR": "Emitida por error",
+    "CLINICAL_CHANGE": "Cambio clínico",
+    "PATIENT_REQUEST": "Solicitud del paciente",
+    "DUPLICATE": "Duplicada"
+   },
+   "cancelTitle": "¿Cancelar esta derivación?",
+   "cancelBody": "La referencia del paciente deja de funcionar y se avisa al centro de diagnóstico por imagen. Indique el motivo (de 3 a 500 caracteres).",
+   "cancelWhy": "Motivo",
+   "cancelKeep": "Mantener la derivación",
+   "cancelConfirm": "Cancelar derivación",
+   "offline": {
+    "banner": "Está sin conexión. Las derivaciones nunca se guardan para más tarde: no se puede crear, cambiar ni cancelar nada hasta que vuelva a tener conexión.",
+    "blocked": "Sin conexión: no se envió nada y no se guardó nada."
+   },
+   "err": {
+    "unknown": "No hubo respuesta del servidor. Es posible que la derivación se haya enviado o no. Actualice la lista y compruébelo antes de intentarlo de nuevo. No se guardó nada en este teléfono.",
+    "notVerified": "Su verificación profesional no está completa, por lo que no puede emitir derivaciones de radiología electrónicas. Termine la verificación en la aplicación web o consulte a su responsable de la clínica.",
+    "duplicate": "Este paciente ya tiene una derivación abierta para algunos de estos exámenes.",
+    "duplicateIssue": "Emitir de todos modos",
+    "noConsent": "El paciente no ha dado su consentimiento para compartir derivaciones de radiología con un centro de diagnóstico por imagen. Registre primero el consentimiento.",
+    "featureOff": "Las derivaciones de radiología electrónicas no están activadas para su organización.",
+    "notAllowed": "Su rol no puede realizar esta acción.",
+    "cancelled": "Esta derivación fue cancelada.",
+    "notOwner": "Solo el médico que la emitió o un supervisor puede cambiar esta derivación.",
+    "notIssued": "Esta acción no está disponible en el estado actual de la derivación. Actualice la lista.",
+    "sample": "Los pacientes de ejemplo no pueden ser derivados electrónicamente.",
+    "generic": "No se pudo completar la acción. {{message}}",
+    "clinic": "No se encontró ninguna clínica para esta derivación. Abra el paciente desde su clínica."
+   }
+  }
+ }
+}

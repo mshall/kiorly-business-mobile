@@ -1,0 +1,97 @@
+{
+ "clinic": {
+  "radiology": {
+   "title": "Demandes de radiologie",
+   "open": "Demandes de radiologie",
+   "forPatient": "Demandes de {{name}}",
+   "needPatient": "Ouvrez cet écran depuis la page d’un patient.",
+   "empty": "Aucune demande de radiologie pour ce patient",
+   "new": "Nouvelle demande",
+   "status": {
+    "draft": "Brouillon",
+    "issued": "Émise",
+    "expired": "Expirée",
+    "cancelled": "Annulée"
+   },
+   "priority": {
+    "label": "Priorité",
+    "ROUTINE": "Courante",
+    "URGENT": "Urgente",
+    "STAT": "Immédiate (STAT)"
+   },
+   "modality": {
+    "label": "Modalité",
+    "XR": "Radiographie",
+    "US": "Échographie",
+    "CT": "CT (scanner)",
+    "MR": "MRI (IRM)",
+    "MG": "Mammographie",
+    "DX": "Radiographie numérique",
+    "NM": "Médecine nucléaire",
+    "PT": "TEP",
+    "FL": "Fluoroscopie",
+    "BMD": "Densité osseuse",
+    "OPG": "Panoramique dentaire",
+    "CBCT": "CBCT dentaire",
+    "CEPH": "Céphalométrie dentaire",
+    "OTHER": "Autre"
+   },
+   "exams": "Examens",
+   "addExam": "Ajouter un examen",
+   "examName": "Examen (par exemple radiographie du thorax de face)",
+   "minOne": "Ajoutez au moins un examen.",
+   "remove": "Retirer",
+   "clinicalInfo": "Question clinique",
+   "clinicalInfoHint": "500 caractères maximum",
+   "centre": "Centre préféré (facultatif)",
+   "version": "Version n° {{n}}",
+   "validUntil": "Valable jusqu’au {{d}}",
+   "expired": "La demande émise a expiré",
+   "trust": "Attesté par la plateforme ; il ne s’agit pas d’une signature légale",
+   "integrityBad": "Le contrôle d’intégrité a échoué. Ne vous fiez pas à cette version.",
+   "saveDraft": "Enregistrer et émettre",
+   "issueDraft": "Émettre",
+   "edit": "Modifier le brouillon",
+   "amend": "Modifier la demande",
+   "cancelReferral": "Annuler la demande",
+   "issued": "Demande émise",
+   "amended": "Demande modifiée (nouvelle version)",
+   "cancelled": "Demande annulée",
+   "draftSaved": "Brouillon enregistré. Il n’a pas été émis.",
+   "reason": {
+    "AMENDED": "Modifiée",
+    "MODALITY_CHANGED": "Modalité modifiée",
+    "CORRECTED": "Corrigée",
+    "OTHER": "Autre",
+    "ISSUED_IN_ERROR": "Émise par erreur",
+    "CLINICAL_CHANGE": "Changement clinique",
+    "PATIENT_REQUEST": "Demande du patient",
+    "DUPLICATE": "Doublon"
+   },
+   "cancelTitle": "Annuler cette demande ?",
+   "cancelBody": "La référence du patient cesse de fonctionner et le centre d’imagerie en est informé. Indiquez le motif (3 à 500 caractères).",
+   "cancelWhy": "Motif",
+   "cancelKeep": "Conserver la demande",
+   "cancelConfirm": "Annuler la demande",
+   "offline": {
+    "banner": "Vous êtes hors ligne. Les demandes ne sont jamais enregistrées pour plus tard : rien ne peut être créé, modifié ou annulé tant que vous n’êtes pas reconnecté.",
+    "blocked": "Hors ligne : rien n’a été envoyé et rien n’a été enregistré."
+   },
+   "err": {
+    "unknown": "Aucune réponse du serveur. La demande a peut-être été envoyée, ou non. Actualisez la liste et vérifiez avant de réessayer. Rien n’a été enregistré sur ce téléphone.",
+    "notVerified": "Votre vérification professionnelle n’est pas terminée, vous ne pouvez donc pas émettre de demandes de radiologie électroniques. Terminez la vérification dans l’application web ou demandez à votre responsable de clinique.",
+    "duplicate": "Ce patient a déjà une demande ouverte pour certains de ces examens.",
+    "duplicateIssue": "Émettre quand même",
+    "noConsent": "Le patient n’a pas consenti au partage des demandes de radiologie avec un centre d’imagerie. Enregistrez d’abord son consentement.",
+    "featureOff": "Les demandes de radiologie électroniques ne sont pas activées pour votre organisation.",
+    "notAllowed": "Votre rôle ne permet pas cette action.",
+    "cancelled": "Cette demande a été annulée.",
+    "notOwner": "Seul le médecin demandeur ou un superviseur peut modifier cette demande.",
+    "notIssued": "Cette action n’est pas disponible dans l’état actuel de la demande. Actualisez la liste.",
+    "sample": "Les patients d’exemple ne peuvent pas faire l’objet d’une demande électronique.",
+    "generic": "Impossible de terminer cette action. {{message}}",
+    "clinic": "Aucune clinique n’a été trouvée pour cette demande. Ouvrez le patient depuis sa clinique."
+   }
+  }
+ }
+}

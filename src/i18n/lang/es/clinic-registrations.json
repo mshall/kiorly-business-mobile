@@ -1,0 +1,69 @@
+{
+ "clinic": {
+  "registrations": {
+   "title": "Solicitudes de registro",
+   "open": "Solicitudes de registro",
+   "empty": "No hay solicitudes en espera",
+   "pending": "{{count}} en espera",
+   "hint": "Pacientes que se registraron mediante código QR. Compare cada solicitud con los expedientes existentes antes de aceptarla. No se fusiona nada de forma automática.",
+   "receivedAt": "Recibida el {{d}}",
+   "branch": "Sucursal",
+   "phone": "Teléfono",
+   "nationalId": "Documento nacional de identidad",
+   "dob": "Fecha de nacimiento",
+   "sexLabel": "Sexo",
+   "sex": {
+    "male": "Masculino",
+    "female": "Femenino"
+   },
+   "locality": "Zona",
+   "email": "Correo electrónico",
+   "check": "Buscar un paciente existente",
+   "checking": "Buscando…",
+   "noMatch": "No se encontró ningún paciente similar.",
+   "insufficient": "No hay datos suficientes para hacer la búsqueda.",
+   "candidates": "Posibles pacientes existentes",
+   "birthYear": "Nacimiento: {{y}}",
+   "link": "Es la misma persona: vincular",
+   "createNew": "Crear un paciente nuevo",
+   "reject": "Rechazar la solicitud",
+   "linked": "Vinculada al paciente existente",
+   "created": "Paciente nuevo creado",
+   "rejected": "Solicitud rechazada",
+   "outcome": {
+    "label": "Coincidencia",
+    "EXACT": "Misma persona (seguro)",
+    "STRONG": "Muy probablemente la misma",
+    "PROBABLE": "Probablemente la misma",
+    "POSSIBLE": "Posiblemente la misma",
+    "REVIEW": "Requiere revisión",
+    "WEAK": "Débil"
+   },
+   "createTitle": "Crear un paciente nuevo",
+   "firstEn": "Nombre (inglés)",
+   "lastEn": "Apellido (inglés)",
+   "firstAr": "Nombre (árabe)",
+   "lastAr": "Apellido (árabe)",
+   "gender": {
+    "M": "Masculino",
+    "F": "Femenino",
+    "UNKNOWN": "No indicado"
+   },
+   "createConfirm": "Crear paciente",
+   "rejectTitle": "¿Rechazar esta solicitud?",
+   "rejectBody": "Los datos que indicó el paciente se eliminan. Esta acción no se puede deshacer.",
+   "rejectKeep": "Conservar",
+   "rejectConfirm": "Rechazar",
+   "offline": "No tiene conexión. Las decisiones sobre los registros nunca se guardan para más tarde: no se cambió nada.",
+   "err": {
+    "unknown": "No hubo respuesta del servidor. Actualice la lista y compruebe antes de intentarlo de nuevo.",
+    "reviewed": "Otra persona ya revisó esta solicitud. Actualice la lista.",
+    "nationalId": "El documento nacional de identidad no coincide con la fecha de nacimiento o el sexo. Corríjalo en la web y luego acepte.",
+    "sharedPhone": "Este número de teléfono ya pertenece a otro expediente. Confirme en la web que se trata de otra persona.",
+    "featureOff": "El autorregistro no está activado para su organización.",
+    "notAllowed": "Su rol no permite revisar registros.",
+    "other": "No se pudo completar la operación. {{message}}"
+   }
+  }
+ }
+}

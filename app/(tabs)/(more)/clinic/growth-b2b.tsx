@@ -9,6 +9,7 @@ import { useRead, usePullRefresh } from "@/hooks/useRead";
 import { haptic } from "@/lib/haptics";
 import { ClinicError, Title } from "@/modules/clinic/shared";
 import { b2bProblem, SIZE_BUCKETS, type B2bList } from "@/modules/clinic/growth-b2b";
+import { intlTag } from "@/i18n/lang/languages";
 
 /** GRW-P4-C: refer a company to Kiorly (organisation admin and marketing). Company data only; tracking only, no reward. Sending needs a connection (it is never queued: a lead should not be sent twice). */
 export default function GrowthB2b() {
@@ -60,7 +61,7 @@ export default function GrowthB2b() {
                       {d.items.map((r) => (
                         <View key={r.id} style={{ gap: 2, paddingVertical: 6 }} testID={`b2b-${r.id}`}>
                           <Row style={{ justifyContent: "space-between" }}><T weight="semibold">{r.companyName}</T><Badge tone="success" label={t(`clinic.growth.b2b.status.${r.status}`)} /></Row>
-                          <T variant="caption" muted>{t(`clinic.growth.b2b.sizes.${r.sizeBucket}`)} · {new Date(r.createdAt).toLocaleDateString(lang.startsWith("ar") ? "ar-EG" : "en")}</T>
+                          <T variant="caption" muted>{t(`clinic.growth.b2b.sizes.${r.sizeBucket}`)} · {new Date(r.createdAt).toLocaleDateString(intlTag(lang))}</T>
                         </View>
                       ))}
                     </Card>

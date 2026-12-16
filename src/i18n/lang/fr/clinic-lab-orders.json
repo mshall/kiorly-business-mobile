@@ -1,0 +1,116 @@
+{
+ "clinic": {
+  "labOrders": {
+   "title": "Ordonnances d’analyses",
+   "forPatient": "Ordonnances de {{name}}",
+   "needPatient": "Ouvrez cet écran depuis la page d’un patient.",
+   "open": "Ordonnances d’analyses",
+   "empty": "Aucune ordonnance d’analyses pour ce patient",
+   "new": "Nouvelle ordonnance d’analyses",
+   "status": {
+    "draft": "Brouillon",
+    "ordered": "Prescrite",
+    "sent": "Envoyée au laboratoire",
+    "inProgress": "En cours",
+    "resulted": "Résultat rendu",
+    "critical": "Critique",
+    "cancelled": "Annulée"
+   },
+   "priority": {
+    "label": "Priorité",
+    "ROUTINE": "Courante",
+    "URGENT": "Urgente",
+    "STAT": "Immédiate (STAT)"
+   },
+   "collection": {
+    "label": "Prélèvement",
+    "LAB_VISIT": "Au laboratoire",
+    "HOME": "À domicile",
+    "EITHER": "Indifférent"
+   },
+   "tests": "Analyses",
+   "searchTests": "Rechercher dans le catalogue d’analyses",
+   "addFree": "Ajouter « {{name}} » en texte libre",
+   "freeFlag": "Texte libre, non associé à un code de laboratoire",
+   "unmapped": "Non associé",
+   "noHits": "Aucune correspondance dans le catalogue",
+   "remove": "Retirer l’analyse",
+   "minOne": "Ajoutez au moins une analyse.",
+   "clinicalInfo": "Renseignements cliniques",
+   "clinicalInfoHint": "500 caractères maximum",
+   "version": "Version n° {{n}}",
+   "validUntil": "Valable jusqu’au {{d}}",
+   "expired": "L’ordonnance émise a expiré",
+   "lab": "Laboratoire",
+   "orderNo": "N° de l’ordonnance d’analyses",
+   "saveIssue": "Émettre l’ordonnance",
+   "issueDraft": "Émettre",
+   "edit": "Modifier le brouillon",
+   "amend": "Modifier l’ordonnance",
+   "amendReason": "Motif de la modification",
+   "cancelOrder": "Annuler l’ordonnance",
+   "repeat": "Renouveler l’ordonnance",
+   "issued": "Ordonnance émise et envoyée au laboratoire",
+   "draftSaved": "Brouillon enregistré. Il n’a pas été émis.",
+   "amended": "Ordonnance modifiée (nouvelle version)",
+   "cancelled": "Ordonnance annulée",
+   "repeated": "Nouveau brouillon créé. Vérifiez-le, puis émettez-le.",
+   "reason": {
+    "AMENDED": "Modifiée",
+    "TESTS_ADDED": "Analyses ajoutées",
+    "TESTS_REMOVED": "Analyses retirées",
+    "CORRECTED": "Corrigée",
+    "OTHER": "Autre",
+    "ISSUED_IN_ERROR": "Émise par erreur",
+    "CLINICAL_CHANGE": "Changement clinique",
+    "PATIENT_REQUEST": "Demande du patient",
+    "DUPLICATE": "Doublon"
+   },
+   "cancelTitle": "Annuler cette ordonnance ?",
+   "cancelBody": "Le code QR de l’ordonnance du patient cesse de fonctionner et le laboratoire en est informé. Indiquez le motif (3 à 500 caractères).",
+   "cancelWhy": "Motif",
+   "cancelKeep": "Conserver l’ordonnance",
+   "cancelConfirm": "Annuler l’ordonnance",
+   "results": "Résultat",
+   "noResults": "Aucun résultat pour le moment",
+   "withdrawn": "Retiré par le laboratoire",
+   "ref": "Réf.",
+   "resultFrom": "De {{lab}}",
+   "critical": {
+    "title": "Valeur critique",
+    "body": "Le laboratoire a déclenché une alerte critique (niveau {{level}}). Examinez le résultat et accusez-en réception.",
+    "ack": "Accuser réception",
+    "note": "Note (facultative)",
+    "acked": "Réception du résultat critique confirmée",
+    "already": "Réception déjà confirmée",
+    "doneAt": "Réception confirmée le {{d}}",
+    "badge": "Critique, réception à confirmer"
+   },
+   "offline": {
+    "banner": "Vous êtes hors ligne. Les ordonnances d’analyses ne sont jamais enregistrées pour plus tard : rien ne peut être créé, modifié ou annulé tant que vous n’êtes pas reconnecté.",
+    "blocked": "Hors ligne : rien n’a été envoyé et rien n’a été enregistré.",
+    "cached": "Affichage de la dernière liste enregistrée. Elle peut être obsolète."
+   },
+   "err": {
+    "unknown": "Aucune réponse du serveur. L’ordonnance a peut-être été envoyée, ou non. Actualisez la liste et vérifiez avant de réessayer. Rien n’a été enregistré sur ce téléphone.",
+    "notVerified": "Votre vérification professionnelle n’est pas terminée, vous ne pouvez donc pas émettre d’ordonnances d’analyses électroniques. Terminez la vérification dans l’application web ou demandez à votre responsable de clinique.",
+    "restricted": "Ces analyses ne peuvent pas être prescrites par voie électronique sans autorisation supplémentaire :",
+    "restrictedHow": "Prescrivez-les sur papier ou demandez à l’administrateur de votre organisation de les autoriser.",
+    "duplicate": "Ce patient a déjà une ordonnance ouverte pour certaines de ces analyses.",
+    "duplicateIssue": "Émettre quand même",
+    "noConsent": "Le patient n’a pas consenti au partage des ordonnances d’analyses avec un laboratoire. Enregistrez d’abord son consentement.",
+    "featureOff": "Les ordonnances d’analyses électroniques ne sont pas activées pour votre organisation.",
+    "notAllowed": "Votre rôle ne permet pas cette action.",
+    "hasResults": "Les résultats ont déjà été diffusés ; cette ordonnance ne peut donc plus être modifiée. Établissez une nouvelle ordonnance.",
+    "cancelled": "Cette ordonnance a été annulée.",
+    "notOwner": "Seul le médecin prescripteur ou un superviseur peut modifier cette ordonnance.",
+    "clinic": "Aucune clinique n’a été trouvée pour cette ordonnance. Ouvrez le patient depuis sa clinique.",
+    "generic": "Impossible de terminer cette action. {{message}}"
+   },
+   "classification": {
+    "RESTRICTED": "Restreinte",
+    "CONTROLLED": "Contrôlée"
+   }
+  }
+ }
+}

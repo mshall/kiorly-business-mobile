@@ -1,0 +1,77 @@
+{
+ "clinic": {
+  "passportScan": {
+   "title": "Scanner l’identifiant santé",
+   "open": "Scanner l’identifiant santé",
+   "hint": "Scannez le code affiché sur le téléphone du patient. Rien n’est créé ni associé tant que vous n’avez pas confirmé. Rien n’est fusionné.",
+   "workflow": {
+    "registration": "Enregistrement",
+    "check_in": "Enregistrer l’arrivée",
+    "lookup": "Recherche"
+   },
+   "placeholder": "Scannez ou saisissez le code",
+   "working": "Vérification en cours…",
+   "waiting": "En attente de l’approbation du patient sur son téléphone.",
+   "cancel": "Arrêter d’attendre",
+   "shared": "Ce que le patient a partagé",
+   "alreadyLinked": "Cet identifiant santé est déjà associé à un patient ici. Associez-le à ce patient ; ne créez pas de nouveau patient.",
+   "outOfScope": "Cet identifiant santé est associé à un patient d’un autre site que vous ne pouvez pas voir. Contactez un administrateur.",
+   "linked": "Identifiant santé associé au patient",
+   "created": "Nouveau patient créé",
+   "ended": {
+    "CONFIRMED": "Ce scan a déjà été utilisé.",
+    "DECLINED": "Le patient a refusé.",
+    "DENIED": "Le patient a refusé.",
+    "EXPIRED": "La demande a expiré. Demandez un nouveau code.",
+    "REVOKED": "Le patient a annulé. Demandez un nouveau code.",
+    "FAILED": "Le scan n’a pas abouti. Demandez un nouveau code."
+   },
+   "err": {
+    "offline": "Vous êtes hors ligne. Les scans d’identifiant santé ne sont jamais enregistrés pour plus tard.",
+    "unknown": "Aucune réponse du serveur. Consultez la liste des patients avant de réessayer.",
+    "other": "Impossible de terminer cette opération.",
+    "notAllowed": "Votre rôle ne permet pas de scanner les identifiants santé.",
+    "PASSPORT_TOKEN_INVALID": "Ce code n’est pas un code d’identifiant santé valide.",
+    "PASSPORT_TOKEN_EXPIRED": "Ce code a expiré. Demandez-en un nouveau.",
+    "PASSPORT_TOKEN_REPLAYED": "Ce code a déjà été utilisé. Demandez-en un nouveau.",
+    "PASSPORT_TOKEN_REVOKED": "Le patient a annulé ce code.",
+    "PASSPORT_WRONG_SCOPE": "Ce code a été émis pour un autre prestataire.",
+    "PASSPORT_WRONG_PURPOSE": "Ce code a été émis pour un autre usage.",
+    "PASSPORT_SUBJECT_UNAVAILABLE": "L’identifiant santé de cette personne n’est plus disponible.",
+    "PASSPORT_GRANT_REQUIRED": "Le patient n’a pas encore partagé ses informations avec ce cabinet.",
+    "PARTNER_RATE_LIMITED": "Trop de scans. Patientez un instant.",
+    "PASSPORT_UNAVAILABLE": "L’identifiant santé n’est pas disponible pour le moment.",
+    "PASSPORT_SCAN_ALREADY_CONFIRMED": "Ce scan a déjà été confirmé.",
+    "PASSPORT_SCAN_NOT_RELEASED": "Les informations du patient ne sont plus disponibles. Scannez à nouveau.",
+    "PASSPORT_DRAFT_INCOMPLETE": "Certaines informations manquent encore.",
+    "PASSPORT_REF_ALREADY_LINKED": "Cet identifiant santé est déjà associé à un autre patient.",
+    "PATIENT_ALREADY_HAS_PASSPORT_LINK": "Ce patient est déjà associé à un autre identifiant santé."
+   }
+  },
+  "invite": {
+   "title": "Envoyer le lien d’inscription",
+   "open": "Envoyer le lien d’inscription",
+   "hint": "Le patient renseigne lui-même ses informations. Le message contient uniquement le nom du cabinet et un lien sécurisé valable 48 heures.",
+   "channel": "Envoyer par",
+   "channels": {
+    "WHATSAPP": "WhatsApp",
+    "SMS": "SMS",
+    "EMAIL": "E-mail"
+   },
+   "language": "Langue du message",
+   "lang": {
+    "ar": "Arabe",
+    "en": "Anglais"
+   },
+   "send": "Envoyer le lien",
+   "result": {
+    "sent": "Lien transmis pour envoi. Consultez le site web pour connaître l’état de la livraison.",
+    "offline": "Vous êtes hors ligne. Rien n’a été envoyé.",
+    "unknown": "Aucune réponse du serveur. Vérifiez sur le site web avant de renvoyer.",
+    "featureOff": "L’envoi de liens d’inscription n’est pas activé pour votre organisation.",
+    "notAllowed": "Votre rôle ne permet pas d’envoyer des liens d’inscription.",
+    "other": "Le lien n’a pas été envoyé."
+   }
+  }
+ }
+}

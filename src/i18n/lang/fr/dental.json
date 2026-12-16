@@ -1,0 +1,143 @@
+{
+ "tiles": {
+  "dental": {
+   "chairs": {
+    "title": "Fauteuils du jour",
+    "desc": "Fauteuils et patients réservés"
+   },
+   "odontogram": {
+    "title": "Schéma dentaire",
+    "desc": "Schéma des dents, lecture seule"
+   },
+   "sterilization": {
+    "title": "Contrôle des sachets",
+    "desc": "Ce sachet d’instruments est-il sûr à utiliser ?"
+   }
+  }
+ },
+ "dental": {
+  "unavailable": "Le module dentaire n’est pas activé pour votre compte.",
+  "chairs": {
+   "empty": "Aucun fauteuil n’a de réservation aujourd’hui",
+   "chair": "Fauteuil",
+   "free": "Aucune réservation",
+   "open": "Ouvrir le schéma dentaire de {{name}}",
+   "a11y_one": "{{chair}}, {{count}} réservation",
+   "a11y": "{{chair}}, {{count}} réservations",
+   "a11y_many": "{{chair}}, {{count}} de réservations",
+   "a11y_other": "{{chair}}, {{count}} réservations"
+  },
+  "odontogram": {
+   "numbering": "Numérotation des dents",
+   "FDI": "Numérotation FDI",
+   "UNIVERSAL": "Universelle",
+   "PALMER": "Notation de Palmer",
+   "needPatient": "Ouvrez cet écran depuis une réservation de fauteuil ou la page d’un patient.",
+   "readOnly": "Lecture seule. Le schéma se remplit dans l’application web.",
+   "version": "Version du schéma {{n}}",
+   "signed": "Signé",
+   "unsigned": "Non signé",
+   "empty": "Aucune constatation notée",
+   "select": "Sélectionnez une dent pour voir ses constatations",
+   "noFindings": "Aucune constatation sur cette dent",
+   "upper": "Supérieure",
+   "lower": "Inférieure",
+   "permanentTeeth": "Dents permanentes",
+   "primaryTeeth": "Dents temporaires",
+   "tooth": "Dent {{code}}, {{name}}",
+   "findings": "Constatations",
+   "surfaces": "Faces",
+   "otherFinding": "Autre constatation"
+  },
+  "toothName": {
+   "permanent": "{{arch}} {{side}} {{name}}",
+   "primary": "{{arch}} {{side}} {{name}}",
+   "arch": {
+    "UPPER": "Supérieure",
+    "LOWER": "Inférieure"
+   },
+   "side": {
+    "RIGHT": "droite",
+    "LEFT": "gauche"
+   }
+  },
+  "pos": {
+   "permanent": {
+    "1": "incisive centrale",
+    "2": "incisive latérale",
+    "3": "dent canine",
+    "4": "première prémolaire",
+    "5": "deuxième prémolaire",
+    "6": "première molaire",
+    "7": "deuxième molaire",
+    "8": "troisième molaire"
+   },
+   "primary": {
+    "1": "incisive centrale temporaire",
+    "2": "incisive latérale temporaire",
+    "3": "canine temporaire",
+    "4": "première molaire temporaire",
+    "5": "deuxième molaire temporaire"
+   }
+  },
+  "condition": {
+   "CARIES": "Carie",
+   "RESTORATION": "Restauration",
+   "SEALANT": "Scellement",
+   "FRACTURE": "Dent fracturée",
+   "WEAR": "Usure",
+   "CROWN": "Couronne",
+   "VENEER": "Facette",
+   "ROOT_CANAL_TREATED": "Traitement endodontique",
+   "IMPLANT": "Implant dentaire",
+   "PONTIC": "Élément intermédiaire de bridge",
+   "MISSING": "Absente",
+   "UNERUPTED": "Non sortie",
+   "PARTIALLY_ERUPTED": "Partiellement sortie",
+   "IMPACTED": "Incluse",
+   "RETAINED_ROOT": "Racine résiduelle",
+   "PERIAPICAL_LESION": "Lésion périapicale",
+   "DISCOLORATION": "Dyschromie"
+  },
+  "surface": {
+   "M": "Mésiale",
+   "D": "Distale",
+   "B": "Vestibulaire / labiale",
+   "L": "Linguale",
+   "P": "Palatine",
+   "O": "Occlusale",
+   "I": "Incisive"
+  },
+  "pack": {
+   "title": "Contrôle d’un sachet d’instruments",
+   "hint": "Saisissez ou scannez l’identifiant du sachet. La réponse provient du registre de stérilisation ; cet écran ne peut pas la modifier.",
+   "placeholder": "Identifiant du sachet",
+   "checking": "Vérification du sachet en cours",
+   "result": "Sachet {{id}}",
+   "status": {
+    "RELEASED": "Libéré",
+    "QUARANTINED": "En quarantaine",
+    "FAILED": "Échec",
+    "EXPIRED": "Périmé",
+    "ALREADY_USED": "Déjà utilisé",
+    "UNKNOWN": "Non confirmé"
+   },
+   "verdict": {
+    "RELEASED": "Libéré : utilisation autorisée",
+    "QUARANTINED": "En quarantaine : ne pas utiliser",
+    "FAILED": "Échec : ne pas utiliser",
+    "EXPIRED": "Périmé : ne pas utiliser, retraiter le sachet",
+    "ALREADY_USED": "Déjà utilisé : ne pas utiliser, retraiter le sachet",
+    "UNKNOWN": "Statut non confirmé : ne pas utiliser"
+   },
+   "noOverride": "Aucune dérogation n’est possible. Un sachet qui n’est pas libéré ne peut pas être utilisé : mettez-le de côté et prévenez le responsable de la stérilisation.",
+   "reasons": "Motifs",
+   "expires": "Expire le {{d}}",
+   "usedAt": "Utilisé le {{d}}",
+   "notFound": "Cet identifiant de sachet est introuvable. N’utilisez pas le sachet.",
+   "offline": "Vous êtes hors ligne, le sachet n’a donc pas pu être vérifié. N’utilisez pas le sachet avant sa vérification.",
+   "error": "Le sachet n’a pas pu être vérifié. N’utilisez pas le sachet avant sa vérification. {{message}}",
+   "again": "Vérifier un autre sachet"
+  }
+ }
+}

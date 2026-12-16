@@ -1,0 +1,66 @@
+{
+ "clinic": {
+  "settlement": {
+   "rate": {
+    "title": "Su tasa de comisión",
+    "hint": "Kiorly fija esta tasa. Usted puede verla aquí, pero no cambiarla. Cada pedido de Kiorly conserva la tasa vigente en el momento en que se registró.",
+    "notSet": "Tasa no definida",
+    "notSetHint": "Aún no hay ninguna tasa configurada, por lo que no se cobra ninguna comisión de Kiorly. El área de finanzas de Kiorly fija la tasa.",
+    "sourceOVERRIDE": "Tasa propia acordada para usted",
+    "sourceDEFAULT": "Tasa predeterminada",
+    "counselLabel": "Revisión del flujo de fondos por Kiorly",
+    "counsel": {
+     "NOT_REVIEWED": "Aún sin revisar",
+     "APPROVED_WITH_CONDITIONS": "Aprobado con condiciones",
+     "APPROVED": "Aprobado",
+     "REJECTED": "No aprobado"
+    },
+    "rateDisclosure": "Información sobre la tasa",
+    "termsSummary": "Resumen de las condiciones de comisión"
+   },
+   "percentOf": "{{pct}} de la tarifa",
+   "flatPer": "{{amount}} por cobro",
+   "min": "mín.",
+   "max": "máx.",
+   "stmt": {
+    "title": "Estado de liquidación",
+    "prev": "Mes anterior",
+    "next": "Mes siguiente",
+    "notConnected": "El estado de cuenta de Kiorly no está conectado en este entorno.",
+    "source": "Son las mismas cifras que ve el área de finanzas de Kiorly para su organización.",
+    "bankOnly": "Las transferencias de fondos se realizan únicamente por transferencia bancaria a su cuenta bancaria. Kiorly nunca retiene ni entrega efectivo: toda comisión sobre un pago en efectivo se acumula y se descuenta en su próxima liquidación.",
+    "reconciliation": "Conciliación",
+    "recon": {
+     "MATCHED": "Conciliado",
+     "UNMATCHED": "No conciliado",
+     "DISPUTED": "En disputa",
+     "NO_PAYOUT": "Sin transferencias este mes"
+    },
+    "cOnline": "Cobros en línea",
+    "cCashAccrued": "Comisión por efectivo acumulada",
+    "cCashNetted": "Comisión por efectivo descontada",
+    "cCashOpen": "Comisión por efectivo aún pendiente",
+    "cCashOnlyAccrued": "De ello, efectivo en la consulta: acumulada",
+    "cCashOnlyNetted": "De ello, efectivo en la consulta: descontada",
+    "cCashTransferAccrued": "De ello, transferencia de efectivo: acumulada",
+    "cCashTransferNetted": "De ello, transferencia de efectivo: descontada",
+    "cUnknownTender": "Consultas sin forma de pago indicada (excepción)",
+    "cDedCommission": "Deducción: comisión",
+    "cDedFees": "Deducción: tarifas",
+    "cDedRefunds": "Deducción: reembolsos",
+    "cDedChargebacks": "Deducción: contracargos",
+    "cNet": "Neto a pagar",
+    "cPaid": "Pagado por transferencia bancaria",
+    "payouts": "Transferencias de fondos",
+    "noPayouts": "Sin transferencias este mes.",
+    "colDeducted": "Comisión retenida"
+   }
+  },
+  "settlementPage": {
+   "title": "Comisión de Kiorly",
+   "intro": "Su tasa de comisión y su estado de liquidación. Los fija Kiorly; usted puede verlos aquí, pero no cambiarlos.",
+   "forbidden": "Las cifras de comisión son visibles para el área de finanzas y, si su organización lo permite, para los administradores.",
+   "open": "Estado de comisión de Kiorly"
+  }
+ }
+}

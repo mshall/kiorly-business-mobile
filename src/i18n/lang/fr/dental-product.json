@@ -1,0 +1,36 @@
+{
+ "tiles": {
+  "dental": {
+   "workorders": {
+    "title": "Commandes du laboratoire",
+    "desc": "Couronnes, bridges et prothèses au laboratoire"
+   }
+  }
+ },
+ "dental": {
+  "workorders": {
+   "empty": "Aucune commande de laboratoire.",
+   "due": "Échéance",
+   "overdue": "En retard",
+   "remakes": "Refabrications",
+   "items": "Articles",
+   "vendorIN_HOUSE": "Laboratoire interne",
+   "vendorEXTERNAL": "Laboratoire externe",
+   "note": "La création et l’envoi des commandes restent sur l’espace de travail web. Cette liste est en lecture seule.",
+   "state": {
+    "DRAFT": "Brouillon",
+    "SENT": "Envoyée au laboratoire",
+    "ACCEPTED_BY_VENDOR": "Acceptée par le laboratoire",
+    "IN_PRODUCTION": "En fabrication",
+    "SHIPPED": "Expédiée",
+    "RECEIVED": "Reçue",
+    "TRY_IN": "Essayage",
+    "COMPLETED": "Terminée",
+    "REMAKE_REQUESTED": "Refabrication demandée",
+    "REJECTED_BY_VENDOR": "Refusée par le laboratoire",
+    "CANCELLED": "Annulée",
+    "OTHER": "Autre"
+   }
+  }
+ }
+}

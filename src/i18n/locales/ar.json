@@ -168,6 +168,8 @@
     "security": "الأمان",
     "preferences": "التفضيلات",
     "language": "اللغة",
+    "languageBusy": "أنهِ ما تقوم به ثم غيّر اللغة.",
+    "languageLabel": "اللغة: {{name}}",
     "theme": "المظهر",
     "light": "فاتح",
     "dark": "داكن",

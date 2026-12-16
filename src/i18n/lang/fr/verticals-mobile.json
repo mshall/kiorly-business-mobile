@@ -1,0 +1,77 @@
+{
+ "radiology": {
+  "viewer": {
+   "open": "Ouvrir les images",
+   "openA11y": "Ouvrir les images de cet examen dans le visualiseur",
+   "note": "Pour consultation. Le lien est valable 5 minutes et chaque consultation est enregistrée.",
+   "err": {
+    "offline": "Vous êtes hors ligne. Les images ne s’ouvrent qu’avec une connexion.",
+    "featureOff": "Le visualiseur d’images n’est pas activé pour votre organisation.",
+    "notConfigured": "Aucun visualiseur d’images n’est encore configuré pour votre organisation.",
+    "noStudy": "Les images de cet examen ne sont pas encore associées.",
+    "forbidden": "Votre rôle ne permet pas de consulter les images.",
+    "insecure": "Le lien du visualiseur n’était pas sécurisé ; il n’a donc pas été ouvert.",
+    "generic": "Impossible d’ouvrir le visualiseur. Réessayez."
+   }
+  }
+ },
+ "dental": {
+  "billing": {
+   "none": "Aucune facture pour ce patient",
+   "invoiced": "Facturé",
+   "paid": "Payé",
+   "balance": "Montant à payer",
+   "due": "À payer : {{amount}}",
+   "drafts_one": "{{count}} facture brouillon pas encore émise",
+   "drafts_many": "{{count}} de factures brouillon pas encore émises",
+   "drafts_other": "{{count}} factures brouillon pas encore émises",
+   "state": {
+    "DRAFT": "Brouillon",
+    "UNPAID": "Impayée",
+    "PARTIALLY_PAID": "Partiellement payée",
+    "PAID": "Payée",
+    "OVERPAID": "Trop-perçu",
+    "VOID": "Annulée"
+   },
+   "webOnly": "Les remboursements et les annulations se font sur le site web."
+  }
+ },
+ "clinic": {
+  "mar": {
+   "title": "Médicaments",
+   "open": "Médicaments",
+   "needPatient": "Ouvrez cet écran depuis une visite à domicile.",
+   "orders": "Prescriptions du médecin",
+   "given": "Administrés récemment",
+   "noOrders": "Aucune prescription du médecin pour ce patient",
+   "noGiven": "Rien n’est encore enregistré",
+   "by": "Par {{name}} · jusqu’au {{date}}",
+   "expired": "Expirée",
+   "revoked": "Révoquée",
+   "controlled": "Contrôlé",
+   "record": "Enregistrer comme administré",
+   "recordTitle": "Enregistrer cette dose ?",
+   "recordBody": "{{name}}, {{dose}}, {{route}}. Le serveur vérifie la prescription, les allergies, l’horaire et le témoin avant d’enregistrer.",
+   "witness": "Nom du témoin (médicament contrôlé)",
+   "confirm": "Enregistrer la dose",
+   "recorded": "Dose enregistrée",
+   "missingDoseRoute": "Cette ligne n’a ni dose ni voie d’administration ; enregistrez-la dans la note de consultation.",
+   "offline": "Vous êtes hors ligne. Les enregistrements de médicaments ne sont jamais conservés pour plus tard : rien n’a été envoyé.",
+   "err": {
+    "unknown": "Aucune réponse du serveur. Actualisez et vérifiez avant d’enregistrer à nouveau.",
+    "featureOff": "Les enregistrements structurés de médicaments ne sont pas activés. Utilisez la note de consultation.",
+    "notAllowed": "Votre rôle ne permet pas d’enregistrer des médicaments.",
+    "generic": "Impossible d’enregistrer la dose.",
+    "DOCTOR_ORDER_REQUIRED": "Une prescription du médecin est requise.",
+    "ORDER_PATIENT_MISMATCH": "Cette prescription appartient à un autre patient.",
+    "ORDER_REVOKED": "La prescription n’est plus active.",
+    "ORDER_EXPIRED": "La prescription a expiré.",
+    "MEDICINE_NOT_IN_ORDER": "Ce médicament ne figure pas dans la prescription.",
+    "CONTROLLED_REQUIRES_WITNESS": "Un témoin est requis pour un médicament contrôlé.",
+    "ALLERGY_CONFLICT": "Arrêtez : cela correspond à une allergie enregistrée.",
+    "DUPLICATE_ADMINISTRATION": "Déjà administré dans l’intervalle minimal.",
+    "VISIT_RECORD_LOCKED": "Le dossier de consultation est signé et verrouillé."
+   }
+  }
+ }
+}

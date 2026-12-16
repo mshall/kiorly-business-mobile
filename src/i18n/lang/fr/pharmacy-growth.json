@@ -1,0 +1,163 @@
+{
+ "pharmacy": {
+  "growth": {
+   "title": "Croissance",
+   "intro": "Partagez votre propre lien et code QR Kiorly, et voyez combien de commandes ils apportent. Comptages uniquement.",
+   "readOnly": "Votre rôle permet de consulter et de partager les liens. La création et la mise en pause des liens sont réservées aux propriétaires et aux gestionnaires.",
+   "profile": {
+    "title": "Votre page Kiorly",
+    "share": "Partager",
+    "whatsapp": "WhatsApp",
+    "sms": "SMS",
+    "copy": "Copier",
+    "qr": "Afficher le QR",
+    "copied": "Copié",
+    "shareFailed": "Le partage a échoué. Copiez plutôt le lien.",
+    "none": "Créez votre premier lien ci-dessous pour obtenir une page à partager."
+   },
+   "qr": {
+    "title": "Code QR",
+    "hint": "Imprimez-le pour le comptoir de votre pharmacie ou affichez-le sur le téléphone.",
+    "loading": "Chargement du code QR",
+    "forLink": "Code QR pour {{name}}"
+   },
+   "links": {
+    "title": "Vos liens",
+    "create": "Nouveau lien",
+    "createTitle": "Créer un lien",
+    "label": "Nom",
+    "labelHint": "Par exemple : comptoir de la pharmacie",
+    "channel": "Où l’utiliserez-vous ?",
+    "save": "Créer",
+    "channelKind": {
+     "WHATSAPP_SHARE": "WhatsApp",
+     "QR_DESK": "QR pour le comptoir de la pharmacie",
+     "SOCIAL": "Réseaux sociaux",
+     "WEB_LINK": "Site web",
+     "QR_POSTER": "Affiche",
+     "SMS": "Message SMS",
+     "EMAIL_SIG": "E-mail",
+     "GOOGLE_PROFILE": "Profil Google"
+    },
+    "scope": {
+     "ORG": "Toute l’organisation",
+     "BRANCH": "Une succursale",
+     "DESK": "comptoir de la pharmacie"
+    },
+    "empty": "Aucun lien pour le moment.",
+    "emptyHint": "Créez-en un pour commencer à compter les visites et les commandes.",
+    "plan": "{{used}} liens actifs utilisés sur {{max}}",
+    "visits": "Visites",
+    "orders": "Commandes",
+    "completed": "Terminées",
+    "last30": "30 derniers jours",
+    "active": "Actif",
+    "pausedBadge": "En pause",
+    "pause": "Mettre le lien en pause",
+    "resume": "Reprendre le lien",
+    "paused": "Lien mis en pause",
+    "resumed": "Lien repris",
+    "created": "Lien créé",
+    "limitReached": "La limite de liens de votre formule est atteinte. Mettez un lien en pause ou renseignez-vous auprès de Kiorly sur une formule plus large.",
+    "needsOnline": "Cette action nécessite une connexion.",
+    "actionsTitle": "Lien"
+   },
+   "perf": {
+    "title": "30 derniers jours",
+    "none": "Aucune commande de Kiorly pour le moment.",
+    "fromLinks": "Depuis vos liens",
+    "fromKiorly": "Vous ont trouvé sur Kiorly",
+    "orders": "Commandes",
+    "completed": "Terminées",
+    "share": "{{percent}} % de vos commandes Kiorly proviennent de vos propres liens.",
+    "conversion": "Visite vers commande",
+    "pending": "Les commandes issues de vos liens apparaissent ici dès que Kiorly transmet la source de chacune.",
+    "note": "Comptages uniquement. Aucun nom de client, aucun montant."
+   },
+   "recs": {
+    "title": "Conseils",
+    "CREATE_FIRST_LINK": "Créez votre premier lien et partagez-le avec vos clients.",
+    "PRINT_COUNTER_CARD": "Imprimez la carte QR pour le comptoir de votre pharmacie.",
+    "BRANCH_NOT_LISTED_one": "{{count}} de vos établissements n’est pas encore référencé sur Kiorly. Connectez-le depuis l’espace de travail web.",
+    "BRANCH_NOT_LISTED": "{{count}} de vos établissements ne sont pas encore référencés sur Kiorly. Connectez-les depuis l’espace de travail web.",
+    "BRANCH_NOT_LISTED_many": "{{count}} de vos établissements ne sont pas encore référencés sur Kiorly. Connectez-les depuis l’espace de travail web.",
+    "BRANCH_NOT_LISTED_other": "{{count}} de vos établissements ne sont pas encore référencés sur Kiorly. Connectez-les depuis l’espace de travail web.",
+    "LINKS_UNUSED_one": "{{count}} lien n’a eu aucune visite. Partagez-le de nouveau ou mettez-le en pause.",
+    "LINKS_UNUSED": "{{count}} liens n’ont eu aucune visite. Partagez-les de nouveau ou mettez-les en pause.",
+    "LINKS_UNUSED_many": "{{count}} de liens n’ont eu aucune visite. Partagez-les de nouveau ou mettez-les en pause.",
+    "LINKS_UNUSED_other": "{{count}} liens n’ont eu aucune visite. Partagez-les de nouveau ou mettez-les en pause.",
+    "HIGH_REJECTION": "Environ {{percent}} % de vos commandes Kiorly ont été refusées ou annulées. Vérifiez le stock et les horaires d’ouverture dans l’espace de travail web."
+   },
+   "statement": {
+    "title": "Relevé des frais",
+    "none": "Aucune commission configurée."
+   },
+   "commission": {
+    "rate": {
+     "title": "Votre taux de commission",
+     "hint": "Kiorly fixe ce taux. Vous pouvez le consulter ici, mais pas le modifier. Chaque commande Kiorly conserve le taux en vigueur au moment de son enregistrement.",
+     "notSet": "Taux non défini",
+     "notSetHint": "Aucun taux n’est encore configuré, donc aucune commission Kiorly n’est prélevée. Le service financier de Kiorly fixe le taux.",
+     "sourceOVERRIDE": "Taux propre convenu pour vous",
+     "sourceDEFAULT": "Taux par défaut",
+     "counselLabel": "Revue des flux de fonds par Kiorly",
+     "counsel": {
+      "NOT_REVIEWED": "Pas encore examiné",
+      "APPROVED_WITH_CONDITIONS": "Approuvé sous conditions",
+      "APPROVED": "Approuvé",
+      "REJECTED": "Non approuvé"
+     },
+     "rateDisclosure": "Information sur le taux",
+     "termsSummary": "Résumé des conditions de commission"
+    },
+    "percentOf": "{{pct}} des frais",
+    "flatPer": "{{amount}} par paiement",
+    "min": "minimum",
+    "max": "maximum",
+    "stmt": {
+     "title": "Relevé de règlement",
+     "prev": "Mois précédent",
+     "next": "Mois suivant",
+     "notConnected": "Le relevé Kiorly n’est pas connecté dans cet environnement.",
+     "source": "Ce sont les mêmes chiffres que ceux que voit le service financier de Kiorly pour votre organisation.",
+     "bankOnly": "Les versements se font uniquement par virement bancaire sur votre compte bancaire. Kiorly ne détient ni ne verse jamais d’espèces : toute commission sur un paiement en espèces est comptabilisée et déduite de votre prochain règlement.",
+     "reconciliation": "Rapprochement",
+     "recon": {
+      "MATCHED": "Rapproché",
+      "UNMATCHED": "Non rapproché",
+      "DISPUTED": "Contesté",
+      "NO_PAYOUT": "Aucun versement ce mois-ci"
+     },
+     "cOnline": "Encaissements en ligne",
+     "cCashAccrued": "Commission sur espèces comptabilisée",
+     "cCashNetted": "Commission sur espèces déduite",
+     "cCashOpen": "Commission sur espèces encore ouverte",
+     "cCashOnlyAccrued": "Dont espèces lors de la visite : comptabilisée",
+     "cCashOnlyNetted": "Dont espèces lors de la visite : déduite",
+     "cCashTransferAccrued": "Dont transfert d’espèces : comptabilisé",
+     "cCashTransferNetted": "Dont transfert d’espèces : déduit",
+     "cUnknownTender": "Visites dont le mode de paiement n’est pas indiqué (exception)",
+     "cDedCommission": "Déduction : commission",
+     "cDedFees": "Déduction : frais",
+     "cDedRefunds": "Déduction : remboursements",
+     "cDedChargebacks": "Déduction : rétrofacturations",
+     "cNet": "Net à verser",
+     "cPaid": "Payé par virement bancaire",
+     "payouts": "Versements",
+     "noPayouts": "Aucun versement ce mois-ci.",
+     "colDeducted": "Commission retenue"
+    }
+   },
+   "notConnected": {
+    "title": "Non connecté à Kiorly",
+    "body": "Connectez votre compte à Kiorly depuis l’espace de travail web pour utiliser les liens et les codes QR."
+   },
+   "notAllowed": "Votre rôle n’a pas accès à l’onglet Croissance.",
+   "web": {
+    "hint": "Les affiches, les cartes imprimables et l’espace de travail complet sont disponibles sur le web.",
+    "open": "Ouvrir l’espace de travail web"
+   },
+   "offline": "Affichage de la dernière copie enregistrée."
+  }
+ }
+}

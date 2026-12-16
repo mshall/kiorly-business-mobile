@@ -1,0 +1,9 @@
+{
+ "qrSave": {
+  "label": "Guardar la imagen del QR",
+  "shared": "Imagen del QR lista: elija Guardar imagen",
+  "downloaded": "Imagen del QR descargada",
+  "androidFallback": "Guardar una imagen no está disponible aquí. Se comparte el enlace en su lugar.",
+  "failed": "No se pudo crear la imagen del QR. Intente de nuevo."
+ }
+}

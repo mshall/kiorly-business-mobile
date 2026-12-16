@@ -1,0 +1,116 @@
+{
+ "clinic": {
+  "labOrders": {
+   "title": "Órdenes de laboratorio",
+   "forPatient": "Órdenes de {{name}}",
+   "needPatient": "Abra esta pantalla desde la página de un paciente.",
+   "open": "Órdenes de laboratorio",
+   "empty": "No hay órdenes de laboratorio para este paciente",
+   "new": "Nueva orden de laboratorio",
+   "status": {
+    "draft": "Borrador",
+    "ordered": "Solicitada",
+    "sent": "Enviada al laboratorio",
+    "inProgress": "En curso",
+    "resulted": "Con resultado",
+    "critical": "Crítica",
+    "cancelled": "Cancelada"
+   },
+   "priority": {
+    "label": "Prioridad",
+    "ROUTINE": "Rutinaria",
+    "URGENT": "Urgente",
+    "STAT": "Inmediata (STAT)"
+   },
+   "collection": {
+    "label": "Toma de muestra",
+    "LAB_VISIT": "En el laboratorio",
+    "HOME": "A domicilio",
+    "EITHER": "Cualquiera"
+   },
+   "tests": "Pruebas",
+   "searchTests": "Buscar en el catálogo de pruebas",
+   "addFree": "Agregar «{{name}}» como texto libre",
+   "freeFlag": "Texto libre, sin código de laboratorio asociado",
+   "unmapped": "Sin asociar",
+   "noHits": "Sin coincidencias en el catálogo",
+   "remove": "Quitar prueba",
+   "minOne": "Agregue al menos una prueba.",
+   "clinicalInfo": "Información clínica",
+   "clinicalInfoHint": "Hasta 500 caracteres",
+   "version": "Versión {{n}}",
+   "validUntil": "Válida hasta el {{d}}",
+   "expired": "La orden emitida ha caducado",
+   "lab": "Laboratorio",
+   "orderNo": "N.º de orden de laboratorio",
+   "saveIssue": "Emitir orden",
+   "issueDraft": "Emitir",
+   "edit": "Editar borrador",
+   "amend": "Modificar orden",
+   "amendReason": "Motivo del cambio",
+   "cancelOrder": "Cancelar orden",
+   "repeat": "Repetir orden",
+   "issued": "Orden emitida y enviada al laboratorio",
+   "draftSaved": "Borrador guardado. No se ha emitido.",
+   "amended": "Orden modificada (nueva versión)",
+   "cancelled": "Orden cancelada",
+   "repeated": "Se creó un nuevo borrador. Revíselo y luego emítalo.",
+   "reason": {
+    "AMENDED": "Modificada",
+    "TESTS_ADDED": "Pruebas agregadas",
+    "TESTS_REMOVED": "Pruebas quitadas",
+    "CORRECTED": "Corregida",
+    "OTHER": "Otro",
+    "ISSUED_IN_ERROR": "Emitida por error",
+    "CLINICAL_CHANGE": "Cambio clínico",
+    "PATIENT_REQUEST": "Solicitud del paciente",
+    "DUPLICATE": "Duplicada"
+   },
+   "cancelTitle": "¿Cancelar esta orden?",
+   "cancelBody": "El código QR de la orden del paciente deja de funcionar y se avisa al laboratorio. Indique el motivo (de 3 a 500 caracteres).",
+   "cancelWhy": "Motivo",
+   "cancelKeep": "Mantener la orden",
+   "cancelConfirm": "Cancelar orden",
+   "results": "Resultado",
+   "noResults": "Aún no hay resultados",
+   "withdrawn": "Retirado por el laboratorio",
+   "ref": "Ref.",
+   "resultFrom": "De {{lab}}",
+   "critical": {
+    "title": "Valor crítico",
+    "body": "El laboratorio generó una alerta crítica (nivel {{level}}). Revise el resultado y confirme su recepción.",
+    "ack": "Confirmar recepción",
+    "note": "Nota (opcional)",
+    "acked": "Recepción del resultado crítico confirmada",
+    "already": "Recepción ya confirmada",
+    "doneAt": "Recepción confirmada el {{d}}",
+    "badge": "Crítico, recepción por confirmar"
+   },
+   "offline": {
+    "banner": "Está sin conexión. Las órdenes de laboratorio nunca se guardan para más tarde: no se puede crear, cambiar ni cancelar nada hasta que vuelva a tener conexión.",
+    "blocked": "Sin conexión: no se envió nada y no se guardó nada.",
+    "cached": "Se muestra la última lista guardada. Puede estar desactualizada."
+   },
+   "err": {
+    "unknown": "No hubo respuesta del servidor. Es posible que la orden se haya enviado o no. Actualice la lista y compruébelo antes de intentarlo de nuevo. No se guardó nada en este teléfono.",
+    "notVerified": "Su verificación profesional no está completa, por lo que no puede emitir órdenes de laboratorio electrónicas. Termine la verificación en la aplicación web o consulte a su responsable de la clínica.",
+    "restricted": "Estas pruebas no se pueden solicitar electrónicamente sin una autorización adicional:",
+    "restrictedHow": "Solicítelas en papel o pida al administrador de su organización que las autorice.",
+    "duplicate": "Este paciente ya tiene una orden abierta para algunas de estas pruebas.",
+    "duplicateIssue": "Emitir de todos modos",
+    "noConsent": "El paciente no ha dado su consentimiento para compartir órdenes de laboratorio con un laboratorio. Registre primero el consentimiento.",
+    "featureOff": "Las órdenes de laboratorio electrónicas no están activadas para su organización.",
+    "notAllowed": "Su rol no puede realizar esta acción.",
+    "hasResults": "Los resultados ya se liberaron, por lo que esta orden ya no se puede cambiar. Emita una nueva orden.",
+    "cancelled": "Esta orden fue cancelada.",
+    "notOwner": "Solo el médico que la solicitó o un supervisor puede cambiar esta orden.",
+    "clinic": "No se encontró ninguna clínica para esta orden. Abra el paciente desde su clínica.",
+    "generic": "No se pudo completar la acción. {{message}}"
+   },
+   "classification": {
+    "RESTRICTED": "Restringida",
+    "CONTROLLED": "Controlada"
+   }
+  }
+ }
+}
