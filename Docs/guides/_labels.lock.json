@@ -1,0 +1,497 @@
+{
+ "bm": {
+  "sourceVersion": "kiorly-business-mobile@76f47a2",
+  "keys": {
+   "common.cancel": {
+    "ar": "إلغاء",
+    "en": "Cancel",
+    "fr": "Annuler",
+    "es": "Cancelar"
+   },
+   "common.failed": {
+    "ar": "حدث خطأ ما",
+    "en": "Something went wrong",
+    "fr": "Une erreur s’est produite",
+    "es": "Algo salió mal"
+   },
+   "deskPay.cashAmount": {
+    "ar": "المبلغ المستلم نقدًا",
+    "en": "Amount received in cash"
+   },
+   "deskPay.cashRecorded": {
+    "ar": "تم تسجيل النقد",
+    "en": "Cash recorded"
+   },
+   "deskPay.check": {
+    "ar": "تحقق من الحالة",
+    "en": "Check status"
+   },
+   "deskPay.createLink": {
+    "ar": "إنشاء رابط ورمز الدفع",
+    "en": "Create payment link and QR"
+   },
+   "deskPay.deposit": {
+    "ar": "عربون",
+    "en": "Deposit"
+   },
+   "deskPay.err.FEATURE_DISABLED": {
+    "ar": "الدفع الإلكتروني غير مفعّل لمؤسستك. سجّل الدفع النقدي بدلًا منه.",
+    "en": "Online payment is not switched on for your organisation. Record cash instead."
+   },
+   "deskPay.full": {
+    "ar": "المبلغ كاملًا",
+    "en": "Full amount"
+   },
+   "deskPay.noSubject": {
+    "ar": "افتح هذه الشاشة من حجز أو فاتورة.",
+    "en": "Open this screen from a booking or an invoice."
+   },
+   "deskPay.offline": {
+    "ar": "أنت غير متصل. إجراءات الدفع لا تُحفظ لوقت لاحق أبدًا: لن يُرسل شيء.",
+    "en": "You are offline. Payment actions are never saved for later: nothing will be sent."
+   },
+   "deskPay.open": {
+    "ar": "الدفع",
+    "en": "Payment"
+   },
+   "deskPay.recordCash": {
+    "ar": "تسجيل النقد",
+    "en": "Record cash"
+   },
+   "deskPay.refundState.PENDING": {
+    "ar": "قيد التنفيذ",
+    "en": "in progress"
+   },
+   "deskPay.refundState.SUCCEEDED": {
+    "ar": "تم",
+    "en": "done"
+   },
+   "deskPay.state.failed": {
+    "ar": "غير مدفوع",
+    "en": "Not paid"
+   },
+   "deskPay.state.paid": {
+    "ar": "مدفوع",
+    "en": "Paid"
+   },
+   "deskPay.state.pending": {
+    "ar": "بانتظار المريض",
+    "en": "Waiting for the patient"
+   },
+   "devices.empty": {
+    "ar": "لا توجد أجهزة مسجلة",
+    "en": "No registered devices",
+    "fr": "Aucun appareil enregistré",
+    "es": "No hay dispositivos registrados"
+   },
+   "devices.revoke": {
+    "ar": "تسجيل خروج هذا الجهاز",
+    "en": "Sign out this device",
+    "fr": "Déconnecter cet appareil",
+    "es": "Cerrar sesión en este dispositivo"
+   },
+   "devices.revoked": {
+    "ar": "تم تسجيل الخروج",
+    "en": "Signed out",
+    "fr": "Déconnecté",
+    "es": "Sesión cerrada"
+   },
+   "devices.thisDevice": {
+    "ar": "هذا الجهاز",
+    "en": "This device",
+    "fr": "Cet appareil",
+    "es": "Este dispositivo"
+   },
+   "inbox.ack": {
+    "ar": "إقرار",
+    "en": "Acknowledge",
+    "fr": "Prendre en compte",
+    "es": "Dar por enterado"
+   },
+   "inbox.ackNote": {
+    "ar": "ملاحظة (اختياري)",
+    "en": "Note (optional)",
+    "fr": "Note (facultatif)",
+    "es": "Nota (opcional)"
+   },
+   "inbox.ackSuccess": {
+    "ar": "تم إقرار التنبيه",
+    "en": "Alert acknowledged",
+    "fr": "Alerte prise en compte",
+    "es": "Alerta registrada como enterada"
+   },
+   "inbox.acked": {
+    "ar": "تم الإقرار",
+    "en": "Acknowledged",
+    "fr": "Pris en compte",
+    "es": "Enterado"
+   },
+   "inbox.alerts": {
+    "ar": "تنبيهات السلامة",
+    "en": "Safety alerts",
+    "fr": "Alertes de sécurité",
+    "es": "Alertas de seguridad"
+   },
+   "inbox.markAll": {
+    "ar": "تحديد الكل كمقروء",
+    "en": "Mark all read",
+    "fr": "Tout marquer comme lu",
+    "es": "Marcar todo como leído"
+   },
+   "inbox.needsPro": {
+    "ar": "الرسائل تتطلب الباقة الاحترافية",
+    "en": "Messages need the Pro plan",
+    "fr": "Les messages nécessitent la formule Pro",
+    "es": "Los mensajes requieren el plan Pro"
+   },
+   "inbox.noAlerts": {
+    "ar": "لا توجد تنبيهات سلامة مفتوحة",
+    "en": "No open safety alerts",
+    "fr": "Aucune alerte de sécurité ouverte",
+    "es": "No hay alertas de seguridad abiertas"
+   },
+   "me.accounts": {
+    "ar": "الحسابات المتصلة",
+    "en": "Connected accounts",
+    "fr": "Comptes connectés",
+    "es": "Cuentas conectadas"
+   },
+   "me.devices": {
+    "ar": "الأجهزة والجلسات",
+    "en": "Devices and sessions",
+    "fr": "Appareils et sessions",
+    "es": "Dispositivos y sesiones"
+   },
+   "me.immediately": {
+    "ar": "فورًا",
+    "en": "Immediately",
+    "fr": "Immédiatement",
+    "es": "Inmediatamente"
+   },
+   "me.lock": {
+    "ar": "قفل التطبيق بالبصمة",
+    "en": "Biometric app lock",
+    "fr": "Verrouillage biométrique de l’application",
+    "es": "Bloqueo biométrico de la aplicación"
+   },
+   "me.lockGrace": {
+    "ar": "القفل بعد",
+    "en": "Lock after",
+    "fr": "Verrouiller après",
+    "es": "Bloquear después de"
+   },
+   "me.lockUnavailable": {
+    "ar": "البصمة غير متاحة على هذا الجهاز",
+    "en": "Biometrics are not available on this device",
+    "fr": "La biométrie n’est pas disponible sur cet appareil",
+    "es": "La biometría no está disponible en este dispositivo"
+   },
+   "me.signOutAll": {
+    "ar": "الخروج من كل الحسابات",
+    "en": "Sign out of everything",
+    "fr": "Tout déconnecter",
+    "es": "Cerrar todas las sesiones"
+   },
+   "pushPrompt.openSettings": {
+    "ar": "فتح إعدادات النظام",
+    "en": "Open system settings",
+    "fr": "Ouvrir les paramètres du système",
+    "es": "Abrir la configuración del sistema"
+   },
+   "pushPrompt.settingsRow": {
+    "ar": "الإشعارات الفورية",
+    "en": "Push notifications",
+    "fr": "Notifications push",
+    "es": "Notificaciones push"
+   },
+   "pushPrompt.stateDenied": {
+    "ar": "محظورة من إعدادات النظام",
+    "en": "Blocked in system settings",
+    "fr": "Bloquées dans les paramètres du système",
+    "es": "Bloqueadas en la configuración del sistema"
+   },
+   "pushPrompt.stateOn": {
+    "ar": "مفعّلة: تنبيهات حرجة وأحداث الوصفات والمختبر",
+    "en": "On: critical alerts, Rx and lab events",
+    "fr": "Activées : alertes critiques, ordonnances et événements de laboratoire",
+    "es": "Activadas: alertas críticas, recetas y eventos de laboratorio"
+   },
+   "pushPrompt.stateUnsupported": {
+    "ar": "غير متاحة على هذا الجهاز",
+    "en": "Not available on this device",
+    "fr": "Non disponibles sur cet appareil",
+    "es": "No disponibles en este dispositivo"
+   },
+   "signIn.addAccount": {
+    "ar": "إضافة منتج آخر",
+    "en": "Add another product",
+    "fr": "Ajouter un autre produit",
+    "es": "Agregar otro producto"
+   },
+   "signIn.choosePractice": {
+    "ar": "اختر العيادة",
+    "en": "Choose the practice",
+    "fr": "Choisir le cabinet",
+    "es": "Elegir el consultorio"
+   },
+   "signIn.chooseProduct": {
+    "ar": "اختر منتجًا آخر",
+    "en": "Choose another product",
+    "fr": "Choisir un autre produit",
+    "es": "Elegir otro producto"
+   },
+   "signIn.connected": {
+    "ar": "متصل",
+    "en": "Connected",
+    "fr": "Connecté",
+    "es": "Conectado"
+   },
+   "signIn.email": {
+    "ar": "البريد الإلكتروني",
+    "en": "Email",
+    "fr": "E-mail",
+    "es": "Correo electrónico"
+   },
+   "signIn.invalid": {
+    "ar": "البريد أو كلمة المرور غير صحيحة",
+    "en": "Wrong email or password",
+    "fr": "E-mail ou mot de passe incorrect",
+    "es": "Correo electrónico o contraseña incorrectos"
+   },
+   "signIn.method": {
+    "ar": "طريقة الدخول",
+    "en": "Sign-in method",
+    "fr": "Méthode de connexion",
+    "es": "Método de inicio de sesión"
+   },
+   "signIn.methodPassport": {
+    "ar": "كيورلي باسبورت",
+    "en": "Kiorly Passport",
+    "fr": "Kiorly Passport",
+    "es": "Kiorly Passport"
+   },
+   "signIn.methodPassword": {
+    "ar": "كلمة المرور",
+    "en": "Password",
+    "fr": "Mot de passe",
+    "es": "Contraseña"
+   },
+   "signIn.mfa": {
+    "ar": "رمز التحقق",
+    "en": "Verification code",
+    "fr": "Code de vérification",
+    "es": "Código de verificación"
+   },
+   "signIn.network": {
+    "ar": "تعذّر الوصول إلى الخادم. تحقق من الاتصال.",
+    "en": "Cannot reach the server. Check your connection.",
+    "fr": "Impossible de joindre le serveur. Vérifiez votre connexion.",
+    "es": "No se puede conectar con el servidor. Revise su conexión."
+   },
+   "signIn.passport": {
+    "ar": "الدخول عبر كيورلي باسبورت",
+    "en": "Sign in with Kiorly Passport",
+    "fr": "Se connecter avec Kiorly Passport",
+    "es": "Iniciar sesión con Kiorly Passport"
+   },
+   "signIn.passportDismissedTitle": {
+    "ar": "لم يكتمل تسجيل الدخول",
+    "en": "Sign-in did not finish",
+    "fr": "La connexion n’a pas abouti",
+    "es": "No se completó el inicio de sesión"
+   },
+   "signIn.passportNotLinked": {
+    "ar": "حساب كيورلي باسبورت هذا غير مرتبط بحساب موظف في {{product}}. اطلب من المالك إضافة رقم هاتفك الموثّق.",
+    "en": "This Kiorly Passport is not linked to a {{product}} staff account. Ask your owner to add your verified phone number.",
+    "fr": "Ce Kiorly Passport n’est pas relié à un compte de membre de l’équipe {{product}}. Demandez à votre propriétaire d’ajouter votre numéro de téléphone vérifié.",
+    "es": "Este Kiorly Passport no está vinculado a una cuenta de miembro del equipo de {{product}}. Pida a su propietario que agregue su número de teléfono verificado."
+   },
+   "signIn.passportUnsupported": {
+    "ar": "{{product}} لا يقبل الدخول عبر كيورلي باسبورت بعد. استخدم حساب المنتج.",
+    "en": "{{product}} does not accept Kiorly Passport sign-in yet. Use your product login.",
+    "fr": "{{product}} n’accepte pas encore la connexion avec Kiorly Passport. Utilisez l’identifiant de votre produit.",
+    "es": "{{product}} aún no admite el inicio de sesión con Kiorly Passport. Use el acceso de su producto."
+   },
+   "signIn.password": {
+    "ar": "كلمة المرور",
+    "en": "Password",
+    "fr": "Mot de passe",
+    "es": "Contraseña"
+   },
+   "signIn.submit": {
+    "ar": "دخول",
+    "en": "Sign in",
+    "fr": "Se connecter",
+    "es": "Iniciar sesión"
+   },
+   "signIn.subtitle": {
+    "ar": "اختر منتج مكان عملك",
+    "en": "Choose your workplace product",
+    "fr": "Choisissez votre produit de travail",
+    "es": "Elija el producto de su lugar de trabajo"
+   },
+   "signIn.title": {
+    "ar": "تسجيل الدخول",
+    "en": "Sign in",
+    "fr": "Se connecter",
+    "es": "Iniciar sesión"
+   },
+   "signIn.tryAgain": {
+    "ar": "حاول مرة أخرى",
+    "en": "Try again",
+    "fr": "Réessayer",
+    "es": "Intentar de nuevo"
+   },
+   "signOutDlg.confirm": {
+    "ar": "تسجيل الخروج",
+    "en": "Sign out",
+    "fr": "Se déconnecter",
+    "es": "Cerrar sesión"
+   },
+   "signOutDlg.menuHint": {
+    "ar": "اختر ما تريد الخروج منه",
+    "en": "Choose what to sign out of",
+    "fr": "Choisissez ce dont vous voulez vous déconnecter",
+    "es": "Elija de qué desea cerrar sesión"
+   },
+   "signOutDlg.open": {
+    "ar": "تسجيل الخروج",
+    "en": "Sign out",
+    "fr": "Se déconnecter",
+    "es": "Cerrar sesión"
+   },
+   "signOutDlg.unsent": {
+    "ar": "لم يصل {{count}} سجل إلى الخادم بعد. تسجيل الخروج يحذفها من هذا الهاتف.",
+    "en": "{{count}} record(s) have not reached the server yet. Signing out deletes them from this phone.",
+    "fr": "{{count}} enregistrements n’ont pas encore atteint le serveur. La déconnexion les supprime de ce téléphone.",
+    "es": "{{count}} registros aún no han llegado al servidor. Al cerrar sesión se eliminarán de este teléfono."
+   },
+   "sync.conflictTitle": {
+    "ar": "تغيّر هذا السجل على الخادم",
+    "en": "This record changed on the server",
+    "fr": "Cet enregistrement a changé sur le serveur",
+    "es": "Este registro cambió en el servidor"
+   },
+   "sync.discard": {
+    "ar": "تجاهل",
+    "en": "Discard",
+    "fr": "Abandonner",
+    "es": "Descartar"
+   },
+   "sync.emptyQueue": {
+    "ar": "لا شيء بانتظار المزامنة",
+    "en": "Nothing is waiting to sync",
+    "fr": "Rien n’attend d’être synchronisé",
+    "es": "No hay nada en espera de sincronizar"
+   },
+   "sync.failed": {
+    "ar": "{{count}} فشل",
+    "en": "{{count}} failed",
+    "fr": "{{count}} échecs",
+    "es": "{{count}} fallidos"
+   },
+   "sync.keepMine": {
+    "ar": "الاحتفاظ بتعديلي",
+    "en": "Keep my change",
+    "fr": "Conserver ma modification",
+    "es": "Conservar mi cambio"
+   },
+   "sync.mine": {
+    "ar": "تعديلي",
+    "en": "My change",
+    "fr": "Ma modification",
+    "es": "Mi cambio"
+   },
+   "sync.offlineBanner": {
+    "ar": "أنت غير متصل. يتم حفظ التغييرات على هذا الجهاز.",
+    "en": "You are offline. Changes are saved on this device.",
+    "fr": "Vous êtes hors ligne. Les modifications sont enregistrées sur cet appareil.",
+    "es": "Está sin conexión. Los cambios se guardan en este dispositivo."
+   },
+   "sync.online": {
+    "ar": "متصل",
+    "en": "Online",
+    "fr": "En ligne",
+    "es": "Con conexión"
+   },
+   "sync.opStatus.failed": {
+    "ar": "فشل",
+    "en": "Failed",
+    "fr": "Échec",
+    "es": "Fallido"
+   },
+   "sync.retry": {
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "fr": "Réessayer",
+    "es": "Intentar de nuevo"
+   },
+   "sync.serverCopy": {
+    "ar": "نسخة الخادم",
+    "en": "Server copy",
+    "fr": "Copie du serveur",
+    "es": "Copia del servidor"
+   },
+   "sync.syncNow": {
+    "ar": "زامن الآن",
+    "en": "Sync now",
+    "fr": "Synchroniser maintenant",
+    "es": "Sincronizar ahora"
+   },
+   "sync.synced": {
+    "ar": "تمت المزامنة",
+    "en": "All synced",
+    "fr": "Tout est synchronisé",
+    "es": "Todo sincronizado"
+   },
+   "sync.title": {
+    "ar": "المزامنة وبدون اتصال",
+    "en": "Sync and offline",
+    "fr": "Synchronisation et hors ligne",
+    "es": "Sincronización y modo sin conexión"
+   },
+   "tabs.inbox": {
+    "ar": "الوارد",
+    "en": "Inbox",
+    "fr": "Messages",
+    "es": "Mensajes"
+   },
+   "tabs.more": {
+    "ar": "المزيد",
+    "en": "More",
+    "fr": "Plus",
+    "es": "Más"
+   },
+   "ws.addBusinessWeb": {
+    "ar": "تسجيل نشاط آخر يتم من الموقع حالياً.",
+    "en": "Registering another business is done on the web for now.",
+    "fr": "L’enregistrement d’une autre activité se fait pour l’instant sur le web.",
+    "es": "Por ahora, el registro de otro negocio se hace en la web."
+   },
+   "ws.current": {
+    "ar": "تعمل بصفة",
+    "en": "Working as",
+    "fr": "Connecté en tant que",
+    "es": "Trabajando como"
+   },
+   "ws.platformUnavailable": {
+    "ar": "مساحات عمل المهنيين والمستشفيات والسفر غير متاحة في هذا الإصدار.",
+    "en": "Professional, hospital and travel workspaces are not available in this version.",
+    "fr": "Les espaces professionnel, hôpital et voyage ne sont pas disponibles dans cette version.",
+    "es": "Los espacios profesional, hospitalario y de viajes no están disponibles en esta versión."
+   },
+   "ws.platformUnconfigured": {
+    "ar": "لا يوجد عنوان للمنصة في هذه النسخة، لذلك مساحات العمل المهنية والمستشفيات والسفر غير متاحة.",
+    "en": "This build has no platform address, so professional, hospital and travel workspaces are not available.",
+    "fr": "Cette version n’a pas d’adresse de plateforme : les espaces professionnel, hôpital et voyage ne sont donc pas disponibles.",
+    "es": "Esta versión no tiene dirección de plataforma, por lo que los espacios profesional, hospitalario y de viajes no están disponibles."
+   },
+   "ws.title": {
+    "ar": "مساحات العمل",
+    "en": "Workspaces",
+    "fr": "Espaces de travail",
+    "es": "Espacios de trabajo"
+   }
+  }
+ }
+}
