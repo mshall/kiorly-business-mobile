@@ -1,0 +1,5791 @@
+{
+ "generatedFrom": "tools/guides/inventory.mjs",
+ "surfaces": [
+  {
+   "id": "bm-shell",
+   "product": "kiorly-for-business-mobile",
+   "module": "shell, account, shared services",
+   "owner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kfb-business-mobile@76f47a2",
+   "filesScanned": 18,
+   "actionKeys": [
+    {
+     "key": "calendar.empty",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/calendar.tsx"
+     ]
+    },
+    {
+     "key": "calendar.emptyHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/calendar.tsx"
+     ]
+    },
+    {
+     "key": "calendar.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/calendar.tsx"
+     ]
+    },
+    {
+     "key": "common.back",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/search.tsx",
+      "app/(tabs)/(more)/upgrade.tsx"
+     ]
+    },
+    {
+     "key": "common.cancel",
+     "dynamic": false,
+     "files": [
+      "src/components/SignOutSheet.tsx"
+     ]
+    },
+    {
+     "key": "common.done",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/index.tsx"
+     ]
+    },
+    {
+     "key": "common.search",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/index.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.amountOptional",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.cash",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.cashAmount",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.cashRadiology",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.check",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.createLink",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.deposit",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.err.FEATURE_DISABLED",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.full",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.history",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.none",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.online",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.purpose.${x.purpose}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.qrA11y",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.recordCash",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.refunded",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.shareLink",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.signedNote",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.state.${u}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/pay/collect.tsx"
+     ]
+    },
+    {
+     "key": "devices.active",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/devices.tsx"
+     ]
+    },
+    {
+     "key": "devices.empty",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/devices.tsx"
+     ]
+    },
+    {
+     "key": "devices.revoke",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/devices.tsx"
+     ]
+    },
+    {
+     "key": "devices.revoked",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/devices.tsx"
+     ]
+    },
+    {
+     "key": "devices.thisDevice",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/devices.tsx"
+     ]
+    },
+    {
+     "key": "home.quick",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/index.tsx"
+     ]
+    },
+    {
+     "key": "home.searchAll",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/index.tsx"
+     ]
+    },
+    {
+     "key": "home.upgradeCta",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "inbox.ack",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "inbox.ackedBy",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "inbox.ackNote",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "inbox.alerts",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "inbox.markAll",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "inbox.messages",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "inbox.needsPro",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "inbox.noAlerts",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "inbox.noAlertsHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "inbox.noMessages",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "inbox.sendTest",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "inbox.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "lite.forYou",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/upgrade.tsx"
+     ]
+    },
+    {
+     "key": "lite.inboxNote",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "lite.meSee",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "lite.planBadge",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/upgrade.tsx"
+     ]
+    },
+    {
+     "key": "lite.pro",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/upgrade.tsx"
+     ]
+    },
+    {
+     "key": "lite.roles.${group}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/upgrade.tsx"
+     ]
+    },
+    {
+     "key": "lite.tileA11y",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/upgrade.tsx"
+     ]
+    },
+    {
+     "key": "lite.webPlan.open",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/upgrade.tsx"
+     ]
+    },
+    {
+     "key": "me.about",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "me.accounts",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "me.dark",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "me.immediately",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "me.language",
+     "dynamic": false,
+     "files": [
+      "src/components/LanguageMenu.tsx"
+     ]
+    },
+    {
+     "key": "me.languageBusy",
+     "dynamic": false,
+     "files": [
+      "src/components/LanguageMenu.tsx"
+     ]
+    },
+    {
+     "key": "me.light",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "me.preferences",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "me.seconds",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "me.security",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "me.signOut",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "me.signOutAll",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx",
+      "src/components/SignOutSheet.tsx"
+     ]
+    },
+    {
+     "key": "me.sync",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "me.syncHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "me.system",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "me.theme",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "me.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "notice.${notice.reason}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/index.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.accept",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/onboarding/index.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.allowCamera",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/onboarding/capture.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.application",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/onboarding/index.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.captureAndAccept",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/onboarding/index.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.captureTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/onboarding/capture.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.cred.${cred.state}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/onboarding/index.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.credential",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/onboarding/index.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.decline",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/onboarding/index.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.due",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/onboarding/index.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.hint.${h}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/onboarding/capture.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.invitations",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/onboarding/index.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.kind.${k.kind}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/onboarding/index.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.meHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.notYet",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/onboarding/index.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.preview",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/onboarding/capture.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.progress",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/onboarding/index.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.retake",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/onboarding/capture.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.status.${a.status}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/onboarding/index.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.takePhoto",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/onboarding/capture.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.task.${k.taskKey}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/onboarding/index.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.task.${taskKey}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/onboarding/capture.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.taskStatus.${k.status}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/onboarding/index.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.upload",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/onboarding/capture.tsx"
+     ]
+    },
+    {
+     "key": "onboarding.vertical.${v}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/onboarding/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.branches",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/org/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.consolidated",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/org/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.contracts",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/org/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.credentials",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/org/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.decideOnWeb",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/org/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.exceptions",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/org/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.facilities",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/org/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.integrations",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/org/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.members",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/org/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.noExceptions",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/org/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.noMoney",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/org/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.subscriptions",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/org/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.validTo",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/org/[id].tsx"
+     ]
+    },
+    {
+     "key": "product.${w.product}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/workspaces.tsx"
+     ]
+    },
+    {
+     "key": "pushPrompt.openSettings",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "pushPrompt.settingsTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "scan.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/index.tsx"
+     ]
+    },
+    {
+     "key": "search.${g}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/search.tsx"
+     ]
+    },
+    {
+     "key": "search.hint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/search.tsx"
+     ]
+    },
+    {
+     "key": "search.noResults",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/search.tsx"
+     ]
+    },
+    {
+     "key": "search.placeholder",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/search.tsx"
+     ]
+    },
+    {
+     "key": "signIn.addAccount",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "signIn.choosePractice",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "signIn.chooseProduct",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "signIn.connected",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "signIn.method",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "signIn.methodPassport",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "signIn.methodPassword",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "signIn.mfa",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "signIn.orgHint",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "signIn.passport",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "signIn.passportDismissed",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "signIn.passportDismissedTitle",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "signIn.passportHint",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "signIn.password",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "signIn.submit",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "signIn.tryAgain",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "signOutDlg.avatar",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/index.tsx"
+     ]
+    },
+    {
+     "key": "signOutDlg.confirm",
+     "dynamic": false,
+     "files": [
+      "src/components/SignOutSheet.tsx"
+     ]
+    },
+    {
+     "key": "signOutDlg.open",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "sync.discard",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/sync.tsx"
+     ]
+    },
+    {
+     "key": "sync.emptyQueue",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/sync.tsx"
+     ]
+    },
+    {
+     "key": "sync.keepMine",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/sync.tsx"
+     ]
+    },
+    {
+     "key": "sync.online",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/sync.tsx"
+     ]
+    },
+    {
+     "key": "sync.opStatus.${o.status}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/sync.tsx"
+     ]
+    },
+    {
+     "key": "sync.queue",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/sync.tsx"
+     ]
+    },
+    {
+     "key": "sync.retry",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/sync.tsx"
+     ]
+    },
+    {
+     "key": "sync.syncNow",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/sync.tsx"
+     ]
+    },
+    {
+     "key": "tiles.${tile.key}.title",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/upgrade.tsx"
+     ]
+    },
+    {
+     "key": "tiles.${x.key}.desc",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/upgrade.tsx",
+      "app/(tabs)/calendar.tsx"
+     ]
+    },
+    {
+     "key": "tiles.${x.key}.title",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/upgrade.tsx",
+      "app/(tabs)/calendar.tsx",
+      "app/(tabs)/index.tsx",
+      "app/(tabs)/work.tsx"
+     ]
+    },
+    {
+     "key": "upgrade.body",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "upgrade.flagOff",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/index.tsx",
+      "app/(tabs)/work.tsx"
+     ]
+    },
+    {
+     "key": "upgrade.signOut",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/upgrade.tsx",
+      "src/components/SignOutSheet.tsx"
+     ]
+    },
+    {
+     "key": "upgrade.viewAlerts",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/upgrade.tsx",
+      "app/(tabs)/work.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.field.discardClinicalBody",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/sync.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.field.discardClinicalConfirm",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/sync.tsx"
+     ]
+    },
+    {
+     "key": "work.empty",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/work.tsx"
+     ]
+    },
+    {
+     "key": "work.emptyHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/work.tsx"
+     ]
+    },
+    {
+     "key": "work.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/work.tsx"
+     ]
+    },
+    {
+     "key": "ws.addBusiness",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/workspaces.tsx"
+     ]
+    },
+    {
+     "key": "ws.addBusinessWeb",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/workspaces.tsx"
+     ]
+    },
+    {
+     "key": "ws.current",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/workspaces.tsx"
+     ]
+    },
+    {
+     "key": "ws.empty",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/workspaces.tsx"
+     ]
+    },
+    {
+     "key": "ws.emptyHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/workspaces.tsx"
+     ]
+    },
+    {
+     "key": "ws.noInboxBody",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "ws.noInboxTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/inbox.tsx"
+     ]
+    },
+    {
+     "key": "ws.platformSignOut",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/me.tsx"
+     ]
+    },
+    {
+     "key": "ws.role.${w.role}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/workspaces.tsx"
+     ]
+    },
+    {
+     "key": "ws.signInPlatform",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    },
+    {
+     "key": "ws.signInPlatformHint",
+     "dynamic": false,
+     "files": [
+      "app/sign-in.tsx"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bm-verticals",
+   "product": "kiorly-for-business-mobile (vertical modules, owned by the product guide siblings)",
+   "module": "clinic, dental, lab, pharmacy, radiology, surgery, agency, pro",
+   "owner": "KFB-CLINIC / KFB-DENTAL-PHARM / KFB-LAB-RAD",
+   "sourceVersion": "kfb-business-mobile@76f47a2",
+   "filesScanned": 74,
+   "actionKeys": [
+    {
+     "key": "clinic.erx.cancel",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.erx.cancelConfirm",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.erx.cancelKeep",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.erx.cancelTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.erx.cancelWhy",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.erx.err.offline",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.erx.notSent",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.erx.reason.${r}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.erx.sent",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.b2b.contactHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-b2b.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.b2b.contactRef",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-b2b.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.b2b.error.GROWTH_FORBIDDEN",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-b2b.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.b2b.listTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-b2b.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.b2b.name",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-b2b.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.b2b.send",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-b2b.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.b2b.size",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-b2b.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.b2b.sizes.${r.sizeBucket}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-b2b.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.b2b.sizes.${s}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-b2b.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.b2b.status.${r.status}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-b2b.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.b2b.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-b2b.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.commission.period",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.commission.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.hub.${k}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.links.bookings",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.links.channel",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.links.channelKind.${c}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.links.create",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.links.createTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.links.label",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.links.labelHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.links.last30",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.links.save",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.links.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.links.visits",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.perf.conversion",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.perf.none",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.perf.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.profile.copy",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.profile.share",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.profile.sms",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.profile.whatsapp",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.qr.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.recs.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.share.copy",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-share.tsx",
+      "app/(tabs)/(more)/clinic/growth-slots.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.share.create",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-share.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.share.custom",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-share.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.share.customHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-share.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.share.preview",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-share.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.share.share",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-share.tsx",
+      "app/(tabs)/(more)/clinic/growth-slots.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.share.sms",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-share.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.share.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-share.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.share.whatsapp",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-share.tsx",
+      "app/(tabs)/(more)/clinic/growth-slots.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.slots.create",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-slots.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.slots.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-slots.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.statements.adminOnly",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-statements.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.statements.month",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-statements.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.statements.openPdf",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-statements.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.statements.shareSummary",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-statements.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.statements.summaryText",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-statements.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.statements.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-statements.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.verification.adminOnly",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-verification.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.verification.badge.${d.badge}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-verification.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.verification.evidence",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-verification.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.verification.evidenceHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-verification.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.verification.field.${f}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-verification.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.verification.newValue",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-verification.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.verification.status.${r.status}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-verification.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.verification.submit",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-verification.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.verification.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth-verification.tsx"
+     ]
+    },
+    {
+     "key": "clinic.growth.web.open",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "clinic.invite.channel",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registration-invite.tsx"
+     ]
+    },
+    {
+     "key": "clinic.invite.channels.${c}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/registration-invite.tsx"
+     ]
+    },
+    {
+     "key": "clinic.invite.lang.${l}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/registration-invite.tsx"
+     ]
+    },
+    {
+     "key": "clinic.invite.language",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registration-invite.tsx"
+     ]
+    },
+    {
+     "key": "clinic.invite.open",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patients.tsx"
+     ]
+    },
+    {
+     "key": "clinic.invite.result.${result}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/registration-invite.tsx"
+     ]
+    },
+    {
+     "key": "clinic.invite.send",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registration-invite.tsx"
+     ]
+    },
+    {
+     "key": "clinic.invite.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registration-invite.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.addFree",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.amend",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.cancelConfirm",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.cancelKeep",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.cancelOrder",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.cancelTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.cancelWhy",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.classification.${x.classification}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.clinicalInfo",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.clinicalInfoHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.collection.${c}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.critical.ack",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.critical.body",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.critical.note",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.critical.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.edit",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.err.duplicateIssue",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.err.notVerified",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.err.restricted",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.issueDraft",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.needPatient",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.new",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.offline.blocked",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.open",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.priority.${p}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.priority.label",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.reason.${r}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.remove",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.repeat",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.results",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.saveIssue",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.searchTests",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.status.${st}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.tests",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.unmapped",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labOrders.withdrawn",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-orders.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labs.approve",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-results.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labs.criticalBody",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-results.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labs.criticalTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-results.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labs.reviewed",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-results.tsx"
+     ]
+    },
+    {
+     "key": "clinic.labs.reviewedNote",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-results.tsx"
+     ]
+    },
+    {
+     "key": "clinic.mar.confirm",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/medications.tsx"
+     ]
+    },
+    {
+     "key": "clinic.mar.controlled",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/medications.tsx"
+     ]
+    },
+    {
+     "key": "clinic.mar.expired",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/medications.tsx"
+     ]
+    },
+    {
+     "key": "clinic.mar.given",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/medications.tsx"
+     ]
+    },
+    {
+     "key": "clinic.mar.needPatient",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/medications.tsx"
+     ]
+    },
+    {
+     "key": "clinic.mar.noGiven",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/medications.tsx"
+     ]
+    },
+    {
+     "key": "clinic.mar.noOrders",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/medications.tsx"
+     ]
+    },
+    {
+     "key": "clinic.mar.open",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.mar.orders",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/medications.tsx"
+     ]
+    },
+    {
+     "key": "clinic.mar.record",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/medications.tsx"
+     ]
+    },
+    {
+     "key": "clinic.mar.recordTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/medications.tsx"
+     ]
+    },
+    {
+     "key": "clinic.mar.revoked",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/medications.tsx"
+     ]
+    },
+    {
+     "key": "clinic.mar.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/medications.tsx"
+     ]
+    },
+    {
+     "key": "clinic.mar.witness",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/medications.tsx"
+     ]
+    },
+    {
+     "key": "clinic.passportScan.cancel",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx"
+     ]
+    },
+    {
+     "key": "clinic.passportScan.ended.${view.status}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx"
+     ]
+    },
+    {
+     "key": "clinic.passportScan.ended.FAILED",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx"
+     ]
+    },
+    {
+     "key": "clinic.passportScan.open",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patients.tsx"
+     ]
+    },
+    {
+     "key": "clinic.passportScan.shared",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx"
+     ]
+    },
+    {
+     "key": "clinic.passportScan.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx"
+     ]
+    },
+    {
+     "key": "clinic.passportScan.waiting",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx"
+     ]
+    },
+    {
+     "key": "clinic.passportScan.workflow.${w}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx"
+     ]
+    },
+    {
+     "key": "clinic.patient.allergies",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.patient.labs",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.patient.lastVitals",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.patient.meds",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.patient.upcoming",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.patient.visits",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.patients.empty",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/vitals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.patients.scanMrn",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patients.tsx"
+     ]
+    },
+    {
+     "key": "clinic.queue.${v.key}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/schedule.tsx"
+     ]
+    },
+    {
+     "key": "clinic.queue.completed",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/schedule.tsx"
+     ]
+    },
+    {
+     "key": "clinic.queue.inExam",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/schedule.tsx"
+     ]
+    },
+    {
+     "key": "clinic.queue.waiting",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/schedule.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.addExam",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.amend",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.cancelConfirm",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.cancelKeep",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.cancelReferral",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.cancelTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.cancelWhy",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.centre",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.clinicalInfo",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.clinicalInfoHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.edit",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.err.duplicateIssue",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.err.notVerified",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.examName",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.exams",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.integrityBad",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.issueDraft",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.modality.${m}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.modality.${o.modality}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.modality.${sel.modality}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.modality.label",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.needPatient",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.new",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.offline.blocked",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.open",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.priority.${o.priority}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.priority.${p}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.reason.${r}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.remove",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.saveDraft",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.status.${st}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.validUntil",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.radiology.version",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/radiology-referrals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.birthYear",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx",
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.branch",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registration-invite.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.candidates",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx",
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.check",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.checking",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.createConfirm",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx",
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.createNew",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx",
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.createTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.email",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registration-invite.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.firstAr",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx",
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.firstEn",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx",
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.gender.${g}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx",
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.insufficient",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.lastAr",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx",
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.lastEn",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx",
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.link",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx",
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.noMatch",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx",
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.open",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patients.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.outcome.${c.outcome}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx",
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.pending",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.phone",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/passport-scan.tsx",
+      "app/(tabs)/(more)/clinic/registration-invite.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.reject",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.rejectConfirm",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.rejectKeep",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.rejectTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.registrations.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/registrations.tsx"
+     ]
+    },
+    {
+     "key": "clinic.revenue.daily",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/revenue.tsx"
+     ]
+    },
+    {
+     "key": "clinic.revenue.last7",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/revenue.tsx"
+     ]
+    },
+    {
+     "key": "clinic.revenue.today",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/revenue.tsx"
+     ]
+    },
+    {
+     "key": "clinic.revenue.visitsToday",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/revenue.tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.abort",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.abortBody",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.abortConfirm",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.abortTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.arrive",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/[id].tsx",
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.cat.${c}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.collect",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.collected",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.confirmOrder",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.custody",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.depart",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/[id].tsx",
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.doctor",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.finish",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/[id].tsx",
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.handOff",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.id.DATE_OF_BIRTH",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.id.FULL_NAME",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.id.PHONE",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.idHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.imOk",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.navigate",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/[id].tsx",
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.newOrder",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.noOrders",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.note",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.promptBody",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.promptTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.samples",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.signFinish",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.sos",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.sosHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.spec.${s}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.temp",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.testCode",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.testName",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.round.tubes",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.rounds.done",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/rounds.tsx"
+     ]
+    },
+    {
+     "key": "clinic.rounds.masked",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/rounds.tsx"
+     ]
+    },
+    {
+     "key": "clinic.rounds.state.${r.state}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/rounds.tsx"
+     ]
+    },
+    {
+     "key": "clinic.rounds.state.${v.state}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/[id].tsx",
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.rounds.state.ABORTED_UNSAFE",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.rounds.today",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/rounds.tsx"
+     ]
+    },
+    {
+     "key": "clinic.rx.confirmBody",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.rx.confirmTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.rx.override",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.rx.pending",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-results.tsx",
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.rx.readOnly",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-results.tsx"
+     ]
+    },
+    {
+     "key": "clinic.rx.sign",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.rx.signedTab",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.rx.unverified",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "clinic.schedule.all",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/schedule.tsx"
+     ]
+    },
+    {
+     "key": "clinic.schedule.noShow",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/schedule.tsx"
+     ]
+    },
+    {
+     "key": "clinic.schedule.noShowBody",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/schedule.tsx"
+     ]
+    },
+    {
+     "key": "clinic.schedule.noShowTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/schedule.tsx"
+     ]
+    },
+    {
+     "key": "clinic.schedule.queue",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/schedule.tsx"
+     ]
+    },
+    {
+     "key": "clinic.settlementPage.forbidden",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/commission.tsx"
+     ]
+    },
+    {
+     "key": "clinic.settlementPage.open",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/revenue.tsx"
+     ]
+    },
+    {
+     "key": "clinic.settlementPage.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/commission.tsx"
+     ]
+    },
+    {
+     "key": "clinic.visit.assessment",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visit.complaint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visit.diagnoses",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visit.meds",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visit.notes",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visit.objective",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visit.openPatient",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visit.plan",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visit.saveDraft",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visit.sign",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visit.signBody",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visit.signConfirm",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visit.signTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visit.subjective",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visit.vitals",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visits.continue",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visits.tsx"
+     ]
+    },
+    {
+     "key": "clinic.visits.draft",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visits.open",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visits.tsx"
+     ]
+    },
+    {
+     "key": "clinic.visits.ready",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visits.tsx"
+     ]
+    },
+    {
+     "key": "clinic.visits.signed",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.visits.start",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visits.tsx"
+     ]
+    },
+    {
+     "key": "clinic.visits.visit",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.vitals.bp",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.vitals.change",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/vitals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.vitals.dia",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.vitals.err.${err}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/vitals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.vitals.pulse",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx",
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.vitals.record",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/vitals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.vitals.sys",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.vitals.temp",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx",
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "clinic.vitals.thresholdNote",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/vitals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.vitals.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx"
+     ]
+    },
+    {
+     "key": "clinic.vitals.trend",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/vitals.tsx"
+     ]
+    },
+    {
+     "key": "clinic.vitals.weight",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "common.all",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/orders.tsx"
+     ]
+    },
+    {
+     "key": "common.cancel",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "common.none",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patient/[id].tsx",
+      "app/(tabs)/(more)/clinic/visit/[appointmentId].tsx"
+     ]
+    },
+    {
+     "key": "common.notAllowed",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/commission.tsx",
+      "app/(tabs)/(more)/lab/results/[specimenId].tsx"
+     ]
+    },
+    {
+     "key": "common.notes",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx",
+      "app/(tabs)/(more)/pharmacy/controlled.tsx"
+     ]
+    },
+    {
+     "key": "common.reason",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx",
+      "app/(tabs)/(more)/pharmacy/orders.tsx",
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "common.save",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/round/[id].tsx",
+      "app/(tabs)/(more)/pharmacy/stockcount/[id].tsx"
+     ]
+    },
+    {
+     "key": "common.units",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/expiry.tsx",
+      "app/(tabs)/(more)/pharmacy/receiving/index.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.patient.${k}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/dental/patient.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.patient.alerts",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/patient.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.patients.allergy",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/patients.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.patients.empty",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/patients.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.patients.emptyHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/patients.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.patients.search",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/patients.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.patients.years",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/patients.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.recalls.due",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/recalls.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.recalls.empty",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/recalls.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.recalls.emptyHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/recalls.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.recalls.kind.${r.recall.kind}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/dental/recalls.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.recalls.overdue",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/recalls.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.recalls.remind",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/recalls.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.save",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx",
+      "app/(tabs)/(more)/dental/workorders.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.saved",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx",
+      "app/(tabs)/(more)/dental/workorders.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.schedule.${x.key}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/dental/schedule.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.schedule.empty",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/schedule.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.schedule.nextDay",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/schedule.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.schedule.noChairs",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/schedule.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.schedule.open",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/schedule.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.schedule.prevDay",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/schedule.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.state.${a.appointment.state.state}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/dental/schedule.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.${l}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.bio",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.chem",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.cycles",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.fail",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.makePack",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.packs",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.pass",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.reason.${r}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.record",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.recordBio",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.use",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.used",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.usePatient",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.useVisit",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.ster.why",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/sterilization.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.wo.${e}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/dental/workorders.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.wo.agent",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/workorders.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.wo.disinfect",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/workorders.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.wo.disinfectFirst",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/workorders.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.wo.reason",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/workorders.tsx"
+     ]
+    },
+    {
+     "key": "dental.w.wo.request_remake",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/workorders.tsx"
+     ]
+    },
+    {
+     "key": "deskPay.open",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/schedule.tsx"
+     ]
+    },
+    {
+     "key": "inbox.ack",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/critical.tsx"
+     ]
+    },
+    {
+     "key": "inbox.acked",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/critical.tsx"
+     ]
+    },
+    {
+     "key": "inbox.ackNote",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-results.tsx",
+      "app/(tabs)/(more)/lab/critical.tsx"
+     ]
+    },
+    {
+     "key": "inbox.critical",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/critical.tsx"
+     ]
+    },
+    {
+     "key": "lab.accession",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.atRisk",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/tat.tsx"
+     ]
+    },
+    {
+     "key": "lab.blocked",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/qc.tsx"
+     ]
+    },
+    {
+     "key": "lab.breached",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/tat.tsx"
+     ]
+    },
+    {
+     "key": "lab.callClinician",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/critical.tsx"
+     ]
+    },
+    {
+     "key": "lab.callHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/critical.tsx"
+     ]
+    },
+    {
+     "key": "lab.delta",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.deltaAck",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.deltaFailed",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/results/[specimenId].tsx",
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.doneLate",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/tat.tsx"
+     ]
+    },
+    {
+     "key": "lab.entry.awaitingSecond",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/results/[specimenId].tsx"
+     ]
+    },
+    {
+     "key": "lab.entry.confirm",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/results/[specimenId].tsx"
+     ]
+    },
+    {
+     "key": "lab.entry.confirmHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/results/[specimenId].tsx"
+     ]
+    },
+    {
+     "key": "lab.entry.confirmTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/results/[specimenId].tsx"
+     ]
+    },
+    {
+     "key": "lab.entry.progress",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/worklist.tsx"
+     ]
+    },
+    {
+     "key": "lab.entry.save",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/results/[specimenId].tsx"
+     ]
+    },
+    {
+     "key": "lab.escalationLevel",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/critical.tsx"
+     ]
+    },
+    {
+     "key": "lab.expired",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/reagents.tsx"
+     ]
+    },
+    {
+     "key": "lab.expiring",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/reagents.tsx"
+     ]
+    },
+    {
+     "key": "lab.homeRoute",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/phlebotomy.tsx"
+     ]
+    },
+    {
+     "key": "lab.inLab",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/worklist.tsx"
+     ]
+    },
+    {
+     "key": "lab.lots",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/reagents.tsx"
+     ]
+    },
+    {
+     "key": "lab.lowStock",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/reagents.tsx"
+     ]
+    },
+    {
+     "key": "lab.medicalValidate",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.noOrders",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/orders.tsx"
+     ]
+    },
+    {
+     "key": "lab.onTrack",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/tat.tsx"
+     ]
+    },
+    {
+     "key": "lab.pendingCollection",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/phlebotomy.tsx"
+     ]
+    },
+    {
+     "key": "lab.qcBlocks",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/qc.tsx"
+     ]
+    },
+    {
+     "key": "lab.qcClear",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/qc.tsx"
+     ]
+    },
+    {
+     "key": "lab.queueEmpty",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/qc.tsx",
+      "app/(tabs)/(more)/lab/worklist.tsx"
+     ]
+    },
+    {
+     "key": "lab.range",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.readyToSign",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.recentRuns",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/qc.tsx"
+     ]
+    },
+    {
+     "key": "lab.reorder",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/reagents.tsx"
+     ]
+    },
+    {
+     "key": "lab.result",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/results/[specimenId].tsx",
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.rule",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/qc.tsx"
+     ]
+    },
+    {
+     "key": "lab.signaturesOnly",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.signedNotReleased",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.signHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.signReport",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.sos",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/phlebotomy.tsx"
+     ]
+    },
+    {
+     "key": "lab.sosHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/phlebotomy.tsx"
+     ]
+    },
+    {
+     "key": "lab.stageMedical",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.stageRelease",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.stageTech",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.startTrip",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/phlebotomy.tsx"
+     ]
+    },
+    {
+     "key": "lab.status.${s}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/lab/orders.tsx"
+     ]
+    },
+    {
+     "key": "lab.techValidate",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.tests",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/orders.tsx"
+     ]
+    },
+    {
+     "key": "lab.tripStarted",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/phlebotomy.tsx"
+     ]
+    },
+    {
+     "key": "lab.viewOnlyMedical",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/validation.tsx"
+     ]
+    },
+    {
+     "key": "lab.visitActions",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/lab/phlebotomy.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.barcode.available",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/barcode.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.barcode.empty",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/barcode.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.barcode.emptyHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/barcode.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.barcode.fefo",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/barcode.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.barcode.lots",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/barcode.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.barcode.noLots",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/barcode.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.barcode.notFound",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/barcode.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.barcode.onHand",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/barcode.tsx",
+      "app/(tabs)/(more)/pharmacy/expiry.tsx",
+      "app/(tabs)/(more)/pharmacy/stock.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.barcode.scannedLot",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/barcode.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.coldChain",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.controlled.balances",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/controlled.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.controlled.countersign",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/controlled.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.controlled.pending",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/controlled.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.approve",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.counted",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.fullHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.lots",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.net",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.new",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.reject",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.scanHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.scanPlaceholder",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.start",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.status.${c.status}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.status.${status}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.submit",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.type.${c.type}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.type.CYCLE",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.type.FULL",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.count.variances",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.customers.hint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/customers.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.customers.lactating",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/customers.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.customers.pregnant",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/customers.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.expired",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/barcode.tsx",
+      "app/(tabs)/(more)/pharmacy/expiry.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.expiry.attention",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/expiry.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.expiry.blocked",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/expiry.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.expiry.lowStock",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/expiry.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.expiry.noLow",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/expiry.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.expiry.quarantined",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/expiry.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.expiry.recalled",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/expiry.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.expiry.suggested",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/expiry.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.expiryDate",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.lot",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.orders.empty",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/orders.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.orders.emptyHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/orders.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.orders.history",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/orders.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.orders.open",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/orders.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.orders.reject",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/orders.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.qty",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/barcode.tsx",
+      "app/(tabs)/(more)/pharmacy/expiry.tsx",
+      "app/(tabs)/(more)/pharmacy/receiving/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.receiving.add",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.receiving.coldHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.receiving.empty",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.receiving.emptyHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.receiving.invoiceNo",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.receiving.lines",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.receiving.partial",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.receiving.post",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.receiving.sent",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.receiving.temp",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.receiving.toPost",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.receiving.unitCost",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.reserved",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/barcode.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.allergies",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.block",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.confirmOverride",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.empty",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.emptyHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.kind.${c.kind}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.lineItems",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.markValidated",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.needsPharmacist",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.noAllergies",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.outcome.${c.outcome}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.override",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.overrideHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.overrideReason",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.overrideTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.pass",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.qtyConfirm",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.qtyConfirmed",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.qtyConfirmLabel",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.qtyNotStated",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.qtyNotStatedBody",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.reject",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.rejected",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.runChecks",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.safety",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.signOff",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.unmapped",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.unverified",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.urgent",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.validated",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.waiting",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/index.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.rx.warn",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/rx/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.shift.byMethod",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/shift.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.shift.expectedCash",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/shift.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.shift.gross",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/shift.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.shift.returns",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/shift.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.shift.sales",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/shift.tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.tile.receiving",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/[id].tsx"
+     ]
+    },
+    {
+     "key": "pharmacy.tile.stockcount",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stockcount/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.${k}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/agency/twin/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.actions",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.actionsRefresh",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/actions/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.active",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.approvedByMe",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/surgery/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.atRisk",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.branches",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/facility/[ref].tsx"
+     ]
+    },
+    {
+     "key": "pro.cases",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/surgery/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.conversion",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.currency",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/twin/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.disputes",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/surgery/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.entries",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pro/finance.tsx"
+     ]
+    },
+    {
+     "key": "pro.exceptions",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/facility/[ref].tsx"
+     ]
+    },
+    {
+     "key": "pro.exceptionsCount",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.expiring",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/surgery/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.finance",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pro/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.financeNoGrant",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/facility/[ref].tsx"
+     ]
+    },
+    {
+     "key": "pro.followUps",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.incident",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/driver/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.incidentSend",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/driver/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.incidentSent",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/driver/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.leads",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.markRead",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pro/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.money",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.myCalendar",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pro/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.next",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/surgery/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.noActions",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/actions/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.noCases",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/facility/[ref].tsx",
+      "app/(tabs)/(more)/surgery/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.noExceptions",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/facility/[ref].tsx"
+     ]
+    },
+    {
+     "key": "pro.noMoney",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx",
+      "app/(tabs)/(more)/facility/[ref].tsx",
+      "app/(tabs)/(more)/pro/index.tsx",
+      "app/(tabs)/(more)/surgery/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.noSites",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pro/index.tsx",
+      "app/(tabs)/(more)/surgery/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.noSurgeries",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/surgery/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.noTasks",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pro/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.noTransfers",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/driver/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.noTrips",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.noUpcoming",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/facility/[ref].tsx",
+      "app/(tabs)/(more)/pro/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.orgFinance",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/facility/[ref].tsx"
+     ]
+    },
+    {
+     "key": "pro.outcome",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/actions/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.packages",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.practitioners",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/facility/[ref].tsx"
+     ]
+    },
+    {
+     "key": "pro.quiet",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.quotations",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/surgery/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.sites",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pro/index.tsx",
+      "app/(tabs)/(more)/surgery/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.surgeon",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pro/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.surgeries",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/surgery/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.surgicalCases",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/facility/[ref].tsx"
+     ]
+    },
+    {
+     "key": "pro.tasks",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pro/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.today",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.totals",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pro/index.tsx",
+      "app/(tabs)/(more)/surgery/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.trips",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.twin",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.twinBaseline",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/twin/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.twinChange",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/twin/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.twinHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.twinRun",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/agency/twin/[id].tsx"
+     ]
+    },
+    {
+     "key": "pro.upcoming",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/facility/[ref].tsx",
+      "app/(tabs)/(more)/pro/index.tsx"
+     ]
+    },
+    {
+     "key": "pro.validTo",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/surgery/index.tsx"
+     ]
+    },
+    {
+     "key": "radiology.critical.acknowledge",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/critical.tsx"
+     ]
+    },
+    {
+     "key": "radiology.intake.accept",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/intake.tsx"
+     ]
+    },
+    {
+     "key": "radiology.intake.bodyRegion",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/intake.tsx"
+     ]
+    },
+    {
+     "key": "radiology.intake.cancel",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/intake.tsx"
+     ]
+    },
+    {
+     "key": "radiology.intake.confirm",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/intake.tsx"
+     ]
+    },
+    {
+     "key": "radiology.intake.consentToken",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/intake.tsx"
+     ]
+    },
+    {
+     "key": "radiology.intake.done",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/intake.tsx"
+     ]
+    },
+    {
+     "key": "radiology.intake.patientKey",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/intake.tsx"
+     ]
+    },
+    {
+     "key": "radiology.intake.procedureCode",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/intake.tsx"
+     ]
+    },
+    {
+     "key": "radiology.intake.status.${r.status}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/radiology/intake.tsx"
+     ]
+    },
+    {
+     "key": "radiology.nextDay",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/schedule.tsx"
+     ]
+    },
+    {
+     "key": "radiology.prevDay",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/schedule.tsx"
+     ]
+    },
+    {
+     "key": "radiology.report.findings",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/report.tsx"
+     ]
+    },
+    {
+     "key": "radiology.report.impression",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/report.tsx"
+     ]
+    },
+    {
+     "key": "radiology.report.language",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/report.tsx"
+     ]
+    },
+    {
+     "key": "radiology.report.release",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/report.tsx"
+     ]
+    },
+    {
+     "key": "radiology.report.review",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/report.tsx"
+     ]
+    },
+    {
+     "key": "radiology.report.save",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/report.tsx"
+     ]
+    },
+    {
+     "key": "radiology.report.sign",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/report.tsx"
+     ]
+    },
+    {
+     "key": "radiology.report.technique",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/radiology/report.tsx"
+     ]
+    },
+    {
+     "key": "search.noResults",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/customers.tsx"
+     ]
+    },
+    {
+     "key": "tiles.clinic.growth.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/growth.tsx"
+     ]
+    },
+    {
+     "key": "tiles.clinic.homevisits.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/rounds.tsx"
+     ]
+    },
+    {
+     "key": "tiles.clinic.labs.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/lab-results.tsx"
+     ]
+    },
+    {
+     "key": "tiles.clinic.patients.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/patients.tsx"
+     ]
+    },
+    {
+     "key": "tiles.clinic.prescriptions.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/prescriptions.tsx"
+     ]
+    },
+    {
+     "key": "tiles.clinic.revenue.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/revenue.tsx"
+     ]
+    },
+    {
+     "key": "tiles.clinic.schedule.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/schedule.tsx"
+     ]
+    },
+    {
+     "key": "tiles.clinic.visits.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/visits.tsx"
+     ]
+    },
+    {
+     "key": "tiles.clinic.vitals.title",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/vitals.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.approve",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/forms.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.approveBody",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/forms.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.approved",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/forms.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.approveTitle",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/forms.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.formState.${f.template.status}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/dental/forms.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.legalRef",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/forms.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.legalRefHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/forms.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.reg.alerts",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/register.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.reg.allergies",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/register.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.reg.anticoagulant",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/register.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.reg.dob",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/register.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.reg.name",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/register.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.reg.optIn",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/register.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.reg.phone",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/register.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.reg.ref",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/register.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.reg.save",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/register.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.dental.register",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/dental/patients.tsx",
+      "app/(tabs)/(more)/dental/register.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.field.done",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/index.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.field.finishNeedsSign",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/[id].tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.field.more",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/[id].tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.field.moreHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/[id].tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.field.noVisits",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/index.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.field.noVisitsHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/index.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.field.open",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/index.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.field.step.${step}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/[id].tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.field.step.done",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/[id].tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.field.stepNow",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/[id].tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.field.waiting",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/clinic/field/index.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.ph.approval.${v.key}",
+     "dynamic": true,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/approvals.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.ph.approvals",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/index.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.ph.approvalsHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/receiving/index.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.ph.approve",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/approvals.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.ph.blocked",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stock.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.ph.lowOnly",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stock.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.ph.noPolicy",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/approvals.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.ph.search",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stock.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.ph.sellable",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stock.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.ph.stock",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/expiry.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.ph.stockEmpty",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stock.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.ph.stockEmptyHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/stock.tsx"
+     ]
+    },
+    {
+     "key": "wcStaff.ph.stockHint",
+     "dynamic": false,
+     "files": [
+      "app/(tabs)/(more)/pharmacy/expiry.tsx"
+     ]
+    }
+   ]
+  }
+ ]
+}

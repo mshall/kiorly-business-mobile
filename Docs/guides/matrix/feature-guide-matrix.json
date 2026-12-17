@@ -1,0 +1,1569 @@
+{
+ "schema": "KFB-CORE-interim-1",
+ "fields": [
+  "product",
+  "module",
+  "featureId",
+  "taskId",
+  "route",
+  "actionType",
+  "preconditions",
+  "persona",
+  "permissionPredicate",
+  "plan",
+  "orgBranchConstraints",
+  "gates",
+  "device",
+  "locale",
+  "riskTier",
+  "guideId",
+  "stepId",
+  "deepLink",
+  "screenshotIds",
+  "contentOwner",
+  "sourceVersion",
+  "lastVerifiedResult",
+  "labelRef"
+ ],
+ "rows": [
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.account.sessions",
+   "taskId": "bm-account-switch",
+   "route": "/me",
+   "actionType": "open",
+   "preconditions": [
+    "You are signed in to at least one product (guide bm-sign-in).",
+    "Before signing out, check the unsent-changes warning: signing out deletes changes that have not reached the server (guide bm-sync)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member (own sessions on this device)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "each connected product is its own organisation session; switching clears what was loaded for the previous workspace",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-account-switch",
+   "stepId": "s1",
+   "deepLink": "kiorly://me",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:tabs.more"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.account.add-product",
+   "taskId": "bm-account-switch",
+   "route": "/me",
+   "actionType": "tap",
+   "preconditions": [
+    "You are signed in to at least one product (guide bm-sign-in).",
+    "Before signing out, check the unsent-changes warning: signing out deletes changes that have not reached the server (guide bm-sync)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member (own sessions on this device)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "each connected product is its own organisation session; switching clears what was loaded for the previous workspace",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-account-switch",
+   "stepId": "s2",
+   "deepLink": "kiorly://me",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:signIn.addAccount"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.account.workspaces",
+   "taskId": "bm-account-switch",
+   "route": "/me",
+   "actionType": "open",
+   "preconditions": [
+    "You are signed in to at least one product (guide bm-sign-in).",
+    "Before signing out, check the unsent-changes warning: signing out deletes changes that have not reached the server (guide bm-sync)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member (own sessions on this device)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "each connected product is its own organisation session; switching clears what was loaded for the previous workspace",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-account-switch",
+   "stepId": "s3",
+   "deepLink": "kiorly://me",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:ws.title"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.account.sign-out",
+   "taskId": "bm-account-switch",
+   "route": "/me",
+   "actionType": "tap",
+   "preconditions": [
+    "You are signed in to at least one product (guide bm-sign-in).",
+    "Before signing out, check the unsent-changes warning: signing out deletes changes that have not reached the server (guide bm-sync)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member (own sessions on this device)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "each connected product is its own organisation session; switching clears what was loaded for the previous workspace",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-account-switch",
+   "stepId": "s4",
+   "deepLink": "kiorly://me",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:signOutDlg.open"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.account.sessions",
+   "taskId": "bm-account-switch",
+   "route": "/me",
+   "actionType": "choose",
+   "preconditions": [
+    "You are signed in to at least one product (guide bm-sign-in).",
+    "Before signing out, check the unsent-changes warning: signing out deletes changes that have not reached the server (guide bm-sync)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member (own sessions on this device)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "each connected product is its own organisation session; switching clears what was loaded for the previous workspace",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-account-switch",
+   "stepId": "s5",
+   "deepLink": "kiorly://me",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:signOutDlg.menuHint"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.account.sessions",
+   "taskId": "bm-account-switch",
+   "route": "/me",
+   "actionType": "confirm",
+   "preconditions": [
+    "You are signed in to at least one product (guide bm-sign-in).",
+    "Before signing out, check the unsent-changes warning: signing out deletes changes that have not reached the server (guide bm-sync)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member (own sessions on this device)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "each connected product is its own organisation session; switching clears what was loaded for the previous workspace",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-account-switch",
+   "stepId": "s6",
+   "deepLink": "kiorly://me",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:signOutDlg.confirm"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "desk-pay",
+   "featureId": "bm.pay.desk-collect",
+   "taskId": "bm-desk-pay",
+   "route": "/pay/collect",
+   "actionType": "open",
+   "preconditions": [
+    "Open Collect payment from a booking or an invoice. Otherwise you see {{bm:deskPay.noSubject}}",
+    "The product has online payment on. If you see {{bm:deskPay.err.FEATURE_DISABLED}} it is off for your practice; ask your owner.",
+    "You are online."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "front-desk collection for a Radiology booking or Dental invoice; the screen shows the feature-off banner when the product flag is off"
+   },
+   "plan": "where Kiorly Pay is enabled for the product",
+   "orgBranchConstraints": "per product session",
+   "gates": [
+    "kiorlyPay flag (Radiology) / dental pay flag",
+    "online payment configured",
+    "signed gateway callback marks paid"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "critical",
+   "guideId": "bm-desk-pay",
+   "stepId": "s1",
+   "deepLink": "none (opened from a booking or invoice)",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:deskPay.open"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "desk-pay",
+   "featureId": "bm.pay.online-link",
+   "taskId": "bm-desk-pay",
+   "route": "/pay/collect",
+   "actionType": "choose",
+   "preconditions": [
+    "Open Collect payment from a booking or an invoice. Otherwise you see {{bm:deskPay.noSubject}}",
+    "The product has online payment on. If you see {{bm:deskPay.err.FEATURE_DISABLED}} it is off for your practice; ask your owner.",
+    "You are online."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "front-desk collection for a Radiology booking or Dental invoice; the screen shows the feature-off banner when the product flag is off"
+   },
+   "plan": "where Kiorly Pay is enabled for the product",
+   "orgBranchConstraints": "per product session",
+   "gates": [
+    "kiorlyPay flag (Radiology) / dental pay flag",
+    "online payment configured",
+    "signed gateway callback marks paid"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "critical",
+   "guideId": "bm-desk-pay",
+   "stepId": "s2",
+   "deepLink": "none (opened from a booking or invoice)",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:deskPay.full"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "desk-pay",
+   "featureId": "bm.pay.desk-collect",
+   "taskId": "bm-desk-pay",
+   "route": "/pay/collect",
+   "actionType": "choose",
+   "preconditions": [
+    "Open Collect payment from a booking or an invoice. Otherwise you see {{bm:deskPay.noSubject}}",
+    "The product has online payment on. If you see {{bm:deskPay.err.FEATURE_DISABLED}} it is off for your practice; ask your owner.",
+    "You are online."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "front-desk collection for a Radiology booking or Dental invoice; the screen shows the feature-off banner when the product flag is off"
+   },
+   "plan": "where Kiorly Pay is enabled for the product",
+   "orgBranchConstraints": "per product session",
+   "gates": [
+    "kiorlyPay flag (Radiology) / dental pay flag",
+    "online payment configured",
+    "signed gateway callback marks paid"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "critical",
+   "guideId": "bm-desk-pay",
+   "stepId": "s3",
+   "deepLink": "none (opened from a booking or invoice)",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:deskPay.deposit"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "desk-pay",
+   "featureId": "bm.pay.desk-collect",
+   "taskId": "bm-desk-pay",
+   "route": "/pay/collect",
+   "actionType": "tap",
+   "preconditions": [
+    "Open Collect payment from a booking or an invoice. Otherwise you see {{bm:deskPay.noSubject}}",
+    "The product has online payment on. If you see {{bm:deskPay.err.FEATURE_DISABLED}} it is off for your practice; ask your owner.",
+    "You are online."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "front-desk collection for a Radiology booking or Dental invoice; the screen shows the feature-off banner when the product flag is off"
+   },
+   "plan": "where Kiorly Pay is enabled for the product",
+   "orgBranchConstraints": "per product session",
+   "gates": [
+    "kiorlyPay flag (Radiology) / dental pay flag",
+    "online payment configured",
+    "signed gateway callback marks paid"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "critical",
+   "guideId": "bm-desk-pay",
+   "stepId": "s4",
+   "deepLink": "none (opened from a booking or invoice)",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:deskPay.createLink"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "desk-pay",
+   "featureId": "bm.pay.desk-collect",
+   "taskId": "bm-desk-pay",
+   "route": "/pay/collect",
+   "actionType": "tap",
+   "preconditions": [
+    "Open Collect payment from a booking or an invoice. Otherwise you see {{bm:deskPay.noSubject}}",
+    "The product has online payment on. If you see {{bm:deskPay.err.FEATURE_DISABLED}} it is off for your practice; ask your owner.",
+    "You are online."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "front-desk collection for a Radiology booking or Dental invoice; the screen shows the feature-off banner when the product flag is off"
+   },
+   "plan": "where Kiorly Pay is enabled for the product",
+   "orgBranchConstraints": "per product session",
+   "gates": [
+    "kiorlyPay flag (Radiology) / dental pay flag",
+    "online payment configured",
+    "signed gateway callback marks paid"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "critical",
+   "guideId": "bm-desk-pay",
+   "stepId": "s5",
+   "deepLink": "none (opened from a booking or invoice)",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:deskPay.check"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "desk-pay",
+   "featureId": "bm.pay.cash",
+   "taskId": "bm-desk-pay",
+   "route": "/pay/collect",
+   "actionType": "type",
+   "preconditions": [
+    "Open Collect payment from a booking or an invoice. Otherwise you see {{bm:deskPay.noSubject}}",
+    "The product has online payment on. If you see {{bm:deskPay.err.FEATURE_DISABLED}} it is off for your practice; ask your owner.",
+    "You are online."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "front-desk collection for a Radiology booking or Dental invoice; the screen shows the feature-off banner when the product flag is off"
+   },
+   "plan": "where Kiorly Pay is enabled for the product",
+   "orgBranchConstraints": "per product session",
+   "gates": [
+    "kiorlyPay flag (Radiology) / dental pay flag",
+    "online payment configured",
+    "signed gateway callback marks paid"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "critical",
+   "guideId": "bm-desk-pay",
+   "stepId": "s6",
+   "deepLink": "none (opened from a booking or invoice)",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:deskPay.cashAmount"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "desk-pay",
+   "featureId": "bm.pay.desk-collect",
+   "taskId": "bm-desk-pay",
+   "route": "/pay/collect",
+   "actionType": "tap",
+   "preconditions": [
+    "Open Collect payment from a booking or an invoice. Otherwise you see {{bm:deskPay.noSubject}}",
+    "The product has online payment on. If you see {{bm:deskPay.err.FEATURE_DISABLED}} it is off for your practice; ask your owner.",
+    "You are online."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "front-desk collection for a Radiology booking or Dental invoice; the screen shows the feature-off banner when the product flag is off"
+   },
+   "plan": "where Kiorly Pay is enabled for the product",
+   "orgBranchConstraints": "per product session",
+   "gates": [
+    "kiorlyPay flag (Radiology) / dental pay flag",
+    "online payment configured",
+    "signed gateway callback marks paid"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "critical",
+   "guideId": "bm-desk-pay",
+   "stepId": "s7",
+   "deepLink": "none (opened from a booking or invoice)",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:deskPay.recordCash"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.security.devices-lock-push",
+   "taskId": "bm-devices",
+   "route": "/devices",
+   "actionType": "open",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "For the app lock, the phone has Face ID or a fingerprint set up. Otherwise you see {{bm:me.lockUnavailable}}",
+    "To sign out another device, it is listed as Active and is not {{bm:devices.thisDevice}}."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "own devices: any signed-in staff; team devices: owner or admin of the product (the screen lists \"Team devices\" only for them)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "per connected product",
+   "gates": [
+    "biometrics available on the device (else the switch is off)",
+    "system notification permission"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-devices",
+   "stepId": "s1",
+   "deepLink": "kiorly://devices",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:tabs.more"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.security.devices",
+   "taskId": "bm-devices",
+   "route": "/devices",
+   "actionType": "open",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "For the app lock, the phone has Face ID or a fingerprint set up. Otherwise you see {{bm:me.lockUnavailable}}",
+    "To sign out another device, it is listed as Active and is not {{bm:devices.thisDevice}}."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "own devices: any signed-in staff; team devices: owner or admin of the product (the screen lists \"Team devices\" only for them)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "per connected product",
+   "gates": [
+    "biometrics available on the device (else the switch is off)",
+    "system notification permission"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-devices",
+   "stepId": "s2",
+   "deepLink": "kiorly://devices",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:me.devices"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.security.devices.revoke",
+   "taskId": "bm-devices",
+   "route": "/devices",
+   "actionType": "tap",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "For the app lock, the phone has Face ID or a fingerprint set up. Otherwise you see {{bm:me.lockUnavailable}}",
+    "To sign out another device, it is listed as Active and is not {{bm:devices.thisDevice}}."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "own devices: any signed-in staff; team devices: owner or admin of the product (the screen lists \"Team devices\" only for them)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "per connected product",
+   "gates": [
+    "biometrics available on the device (else the switch is off)",
+    "system notification permission"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-devices",
+   "stepId": "s3",
+   "deepLink": "kiorly://devices",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:devices.revoke"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.security.devices-lock-push",
+   "taskId": "bm-devices",
+   "route": "/devices",
+   "actionType": "confirm",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "For the app lock, the phone has Face ID or a fingerprint set up. Otherwise you see {{bm:me.lockUnavailable}}",
+    "To sign out another device, it is listed as Active and is not {{bm:devices.thisDevice}}."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "own devices: any signed-in staff; team devices: owner or admin of the product (the screen lists \"Team devices\" only for them)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "per connected product",
+   "gates": [
+    "biometrics available on the device (else the switch is off)",
+    "system notification permission"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-devices",
+   "stepId": "s4",
+   "deepLink": "kiorly://devices",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:devices.revoke"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.security.app-lock",
+   "taskId": "bm-devices",
+   "route": "/devices",
+   "actionType": "toggle",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "For the app lock, the phone has Face ID or a fingerprint set up. Otherwise you see {{bm:me.lockUnavailable}}",
+    "To sign out another device, it is listed as Active and is not {{bm:devices.thisDevice}}."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "own devices: any signed-in staff; team devices: owner or admin of the product (the screen lists \"Team devices\" only for them)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "per connected product",
+   "gates": [
+    "biometrics available on the device (else the switch is off)",
+    "system notification permission"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-devices",
+   "stepId": "s5",
+   "deepLink": "kiorly://devices",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:me.lock"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.security.devices-lock-push",
+   "taskId": "bm-devices",
+   "route": "/devices",
+   "actionType": "choose",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "For the app lock, the phone has Face ID or a fingerprint set up. Otherwise you see {{bm:me.lockUnavailable}}",
+    "To sign out another device, it is listed as Active and is not {{bm:devices.thisDevice}}."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "own devices: any signed-in staff; team devices: owner or admin of the product (the screen lists \"Team devices\" only for them)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "per connected product",
+   "gates": [
+    "biometrics available on the device (else the switch is off)",
+    "system notification permission"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-devices",
+   "stepId": "s6",
+   "deepLink": "kiorly://devices",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:me.lockGrace"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.security.push",
+   "taskId": "bm-devices",
+   "route": "/devices",
+   "actionType": "toggle",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "For the app lock, the phone has Face ID or a fingerprint set up. Otherwise you see {{bm:me.lockUnavailable}}",
+    "To sign out another device, it is listed as Active and is not {{bm:devices.thisDevice}}."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "own devices: any signed-in staff; team devices: owner or admin of the product (the screen lists \"Team devices\" only for them)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "per connected product",
+   "gates": [
+    "biometrics available on the device (else the switch is off)",
+    "system notification permission"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-devices",
+   "stepId": "s7",
+   "deepLink": "kiorly://devices",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:pushPrompt.settingsRow"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.security.devices-lock-push",
+   "taskId": "bm-devices",
+   "route": "/devices",
+   "actionType": "tap",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "For the app lock, the phone has Face ID or a fingerprint set up. Otherwise you see {{bm:me.lockUnavailable}}",
+    "To sign out another device, it is listed as Active and is not {{bm:devices.thisDevice}}."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "own devices: any signed-in staff; team devices: owner or admin of the product (the screen lists \"Team devices\" only for them)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "per connected product",
+   "gates": [
+    "biometrics available on the device (else the switch is off)",
+    "system notification permission"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-devices",
+   "stepId": "s8",
+   "deepLink": "kiorly://devices",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:pushPrompt.openSettings"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "inbox",
+   "featureId": "bm.inbox.safety-alerts",
+   "taskId": "bm-inbox-ack",
+   "route": "/inbox",
+   "actionType": "open",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "Notifications are on if you want to be told (guide bm-devices)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member; messages need the Pro plan, safety alerts do not"
+   },
+   "plan": "safety alerts on every plan; messages on Pro",
+   "orgBranchConstraints": "per connected product",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-inbox-ack",
+   "stepId": "s1",
+   "deepLink": "kiorly://inbox",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:tabs.inbox"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "inbox",
+   "featureId": "bm.inbox.alerts",
+   "taskId": "bm-inbox-ack",
+   "route": "/inbox",
+   "actionType": "open",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "Notifications are on if you want to be told (guide bm-devices)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member; messages need the Pro plan, safety alerts do not"
+   },
+   "plan": "safety alerts on every plan; messages on Pro",
+   "orgBranchConstraints": "per connected product",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-inbox-ack",
+   "stepId": "s2",
+   "deepLink": "kiorly://inbox",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:inbox.alerts"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "inbox",
+   "featureId": "bm.inbox.safety-alerts",
+   "taskId": "bm-inbox-ack",
+   "route": "/inbox",
+   "actionType": "type",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "Notifications are on if you want to be told (guide bm-devices)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member; messages need the Pro plan, safety alerts do not"
+   },
+   "plan": "safety alerts on every plan; messages on Pro",
+   "orgBranchConstraints": "per connected product",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-inbox-ack",
+   "stepId": "s3",
+   "deepLink": "kiorly://inbox",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:inbox.ackNote"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "inbox",
+   "featureId": "bm.inbox.ack",
+   "taskId": "bm-inbox-ack",
+   "route": "/inbox",
+   "actionType": "tap",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "Notifications are on if you want to be told (guide bm-devices)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member; messages need the Pro plan, safety alerts do not"
+   },
+   "plan": "safety alerts on every plan; messages on Pro",
+   "orgBranchConstraints": "per connected product",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-inbox-ack",
+   "stepId": "s4",
+   "deepLink": "kiorly://inbox",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:inbox.ack"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "inbox",
+   "featureId": "bm.inbox.mark-read",
+   "taskId": "bm-inbox-ack",
+   "route": "/inbox",
+   "actionType": "tap",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "Notifications are on if you want to be told (guide bm-devices)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member; messages need the Pro plan, safety alerts do not"
+   },
+   "plan": "safety alerts on every plan; messages on Pro",
+   "orgBranchConstraints": "per connected product",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-inbox-ack",
+   "stepId": "s5",
+   "deepLink": "kiorly://inbox",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:inbox.markAll"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.auth.sign-in",
+   "taskId": "bm-sign-in",
+   "route": "/sign-in",
+   "actionType": "open",
+   "preconditions": [
+    "Your owner has added you as staff of the product. For Passport, your owner has linked your verified phone number to your staff account.",
+    "You know which product you use. Nurses sign in with their Kiorly Clinic account and land on today’s home visits.",
+    "Password sign-in may also ask for your organisation code, depending on the product."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "none to sign in; the account must already be a staff member of the chosen product (Passport sign-in needs the owner to have linked the verified phone number)"
+   },
+   "plan": "any (a Lite or disabled plan lands on the Upgrade screen)",
+   "orgBranchConstraints": "one product session at a time; several products can be connected",
+   "gates": [
+    "Passport sign-in available per build",
+    "product accepts Passport sign-in (else \"does not accept Kiorly Passport sign-in yet\")"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-sign-in",
+   "stepId": "s1",
+   "deepLink": "kiorly://sign-in",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:signIn.title"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.auth.sign-in",
+   "taskId": "bm-sign-in",
+   "route": "/sign-in",
+   "actionType": "choose",
+   "preconditions": [
+    "Your owner has added you as staff of the product. For Passport, your owner has linked your verified phone number to your staff account.",
+    "You know which product you use. Nurses sign in with their Kiorly Clinic account and land on today’s home visits.",
+    "Password sign-in may also ask for your organisation code, depending on the product."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "none to sign in; the account must already be a staff member of the chosen product (Passport sign-in needs the owner to have linked the verified phone number)"
+   },
+   "plan": "any (a Lite or disabled plan lands on the Upgrade screen)",
+   "orgBranchConstraints": "one product session at a time; several products can be connected",
+   "gates": [
+    "Passport sign-in available per build",
+    "product accepts Passport sign-in (else \"does not accept Kiorly Passport sign-in yet\")"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-sign-in",
+   "stepId": "s2",
+   "deepLink": "kiorly://sign-in",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:signIn.subtitle"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.auth.sign-in",
+   "taskId": "bm-sign-in",
+   "route": "/sign-in",
+   "actionType": "choose",
+   "preconditions": [
+    "Your owner has added you as staff of the product. For Passport, your owner has linked your verified phone number to your staff account.",
+    "You know which product you use. Nurses sign in with their Kiorly Clinic account and land on today’s home visits.",
+    "Password sign-in may also ask for your organisation code, depending on the product."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "none to sign in; the account must already be a staff member of the chosen product (Passport sign-in needs the owner to have linked the verified phone number)"
+   },
+   "plan": "any (a Lite or disabled plan lands on the Upgrade screen)",
+   "orgBranchConstraints": "one product session at a time; several products can be connected",
+   "gates": [
+    "Passport sign-in available per build",
+    "product accepts Passport sign-in (else \"does not accept Kiorly Passport sign-in yet\")"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-sign-in",
+   "stepId": "s3",
+   "deepLink": "kiorly://sign-in",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:signIn.method"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.auth.sign-in.passport",
+   "taskId": "bm-sign-in",
+   "route": "/sign-in",
+   "actionType": "tap",
+   "preconditions": [
+    "Your owner has added you as staff of the product. For Passport, your owner has linked your verified phone number to your staff account.",
+    "You know which product you use. Nurses sign in with their Kiorly Clinic account and land on today’s home visits.",
+    "Password sign-in may also ask for your organisation code, depending on the product."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "none to sign in; the account must already be a staff member of the chosen product (Passport sign-in needs the owner to have linked the verified phone number)"
+   },
+   "plan": "any (a Lite or disabled plan lands on the Upgrade screen)",
+   "orgBranchConstraints": "one product session at a time; several products can be connected",
+   "gates": [
+    "Passport sign-in available per build",
+    "product accepts Passport sign-in (else \"does not accept Kiorly Passport sign-in yet\")"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-sign-in",
+   "stepId": "s4",
+   "deepLink": "kiorly://sign-in",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:signIn.passport"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.auth.sign-in.password",
+   "taskId": "bm-sign-in",
+   "route": "/sign-in",
+   "actionType": "type",
+   "preconditions": [
+    "Your owner has added you as staff of the product. For Passport, your owner has linked your verified phone number to your staff account.",
+    "You know which product you use. Nurses sign in with their Kiorly Clinic account and land on today’s home visits.",
+    "Password sign-in may also ask for your organisation code, depending on the product."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "none to sign in; the account must already be a staff member of the chosen product (Passport sign-in needs the owner to have linked the verified phone number)"
+   },
+   "plan": "any (a Lite or disabled plan lands on the Upgrade screen)",
+   "orgBranchConstraints": "one product session at a time; several products can be connected",
+   "gates": [
+    "Passport sign-in available per build",
+    "product accepts Passport sign-in (else \"does not accept Kiorly Passport sign-in yet\")"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-sign-in",
+   "stepId": "s5",
+   "deepLink": "kiorly://sign-in",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:signIn.email"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.auth.sign-in",
+   "taskId": "bm-sign-in",
+   "route": "/sign-in",
+   "actionType": "type",
+   "preconditions": [
+    "Your owner has added you as staff of the product. For Passport, your owner has linked your verified phone number to your staff account.",
+    "You know which product you use. Nurses sign in with their Kiorly Clinic account and land on today’s home visits.",
+    "Password sign-in may also ask for your organisation code, depending on the product."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "none to sign in; the account must already be a staff member of the chosen product (Passport sign-in needs the owner to have linked the verified phone number)"
+   },
+   "plan": "any (a Lite or disabled plan lands on the Upgrade screen)",
+   "orgBranchConstraints": "one product session at a time; several products can be connected",
+   "gates": [
+    "Passport sign-in available per build",
+    "product accepts Passport sign-in (else \"does not accept Kiorly Passport sign-in yet\")"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-sign-in",
+   "stepId": "s6",
+   "deepLink": "kiorly://sign-in",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:signIn.password"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.auth.sign-in",
+   "taskId": "bm-sign-in",
+   "route": "/sign-in",
+   "actionType": "tap",
+   "preconditions": [
+    "Your owner has added you as staff of the product. For Passport, your owner has linked your verified phone number to your staff account.",
+    "You know which product you use. Nurses sign in with their Kiorly Clinic account and land on today’s home visits.",
+    "Password sign-in may also ask for your organisation code, depending on the product."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "none to sign in; the account must already be a staff member of the chosen product (Passport sign-in needs the owner to have linked the verified phone number)"
+   },
+   "plan": "any (a Lite or disabled plan lands on the Upgrade screen)",
+   "orgBranchConstraints": "one product session at a time; several products can be connected",
+   "gates": [
+    "Passport sign-in available per build",
+    "product accepts Passport sign-in (else \"does not accept Kiorly Passport sign-in yet\")"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-sign-in",
+   "stepId": "s7",
+   "deepLink": "kiorly://sign-in",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:signIn.submit"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "shell-account",
+   "featureId": "bm.auth.sign-in",
+   "taskId": "bm-sign-in",
+   "route": "/sign-in",
+   "actionType": "type",
+   "preconditions": [
+    "Your owner has added you as staff of the product. For Passport, your owner has linked your verified phone number to your staff account.",
+    "You know which product you use. Nurses sign in with their Kiorly Clinic account and land on today’s home visits.",
+    "Password sign-in may also ask for your organisation code, depending on the product."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "none to sign in; the account must already be a staff member of the chosen product (Passport sign-in needs the owner to have linked the verified phone number)"
+   },
+   "plan": "any (a Lite or disabled plan lands on the Upgrade screen)",
+   "orgBranchConstraints": "one product session at a time; several products can be connected",
+   "gates": [
+    "Passport sign-in available per build",
+    "product accepts Passport sign-in (else \"does not accept Kiorly Passport sign-in yet\")"
+   ],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-sign-in",
+   "stepId": "s8",
+   "deepLink": "kiorly://sign-in",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:signIn.mfa"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "sync",
+   "featureId": "bm.sync.offline-queue",
+   "taskId": "bm-sync",
+   "route": "/sync",
+   "actionType": "open",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "Do not sign out or switch workspace while changes are waiting (guide bm-account-switch)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member (own queue on this phone)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "queue is per product session",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-sync",
+   "stepId": "s1",
+   "deepLink": "kiorly://sync",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:tabs.more"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "sync",
+   "featureId": "bm.sync.status",
+   "taskId": "bm-sync",
+   "route": "/sync",
+   "actionType": "open",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "Do not sign out or switch workspace while changes are waiting (guide bm-account-switch)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member (own queue on this phone)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "queue is per product session",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-sync",
+   "stepId": "s2",
+   "deepLink": "kiorly://sync",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:sync.title"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "sync",
+   "featureId": "bm.sync.now",
+   "taskId": "bm-sync",
+   "route": "/sync",
+   "actionType": "tap",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "Do not sign out or switch workspace while changes are waiting (guide bm-account-switch)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member (own queue on this phone)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "queue is per product session",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-sync",
+   "stepId": "s3",
+   "deepLink": "kiorly://sync",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:sync.syncNow"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "sync",
+   "featureId": "bm.sync.conflict",
+   "taskId": "bm-sync",
+   "route": "/sync",
+   "actionType": "tap",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "Do not sign out or switch workspace while changes are waiting (guide bm-account-switch)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member (own queue on this phone)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "queue is per product session",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-sync",
+   "stepId": "s4",
+   "deepLink": "kiorly://sync",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:sync.keepMine"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "sync",
+   "featureId": "bm.sync.offline-queue",
+   "taskId": "bm-sync",
+   "route": "/sync",
+   "actionType": "tap",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "Do not sign out or switch workspace while changes are waiting (guide bm-account-switch)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member (own queue on this phone)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "queue is per product session",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-sync",
+   "stepId": "s5",
+   "deepLink": "kiorly://sync",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:sync.discard"
+  },
+  {
+   "product": "kiorly-for-business-mobile",
+   "module": "sync",
+   "featureId": "bm.sync.retry",
+   "taskId": "bm-sync",
+   "route": "/sync",
+   "actionType": "tap",
+   "preconditions": [
+    "You are signed in (guide bm-sign-in).",
+    "Do not sign out or switch workspace while changes are waiting (guide bm-account-switch)."
+   ],
+   "persona": "any staff member using the Kiorly for Business app",
+   "permissionPredicate": {
+    "keys": [],
+    "predicate": "any signed-in staff member (own queue on this phone)"
+   },
+   "plan": "any",
+   "orgBranchConstraints": "queue is per product session",
+   "gates": [],
+   "device": "mobile",
+   "locale": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+   ],
+   "riskTier": "high",
+   "guideId": "bm-sync",
+   "stepId": "s6",
+   "deepLink": "kiorly://sync",
+   "screenshotIds": [],
+   "contentOwner": "KFB-ACCOUNT-MOBILE",
+   "sourceVersion": "kiorly-business-mobile@76f47a2",
+   "lastVerifiedResult": "LABELS_VERIFIED_FROM_SOURCE; UI_NOT_RUN; NATIVE_CAPTURE_BLOCKED",
+   "labelRef": "bm:sync.retry"
+  }
+ ]
+}

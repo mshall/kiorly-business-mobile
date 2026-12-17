@@ -1,0 +1,8 @@
+{
+  "surfaces": [
+    { "id": "bm-shell", "product": "kiorly-for-business-mobile", "module": "shell, account, shared services", "owner": "KFB-ACCOUNT-MOBILE", "source": "fs", "root": ["app", "src/components"],
+      "prefixes": ["app/sign-in", "app/scan", "app/(tabs)/me", "app/(tabs)/index", "app/(tabs)/inbox", "app/(tabs)/calendar", "app/(tabs)/work", "app/(tabs)/(more)/workspaces", "app/(tabs)/(more)/devices", "app/(tabs)/(more)/sync", "app/(tabs)/(more)/upgrade", "app/(tabs)/(more)/search", "app/(tabs)/(more)/onboarding", "app/(tabs)/(more)/pay", "app/(tabs)/(more)/org", "src/components/SignOutSheet", "src/components/LanguageMenu"], "exts": [".tsx"] },
+    { "id": "bm-verticals", "product": "kiorly-for-business-mobile (vertical modules, owned by the product guide siblings)", "module": "clinic, dental, lab, pharmacy, radiology, surgery, agency, pro", "owner": "KFB-CLINIC / KFB-DENTAL-PHARM / KFB-LAB-RAD", "source": "fs", "root": ["app"],
+      "prefixes": ["app/(tabs)/(more)/clinic", "app/(tabs)/(more)/dental", "app/(tabs)/(more)/lab", "app/(tabs)/(more)/pharmacy", "app/(tabs)/(more)/radiology", "app/(tabs)/(more)/surgery", "app/(tabs)/(more)/agency", "app/(tabs)/(more)/pro", "app/(tabs)/(more)/facility"], "exts": [".tsx"] }
+  ]
+}
