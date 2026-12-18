@@ -24,7 +24,8 @@
       "package": "com.kiorly.business",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#F8FAFC"
+        "monochromeImage": "./assets/adaptive-monochrome.png",
+        "backgroundColor": "#101322"
       },
       "permissions": [
         "CAMERA",
@@ -74,7 +75,7 @@
           "backgroundColor": "#F8FAFC",
           "dark": {
             "backgroundColor": "#101322",
-            "image": "./assets/splash-icon.png"
+            "image": "./assets/splash-icon-dark.png"
           }
         }
       ],
