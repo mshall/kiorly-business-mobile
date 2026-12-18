@@ -25,7 +25,9 @@ describe("app identity", () => {
   });
   it("ships the icon, adaptive icon, favicon and splash assets", () => {
     for (const f of [app.icon, app.android.adaptiveIcon.foregroundImage, app.web.favicon, "./assets/splash-icon.png", "./assets/splash-icon-dark.png"]) expect(statSync(join(root, f)).size).toBeGreaterThan(500);
-    expect(app.android.adaptiveIcon.backgroundColor).toBe("#F8FAFC");
+    // Business launcher treatment A (kit launcher comparison, proposed): dark brand ground behind the dark icon variant.
+    expect(app.android.adaptiveIcon.backgroundColor).toBe("#101322");
+    expect(statSync(join(root, app.android.adaptiveIcon.monochromeImage)).size).toBeGreaterThan(500);
   });
   it("keeps every old identifier out of the shipped config and source (legacy names live only in docs and the backends' accept-lists)", () => {
     const files: string[] = [];
