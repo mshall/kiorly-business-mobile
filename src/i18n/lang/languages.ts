@@ -1,6 +1,6 @@
 import { DEFAULT_REGISTRY, DEFAULT_SUPPORT, explicitLocaleChoice, localeDef, localeSupportFromFlags, resolveLocale, toLegacyLocale, toLocaleId, type LocaleSupport } from "@kiorly/contracts/i18n";
 
-/** Programme KIORLY_I18N_FR_ES (W2-BM-1): the four languages of Kiorly for Business, from the shared contract (@kiorly/contracts 1.91.0 `/i18n`).
+/** Programme KIORLY_I18N_FR_ES (W2-BM-1): the four languages of Kiorly for Business, from the shared contract (@kiorly/contracts 2.0.1 `/i18n`).
  *  Pure module (no React Native import) so the restore matrix and the transitions are testable without a device. */
 export type Lang = "ar" | "en" | "fr" | "es";
 /** Fixed order on every surface (design rules section 4): العربية, English, Français, Español. Never a flag, never translated. */
