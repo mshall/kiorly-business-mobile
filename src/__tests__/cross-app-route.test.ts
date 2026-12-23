@@ -2,7 +2,7 @@ import { linkOwner, routeLink, routeNotification, type RouteContext } from "@/li
 
 const base: RouteContext = { businessHosts: ["business.test.kiorly.com"], patientHosts: ["test.kiorly.com"], providerSession: true, membership: "active", patientAppInstalled: false };
 const biz = "https://business.test.kiorly.com/open/visit:apt_1";
-const pat = "https://test.kiorly.com/passport/share:abc";
+const pat = "https://test.kiorly.com/l/li_abcdefghijklmnopqrstuv";
 
 describe("V4-C cross-app routing (M07)", () => {
   it("classifies owners by exact host and scheme, never by substring", () => {
@@ -26,6 +26,14 @@ describe("V4-C cross-app routing (M07)", () => {
     expect(routeLink(pat, { ...base, patientAppInstalled: true })).toEqual({ action: "handoff-patient-app", target: pat });
     expect(routeLink(pat, { ...base, patientAppInstalled: true, webOnlyUser: true })).toMatchObject({ action: "web-fallback", reason: "web-only-user" });
     expect(routeLink(pat, { ...base, providerSession: false })).not.toMatchObject({ action: "open" });
+  });
+  it("patient links: contract paths only, no query or fragment leaves this app, look-alike authorities are not the patient host", () => {
+    for (const path of ["/ar/eg/doctor/dr-x", "/en/eg/clinic/al-nour", "/invite/abc", "/r/AB12CD34", "/q/7xk2m9qp", "/appointment/apt_1", "/a/x", "/l/li_x"])
+      expect(routeLink(`https://test.kiorly.com${path}?token=SECRET#f`, base)).toEqual({ action: "web-fallback", target: `https://test.kiorly.com${path}`, reason: "app-not-installed" });
+    for (const path of ["", "/", "/pricing", "/l", "/l/..", "/l/%2e%2e/x", "/r/a%2Fb"]) expect(routeLink(`https://test.kiorly.com${path}`, base)).toEqual({ action: "reject", reason: "unknown-link" });
+    expect(linkOwner("https://test.kiorly.com@evil.example/l/x", base)).toBe("unknown");
+    expect(linkOwner("https://test.kiorly.com%2f.evil.example/l/x", base)).toBe("unknown");
+    expect(routeLink("kiorly-patient://auth/callback?code=SECRET", base)).toMatchObject({ target: "kiorly-patient://auth/callback" });
   });
   it("expired invitation, wrong user and region mismatch are rejected for both apps (server facts, not URL contents)", () => {
     for (const u of [biz, pat]) {

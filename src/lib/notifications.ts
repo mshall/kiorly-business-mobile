@@ -7,8 +7,14 @@ import { routeForPush } from "@/modules/registry";
  */
 export type PushData = Record<string, unknown>;
 
+/** `app: "patient"`, or the patient app's opaque link intent `{ v: 1, i: "li_..." }` (kiorly-marketplace src/lib/passport-v3/linkIntent.ts). */
+function isPatientPush(data: PushData): boolean {
+  const b = (data.body && typeof data.body === "object" ? data.body : data) as PushData;
+  return data.app === "patient" || (b.v === 1 && typeof b.i === "string" && /^li_[A-Za-z0-9_-]{22}$/.test(b.i));
+}
+
 export function routeForNotification(data: PushData | null | undefined, fallbackProduct?: Product): string | null {
-  if (!data) return null;
+  if (!data || isPatientPush(data)) return null; // a push for the patient app is never opened here (V4-C 07)
   const s = (k: string) => (typeof data[k] === "string" ? (data[k] as string) : "");
   const tpl = (s("template") || s("templateId")).toLowerCase();
   const p = (["clinic", "pharmacy", "lab"].includes(s("product")) ? s("product") : fallbackProduct) as Product | undefined;

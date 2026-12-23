@@ -31,8 +31,20 @@ export interface RouteContext {
   accountRegion?: string;
 }
 
-const hostOf = (raw: string): string | null => { const m = /^https:\/\/([^/?#@%]+)/i.exec(raw.trim()); return m ? m[1]!.toLowerCase() : null; };
+const hostOf = (raw: string): string | null => { const m = /^https:\/\/([^/?#@%]+)(?=[/?#]|$)/i.exec(raw.trim()); return m ? m[1]!.toLowerCase() : null; };
 const SCHEME_OWNER: Readonly<Record<string, LinkOwner>> = { kiorly: "business", "kiorly-patient": "patient" };
+
+// The patient app's claimed paths (kiorly-marketplace apps/mobile app.config.ts ANDROID_PATH_PATTERNS). Anything else on the patient host is its website, not an app link.
+const PATIENT_PATH_RE = /^\/(?:(?:ar|en)\/(?:[^/]+\/)+(?:doctor|clinic|invite)|invite|r|q|appointment|a|l)(?:\/[^/]+)+\/?$/;
+const UNSAFE_PATH_RE = /%(?:2e|2f|5c|25)|(?:^|\/)\.{1,2}(?:\/|$)/i;
+
+/** The patient link as it may be handed over: no query and no fragment (no token or code leaves this app), and for https only a contract path. */
+function patientTarget(raw: string): string | null {
+  const bare = raw.split(/[?#]/)[0]!;
+  const web = /^https:\/\/[^/]+(.*)$/i.exec(bare);
+  if (!web) return bare;
+  return PATIENT_PATH_RE.test(web[1]!) && !UNSAFE_PATH_RE.test(web[1]!) ? bare : null;
+}
 
 export function linkOwner(raw: unknown, c: Pick<RouteContext, "patientHosts" | "businessHosts"> = {}): LinkOwner {
   if (typeof raw !== "string" || !raw || raw.length > 2048 || /[\u0000-\u001f\u007f\\\s]/.test(raw.trim()) || raw.trim().startsWith("//")) return "unknown";
@@ -53,11 +65,13 @@ export function routeLink(raw: unknown, c: RouteContext): RouteDecision {
   if (inv?.expired) return { action: "reject", reason: "expired-invitation" };
   if (inv?.addressedUserId && c.currentUserId && inv.addressedUserId !== c.currentUserId) return { action: "reject", reason: "wrong-user" };
   if (inv?.region && c.accountRegion && inv.region !== c.accountRegion) return { action: "reject", reason: "region-mismatch" };
-  const target = String(raw).trim();
   if (owner === "patient") {
+    const target = patientTarget(String(raw).trim());
+    if (!target) return { action: "reject", reason: "unknown-link" };
     if (c.webOnlyUser || !c.patientAppInstalled) return { action: "web-fallback", target, reason: c.webOnlyUser ? "web-only-user" : "app-not-installed" };
     return { action: "handoff-patient-app", target };
   }
+  const target = String(raw).trim();
   const t = resolveStaffLink(target, { hosts: c.businessHosts });
   if (t.kind === "home") return /\/open[/]/.test(target) ? { action: "reject", reason: "unknown-link" } : { action: "open", route: t.route };
   if (c.webOnlyUser) return { action: "web-fallback", target, reason: "web-only-user" };
