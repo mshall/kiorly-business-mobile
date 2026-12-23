@@ -1,0 +1,6 @@
+{
+  "$comment": "Patient app (Kiorly) link hosts per build variant. Mirrors the patient app's contract (kiorly-marketplace apps/mobile config/env/<env>.env APP_LINK_HOST). Used only to recognise a patient link and hand it over; this app never claims these hosts. A development build recognises none.",
+  "test": "test.kiorly.com",
+  "pilot": "pilot.kiorly.com",
+  "prod": "kiorly.com"
+}

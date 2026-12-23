@@ -39,6 +39,14 @@ export const staffLinkHost = (env: NodeJS.ProcessEnv = process.env): string | nu
 export const staffAssociatedDomains = (host: string | null = staffLinkHost()): string[] => (host ? [`applinks:${host}`] : []);
 export const staffIntentFilters = (host: string | null = staffLinkHost()) =>
   host ? [{ action: "VIEW", autoVerify: true, data: STAFF_ANDROID_PATH_PREFIXES.map((pathPrefix) => ({ scheme: "https", host, pathPrefix })), category: ["BROWSABLE", "DEFAULT"] }] : [];
+/** Patient app link hosts of a build variant (config/patient-link-hosts.json; PATIENT_LINK_HOST overrides). Recognised for handoff only, never claimed by this app. */
+export const patientLinkHost = (variant: string, env: NodeJS.ProcessEnv = process.env): string | null => {
+  const map = JSON.parse(fs.readFileSync(`${__dirname}/config/patient-link-hosts.json`, "utf8")) as Record<string, string>;
+  const h = (env.PATIENT_LINK_HOST ?? map[variant] ?? "").trim().toLowerCase();
+  if (h === "") return null;
+  if (!LINK_HOST_RE.test(h)) throw new Error(`PATIENT_LINK_HOST must be a bare host name (no scheme, path or port); got "${env.PATIENT_LINK_HOST}"`);
+  return h;
+};
 const PRODUCTION_CLASS_PROFILES = ["production", "pilot"];
 // expo-dev-client (launcher, dev menu, and our floating-button override) belongs in development builds only. Every store or release-class profile
 // (preview, kx-test, kx-test-simulator, pilot, production) is built WITHOUT these config plugins: no dev launcher wiring in MainActivity / AppDelegate,
@@ -78,6 +86,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   if (!linkHost && PRODUCTION_CLASS_PROFILES.includes(profile) && !process.env.SKIP_LINK_HOST_CHECK) throw new Error(`A ${profile} build needs STAFF_LINK_HOST (the Kiorly Home host of the environment, set per profile in eas.json). Associated domains are compile time.`);
   if (linkHost) process.env.EXPO_PUBLIC_LINK_HOSTS ??= linkHost; // the in-app link resolver (src/lib/deepLink.ts) accepts https links for the same host
   const projectId = process.env.EAS_PROJECT_ID ?? (config.extra as { eas?: { projectId?: string } } | undefined)?.eas?.projectId;
+  const patientHost = patientLinkHost(variant);
   const devClient = isDevClientProfile(profile);
   const plugins = (config.plugins ?? []).filter((p) => devClient || !DEV_CLIENT_PLUGINS.includes((Array.isArray(p) ? p[0] : p) as (typeof DEV_CLIENT_PLUGINS)[number])).map((p) => (Array.isArray(p) ? p : [p, undefined]) as [string, Record<string, unknown> | undefined]).map(([name, opts]) =>
     name === "expo-localization" ? ([name, { ...(opts ?? {}), supportedLocales: { ios: nativeLangs, android: nativeLangs } }] as [string, Record<string, unknown>]) :
@@ -93,6 +102,6 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     android: { ...config.android, ...(linkHost ? { intentFilters: staffIntentFilters(linkHost) } : {}), package: id, adaptiveIcon, ...(androidFile ? { googleServicesFile: androidFile } : {}), permissions: Array.from(new Set(["POST_NOTIFICATIONS", ...(config.android?.permissions ?? [])])) },
     plugins: plugins as ExpoConfig["plugins"],
     ...(process.env.EAS_UPDATES_URL ? { updates: { url: process.env.EAS_UPDATES_URL } , runtimeVersion: { policy: "fingerprint" as const } } : {}),
-    extra: { ...config.extra, ...(projectId ? { eas: { projectId } } : {}), appProfile: profile },
+    extra: { ...config.extra, ...(projectId ? { eas: { projectId } } : {}), appProfile: profile, ...(linkHost ? { linkHosts: linkHost } : {}), ...(patientHost ? { patientLinkHosts: patientHost } : {}) },
   };
 };
