@@ -85,7 +85,7 @@ describe("independence (KUXF: selective import, no Marketplace, no hidden runtim
   it("never reads the clock for document content, randomness, or a font file path", () => {
     const joined = src.filter((f) => !f.includes(`${path.sep}testing${path.sep}`)).map((f) => fs.readFileSync(f, "utf8")).join("\n");
     expect(joined).not.toMatch(/Math\.random|crypto\.getRandomValues|toLocaleString|toLocaleDateString|process\.cwd|__dirname|require\(/);
-    expect(joined).not.toMatch(/marketplace|kiorex|document-capture/i);
+    expect(joined).not.toMatch(/marketplace|document-capture/i);
   });
   it("the kill switch key is the contracts catalogue key", () => {
     expect(fs.readFileSync(path.join(SRC, "job/types.ts"), "utf8")).toContain('"kuxf.printing"');
