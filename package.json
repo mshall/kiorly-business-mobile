@@ -45,6 +45,7 @@
     "@expo-google-fonts/jost": "^0.4.2",
     "@expo/metro-runtime": "~58.0.19",
     "@kiorly/contracts": "file:vendor/kiorly-contracts-2.0.1.tgz",
+    "@kiorly/deep-links": "file:vendor/kiorly-deep-links-0.1.0.tgz",
     "@kiorly/field-visit": "file:vendor/kiorly-field-visit-0.1.0.tgz",
     "@kiorly/mobile-foundation": "file:vendor/kiorly-mobile-foundation-0.1.0.tgz",
     "@kiorly/ui-components": "file:vendor/kiorly-ui-components-0.10.1.tgz",
