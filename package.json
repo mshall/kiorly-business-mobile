@@ -26,7 +26,9 @@
     "build:document-capture": "node packages/document-capture/scripts/build.mjs",
     "pack:document-capture": "node packages/document-capture/scripts/pack-vendor.mjs",
     "build:deep-links": "node packages/deep-links/scripts/build.mjs",
-    "pack:deep-links": "node packages/deep-links/scripts/pack-vendor.mjs"
+    "pack:deep-links": "node packages/deep-links/scripts/pack-vendor.mjs",
+    "build:barcode": "node packages/barcode/scripts/build.mjs",
+    "pack:barcode": "node packages/barcode/scripts/pack-vendor.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/ibm-plex-sans-arabic": "^0.4.2",
