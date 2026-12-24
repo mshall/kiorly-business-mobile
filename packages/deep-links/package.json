@@ -1,0 +1,30 @@
+{
+  "name": "@kiorly/deep-links",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kiorly deep links and handoff (KUXF CAP-10): a closed route-table builder and resolver (open-redirect free, opaque ids only), link builder from the same table, pending-route replay after sign-in, and the route tables of the staff and patient apps as presets. Pure TypeScript, zero runtime dependencies.",
+  "main": "dist/cjs/index.js",
+  "types": "dist/types/index.d.ts",
+  "module": "dist/esm/index.js",
+  "files": ["dist", "README.md", "CHANGELOG.md"],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/cjs/index.js"
+    },
+    "./presets": {
+      "types": "./dist/types/presets/index.d.ts",
+      "import": "./dist/esm/presets/index.js",
+      "require": "./dist/cjs/presets/index.js",
+      "default": "./dist/cjs/presets/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:vendor": "node scripts/pack-vendor.mjs"
+  }
+}

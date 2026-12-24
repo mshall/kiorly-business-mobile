@@ -1,0 +1,11 @@
+[
+  {
+    "_README": "TEMPLATE ONLY. Replace every {{...}} with a value supplied by a human (package name from the app config, SHA-256 fingerprint of the signing certificate from Play App Signing and from the upload key if debug/internal builds must verify). Do not guess or invent a fingerprint. The authoritative source of the served file is backend-components market/app-links. Serve at https://<link host>/.well-known/assetlinks.json (Content-Type application/json, no redirect).",
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "{{ANDROID_PACKAGE_NAME}}",
+      "sha256_cert_fingerprints": ["{{ANDROID_SHA256_CERT_FINGERPRINT}}"]
+    }
+  }
+]
