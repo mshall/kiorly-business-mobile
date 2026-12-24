@@ -1,0 +1,13 @@
+{
+  "_README": "TEMPLATE ONLY. Replace every {{...}} with a value supplied by a human from the Apple Developer account. Do not guess, copy or invent identifiers. The authoritative source of the served file is backend-components market/app-links; this file only documents the shape this package expects. Serve at https://<link host>/.well-known/apple-app-site-association (no redirect, Content-Type application/json, no extension).",
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["{{APPLE_TEAM_ID}}.{{IOS_BUNDLE_ID}}"],
+        "components": [
+          { "/": "/open/*", "comment": "staff app: claimed path is /open/ only (the staff preset resolves /signin too, but does not claim it)" }
+        ]
+      }
+    ]
+  }
+}
