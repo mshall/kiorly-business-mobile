@@ -1,0 +1,46 @@
+{
+  "name": "@kiorly/search",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kiorly smart-search helpers (KUXF CAP-13): Arabic-aware text normalisation, tokenisation, ranking (prefix, bounded edit distance, caller-supplied recency and frequency signals, deterministic ties) and a federation contract (types only) for per-product local search providers. Pure TypeScript, zero runtime dependencies, no index, no network, no storage.",
+  "main": "dist/cjs/index.js",
+  "types": "dist/types/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "module": "dist/esm/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/cjs/index.js"
+    },
+    "./normalize": {
+      "types": "./dist/types/normalize/index.d.ts",
+      "import": "./dist/esm/normalize/index.js",
+      "require": "./dist/cjs/normalize/index.js",
+      "default": "./dist/cjs/normalize/index.js"
+    },
+    "./rank": {
+      "types": "./dist/types/rank/index.d.ts",
+      "import": "./dist/esm/rank/index.js",
+      "require": "./dist/cjs/rank/index.js",
+      "default": "./dist/cjs/rank/index.js"
+    },
+    "./federation": {
+      "types": "./dist/types/federation/index.d.ts",
+      "import": "./dist/esm/federation/index.js",
+      "require": "./dist/cjs/federation/index.js",
+      "default": "./dist/cjs/federation/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:vendor": "node scripts/pack-vendor.mjs"
+  }
+}
