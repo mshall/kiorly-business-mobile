@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "note": "One entry per file, exact per-signal counts, from the DC-01 inventory (Clinic _docs/document-capture/INVENTORY.md). Entries are only ever removed or lowered. Rule: Clinic _docs/document-capture/FITNESS_RULE.md",
+  "entries": [
+    {"id":"BM-01","file":"app/(tabs)/(more)/onboarding/capture.tsx","signals":{"RN_CAMERA_IMPORT":1,"RN_TAKE_PICTURE":1},"class":"MIGRATE_TO_SDK","owner":"DC-09","expiry":"2027-06-30","expiryRef":"tracker DC-09: replace the camera with the native scanner, keep the upload route"},
+    {"id":"BM-02","file":"src/modules/field/cards.tsx","signals":{"RN_CAMERA_IMPORT":1,"RN_TAKE_PICTURE":1},"class":"CLINICAL_PHOTOGRAPHY","owner":"DC-09","expiry":null,"expiryRef":"exempt: nurse visit photograph (CLINICAL_ORIGINAL), raw camera, never transformed; moves behind the SDK raw-camera path in DC-09; integrity finding F-1 (lossy quality) handled by W359"}
+  ]
+}
