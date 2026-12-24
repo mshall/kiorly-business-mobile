@@ -46,7 +46,7 @@ describe("package independence, whole tree (contract, runtime, upload, web, reac
     const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
     expect(pkg.dependencies ?? {}).toEqual({});
     expect(pkg.peerDependencies).toEqual({ react: ">=18" }); expect(pkg.peerDependenciesMeta.react.optional).toBe(true);
-    expect(Object.keys(pkg.exports).sort()).toEqual([".", "./package.json", "./react", "./runtime", "./session", "./upload", "./web"]);
+    expect(Object.keys(pkg.exports).sort()).toEqual([".", "./ocr-handoff", "./package.json", "./react", "./runtime", "./session", "./upload", "./web"]);
     expect(pkg.version).toBe("0.2.0"); expect(pkg.sideEffects).toBe(false);
     expect(fs.readFileSync(path.join(root, "src/index.ts"), "utf8")).toContain('SDK_VERSION = "0.2.0"');
   });

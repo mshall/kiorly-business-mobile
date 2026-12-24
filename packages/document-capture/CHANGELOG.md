@@ -2,6 +2,10 @@
 
 Semver. A new capability or entry point is a minor. Nothing in 0.1.0 changed behaviour; `SDK_VERSION` moved to the new version (one line in `src/index.ts`, noted to the contract owner DC-01).
 
+## Unreleased (DC-12 / W402), minor, additive: ships with the next `pack:vendor`
+
+- `ocr-handoff` entry: `buildOcrHandoff`, a pure decision record that says whether an upload may be offered to the SERVER-SIDE document reading engine (W346), with page readiness, language hints (ar, en, fr, es) and four-language wording. Paper-document modes only; clinical originals, Aesthetics, calibrated 3D, DICOM and generic imports are never eligible. Always states that extraction is not verification (authenticity, identity, credential status and approval are not assessed). No OCR, no bytes, no text, no file names in the record; kill switch `enabled` defaults ON. Not exported from the contract entry; `SDK_VERSION` and the vendored tarball are unchanged until the next pack.
+
 ## 0.2.0 (shared SDK runtime, DC-05 / W360) minor, additive
 
 Added, all in pure TypeScript with zero runtime dependencies and no native code:
