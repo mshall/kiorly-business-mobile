@@ -1,0 +1,15 @@
+{
+  "name": "@kiorly/document-capture-benchmarks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DC-06 processing and compression benchmark harness for the Document Capture SDK. Synthetic fixtures only, runs on a developer machine or CI, never shipped in the app. sharp and qrcode resolve from the repository root devDependencies; jsqr (Apache-2.0, already used by the Clinic API) is a benchmark-only devDependency.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "bench": "node src/run.mjs",
+    "bench:quick": "node src/run.mjs --quick --ocr=off"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0"
+  }
+}
