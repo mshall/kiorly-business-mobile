@@ -1,0 +1,82 @@
+{
+  "name": "@kiorly/accessibility",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kiorly accessibility helpers (KUXF CAP-14): WCAG 2.2 AA behaviours as pure functions (contrast, target size and spacing, text scale caps, status announcements, focus order and restore, preference ports with safe fallbacks, clinical imagery policy, ar/en/fr/es strings). Zero runtime dependencies, no UI, no native module, no storage, no network.",
+  "main": "dist/cjs/index.js",
+  "types": "dist/types/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "module": "dist/esm/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/cjs/index.js"
+    },
+    "./contrast": {
+      "types": "./dist/types/contrast/index.d.ts",
+      "import": "./dist/esm/contrast/index.js",
+      "require": "./dist/cjs/contrast/index.js",
+      "default": "./dist/cjs/contrast/index.js"
+    },
+    "./target": {
+      "types": "./dist/types/target/index.d.ts",
+      "import": "./dist/esm/target/index.js",
+      "require": "./dist/cjs/target/index.js",
+      "default": "./dist/cjs/target/index.js"
+    },
+    "./text-scale": {
+      "types": "./dist/types/text-scale/index.d.ts",
+      "import": "./dist/esm/text-scale/index.js",
+      "require": "./dist/cjs/text-scale/index.js",
+      "default": "./dist/cjs/text-scale/index.js"
+    },
+    "./announce": {
+      "types": "./dist/types/announce/index.d.ts",
+      "import": "./dist/esm/announce/index.js",
+      "require": "./dist/cjs/announce/index.js",
+      "default": "./dist/cjs/announce/index.js"
+    },
+    "./focus": {
+      "types": "./dist/types/focus/index.d.ts",
+      "import": "./dist/esm/focus/index.js",
+      "require": "./dist/cjs/focus/index.js",
+      "default": "./dist/cjs/focus/index.js"
+    },
+    "./prefs": {
+      "types": "./dist/types/prefs/index.d.ts",
+      "import": "./dist/esm/prefs/index.js",
+      "require": "./dist/cjs/prefs/index.js",
+      "default": "./dist/cjs/prefs/index.js"
+    },
+    "./images": {
+      "types": "./dist/types/images/index.d.ts",
+      "import": "./dist/esm/images/index.js",
+      "require": "./dist/cjs/images/index.js",
+      "default": "./dist/cjs/images/index.js"
+    },
+    "./i18n": {
+      "types": "./dist/types/i18n/index.d.ts",
+      "import": "./dist/esm/i18n/index.js",
+      "require": "./dist/cjs/i18n/index.js",
+      "default": "./dist/cjs/i18n/index.js"
+    },
+    "./flag": {
+      "types": "./dist/types/flag/index.d.ts",
+      "import": "./dist/esm/flag/index.js",
+      "require": "./dist/cjs/flag/index.js",
+      "default": "./dist/cjs/flag/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:vendor": "node scripts/pack-vendor.mjs"
+  }
+}
