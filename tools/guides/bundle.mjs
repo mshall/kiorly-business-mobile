@@ -6,29 +6,22 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { guidesFromMarkdown, safeDeepLink } from "@kiorly/ui-components/guides";
+import { guidesFromMarkdown } from "@kiorly/ui-components/guides";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const src = join(root, "Docs/guides/business-mobile");
 const out = join(root, "src/guides/kfb-guides.generated.json");
 
-/** Pure: raw markdown texts in, the serialisable guide list out. The in-app route of a guide is its `kiorly://<route>` line ("Open directly") in the English article; guides without one get no link. */
+/** Pure: raw markdown texts in, the serialisable guide list out. The in-app route of a guide is its `kiorly://<route>` line ("Open directly") in the English article; guides without one get no link (routes still pass `safeDeepLink` in the library). Step conditions are the trailing `_( ... )_` prose of the authoring format (`bareConditions`). */
 export function buildGuides(texts) {
-  const guides = guidesFromMarkdown(texts);
-  const en = new Map();
+  const routes = {};
   for (const t of texts) {
     const id = /^guideId:\s*(\S+)/m.exec(t)?.[1];
     const loc = /^locale:\s*(\S+)/m.exec(t)?.[1];
-    if (id && loc === "en") en.set(id, /Open directly:\*\*\s*`kiorly:\/\/([a-z0-9/-]+)`/.exec(t)?.[1]);
+    const route = /Open directly:\*\*\s*`kiorly:\/\/([a-z0-9/-]+)`/.exec(t)?.[1];
+    if (id && loc === "en" && route) routes[id] = `/${route}`;
   }
-  // The authoring format puts a step's condition at the end as `_(If ...)_`; the model carries it as `when`, so split it out here (the parser leaves it in the text).
-  const splitWhen = (st) => { const m = /^(.*?)\s*_\((.+)\)_\s*$/.exec(st.text); return m ? { ...st, text: m[1], when: m[2] } : st; };
-  return guides.map((g) => {
-    const route = en.get(g.guideId);
-    const link = route ? safeDeepLink(`/${route}`) : null;
-    const locales = Object.fromEntries(Object.entries(g.locales).map(([l, b]) => [l, { ...b, steps: b.steps.map(splitWhen) }]));
-    return link ? { ...g, locales, deepLink: link } : { ...g, locales };
-  });
+  return guidesFromMarkdown(texts, { bareConditions: true, routes });
 }
 
 export function readTexts() {

@@ -33,7 +33,7 @@
     "@kiorly/contracts": "file:vendor/kiorly-contracts-2.0.1.tgz",
     "@kiorly/field-visit": "file:vendor/kiorly-field-visit-0.1.0.tgz",
     "@kiorly/mobile-foundation": "file:vendor/kiorly-mobile-foundation-0.1.0.tgz",
-    "@kiorly/ui-components": "file:vendor/kiorly-ui-components-0.10.0.tgz",
+    "@kiorly/ui-components": "file:vendor/kiorly-ui-components-0.10.1.tgz",
     "@react-native-async-storage/async-storage": "^2.2.0",
     "@react-native-community/netinfo": "12.0.1",
     "@tanstack/react-query": "^5.108.9",
