@@ -311,5 +311,19 @@
    "READINESS": "preparación",
    "FOLLOW_UP": "seguimiento"
   }
+ },
+ "kg": {
+  "title": "Guías paso a paso",
+  "menuHint": "Pasos breves para usar esta aplicación",
+  "search": "Buscar en las guías",
+  "empty": "Ninguna guía coincide con su búsqueda",
+  "draft": "Borrador",
+  "fallback": "Se muestra en inglés",
+  "open": "Abrir esta pantalla",
+  "count": "{{count}} guías disponibles",
+  "appliesWhen": "Se aplica cuando",
+  "step": "Paso {{n}}",
+  "show": "Mostrar los pasos",
+  "hide": "Ocultar los pasos"
  }
 }

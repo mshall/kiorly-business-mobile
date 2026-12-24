@@ -105,6 +105,7 @@ export default function Me() {
       </Card>
       <Row style={{ justifyContent: "space-between" }}><T variant="small" weight="semibold">{t("me.sync")}</T><SyncChip onPress={() => router.push("/sync")} /></Row>
       {row("sync", t("me.sync"), t("me.syncHint"), "/sync")}
+      {row("list", t("kg.title"), t("kg.menuHint"), "/guides")}
 
       <Button title={products.length > 1 ? t("me.signOutAll") : t("signOutDlg.open")} variant="danger" icon="logout" onPress={() => setSo({ open: true, initial: products.length > 1 ? "all" : products[0] })} testID="signout-all" />
       <SignOutSheet visible={so.open} initial={so.initial} onClose={() => setSo({ open: false })} />

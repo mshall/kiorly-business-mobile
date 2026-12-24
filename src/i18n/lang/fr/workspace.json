@@ -311,5 +311,19 @@
    "READINESS": "préparation",
    "FOLLOW_UP": "suivi"
   }
+ },
+ "kg": {
+  "title": "Guides pas à pas",
+  "menuHint": "Étapes courtes pour utiliser cette application",
+  "search": "Rechercher dans les guides",
+  "empty": "Aucun guide ne correspond à votre recherche",
+  "draft": "Brouillon",
+  "fallback": "Affiché en anglais",
+  "open": "Ouvrir cet écran",
+  "count": "{{count}} guides disponibles",
+  "appliesWhen": "S’applique quand",
+  "step": "Étape {{n}}",
+  "show": "Afficher les étapes",
+  "hide": "Masquer les étapes"
  }
 }
