@@ -1,0 +1,6 @@
+{
+  "repo": "kiorly-business-mobile",
+  "roots": ["app", "src", "packages", "plugins"],
+  "sdkHomes": ["packages/document-capture"],
+  "ignoreFiles": []
+}
