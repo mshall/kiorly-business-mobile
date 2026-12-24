@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App-private cache only (never external or shared storage). The adapter writes below cache/kiorly-document-capture/<requestId>/. -->
+<paths>
+  <cache-path name="kiorly_document_capture" path="kiorly-document-capture/" />
+</paths>

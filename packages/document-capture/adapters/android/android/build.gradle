@@ -1,0 +1,41 @@
+// Kiorly Document Capture, Android adapter (DC-03). Expo native module.
+//
+// BUILD ISOLATION RULE (founder P0 standard): Google Play services code is linked ONLY when the build flavour is explicitly `play-gms`.
+// The flavour comes from the Gradle property `kiorlyDocumentCaptureFlavor` (written by plugins/document-capture-android) or the environment
+// variable KIORLY_DOCUMENT_CAPTURE_FLAVOR. Unset or any other value (huawei-appgallery, app-store, web, a typo) means NO Google dependency and
+// the stub backend: fail closed. A guard test (src/__tests__/document-capture/android-isolation.test.ts) checks that every `com.google` line
+// in this file sits inside the `if (gms)` block.
+apply plugin: 'com.android.library'
+apply plugin: 'expo-module-gradle-plugin'
+
+group = 'com.kiorly.documentcapture.android'
+version = '0.1.0'
+
+def kiorlyFlavor = (findProperty('kiorlyDocumentCaptureFlavor') ?: System.getenv('KIORLY_DOCUMENT_CAPTURE_FLAVOR') ?: 'none').toString()
+def gms = (kiorlyFlavor == 'play-gms')
+
+android {
+  namespace 'com.kiorly.documentcapture.android'
+  defaultConfig {
+    versionCode 1
+    versionName '0.1.0'
+  }
+  sourceSets {
+    main {
+      // Exactly one backend implementation is compiled. The GMS one is the only source set that mentions Google classes.
+      java.srcDirs += (gms ? ['src/gms/kotlin'] : ['src/stub/kotlin'])
+    }
+  }
+  lintOptions {
+    abortOnError false
+  }
+}
+
+dependencies {
+  implementation 'androidx.core:core-ktx:1.15.0'
+  testImplementation 'junit:junit:4.13.2'
+  if (gms) {
+    implementation 'com.google.android.gms:play-services-mlkit-document-scanner:16.0.0'
+    implementation 'com.google.android.gms:play-services-base:18.5.0'
+  }
+}

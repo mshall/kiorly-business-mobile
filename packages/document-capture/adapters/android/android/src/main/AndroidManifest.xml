@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!--
+    No CAMERA permission is declared here: the Google document scanner runs inside Google Play services and (per the ML Kit overview) needs no app
+    camera permission. The raw-camera entry uses the system camera app through an intent and only checks a CAMERA grant the host app already declares.
+    Package visibility (Android 11+): the intent must be resolvable.
+  -->
+  <queries>
+    <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
+  </queries>
+  <application>
+    <provider
+      android:name="com.kiorly.documentcapture.android.KiorlyDocumentCaptureFileProvider"
+      android:authorities="${applicationId}.kiorly.documentcapture.fileprovider"
+      android:exported="false"
+      android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/kiorly_document_capture_paths" />
+    </provider>
+  </application>
+</manifest>
