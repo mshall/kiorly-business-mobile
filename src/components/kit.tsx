@@ -104,7 +104,7 @@ export function Sparkline({ data, color, height = 32, width = 120 }: { data: num
 /** Horizontal-axis bar chart with value labels (Revenue, worklist). */
 export function BarChart({ data, color, height = 120, format }: { data: { label: string; value: number }[]; color?: string; height?: number; format?: (v: number) => string }) {
   const { colors } = useTheme();
-  const c = color ?? colors.ink;
+  const c = color ?? colors.inkText;
   const max = Math.max(1, ...data.map((d) => d.value));
   return (
     <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8, height: height + 34 }} accessibilityRole="image" accessibilityLabel={data.map((d) => `${d.label} ${format ? format(d.value) : d.value}`).join(", ")}>
@@ -136,7 +136,7 @@ export function Segmented<V extends string>({ options, value, onChange, testID, 
         const sel = o.value === value;
         return (
           <Pressable key={o.value} testID={testID ? `${testID}-${o.value}` : undefined} accessibilityRole="tab" accessibilityState={{ selected: sel }} aria-selected={sel} onPress={() => { if (!sel) { haptic.select(); onChange(o.value); } }} style={{ flex: 1, minHeight: 44, borderRadius: radius - 3, alignItems: "center", justifyContent: "center", backgroundColor: sel ? colors.surface : "transparent", ...(sel ? elevation(1) : {}) }}>
-            <T variant="small" weight={sel ? "semibold" : "medium"} color={sel ? colors.ink : colors.muted} numberOfLines={1}>{o.label}{o.count != null ? ` · ${localizeDigits(o.count, i18n.language)}` : ""}</T>
+            <T variant="small" weight={sel ? "semibold" : "medium"} color={sel ? colors.inkText : colors.muted} numberOfLines={1}>{o.label}{o.count != null ? ` · ${localizeDigits(o.count, i18n.language)}` : ""}</T>
           </Pressable>
         );
       })}
@@ -208,7 +208,7 @@ export function ActionSheet({ visible, onClose, title, actions }: { visible: boo
     <Sheet visible={visible} onClose={onClose} title={title}>
       {actions.map((a) => (
         <Pressable key={a.label} disabled={a.disabled} onPress={() => { onClose(); a.onPress(); }} accessibilityRole="button" style={{ minHeight: MIN_TOUCH, flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 8, opacity: a.disabled ? 0.4 : 1 }}>
-          {a.icon ? <Icon name={a.icon} size={20} color={a.tone === "danger" ? colors.danger : colors.ink} /> : null}
+          {a.icon ? <Icon name={a.icon} size={20} color={a.tone === "danger" ? colors.danger : colors.inkText} /> : null}
           <T weight="medium" color={a.tone === "danger" ? colors.danger : colors.text}>{a.label}</T>
         </Pressable>
       ))}

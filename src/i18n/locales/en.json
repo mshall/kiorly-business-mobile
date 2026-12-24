@@ -97,6 +97,8 @@
     "invalid": "Wrong email or password",
     "network": "Cannot reach the server. Check your connection.",
     "mfa": "Verification code",
+    "mfaPrompt": "Enter your verification code to continue.",
+    "mfaInvalid": "That code did not work. Check it and try again.",
     "connected": "Connected",
     "addAccount": "Add another product",
     "planBasic": "Basic",

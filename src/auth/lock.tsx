@@ -84,7 +84,7 @@ export function LockScreen() {
       <T variant="title" style={{ textAlign: "center" }}>{t("lock.title")}</T>
       <T muted style={{ textAlign: "center" }}>{t("lock.body")}</T>
       <Pressable onPress={() => void unlock()} accessibilityRole="button" accessibilityLabel={t("lock.unlock")} style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: colors.soft, alignItems: "center", justifyContent: "center" }}>
-        <Icon name="shield" size={32} color={colors.ink} />
+        <Icon name="shield" size={32} color={colors.inkText} />
       </Pressable>
       <Button title={t("lock.unlock")} onPress={() => void unlock()} />
     </View>

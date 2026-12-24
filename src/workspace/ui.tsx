@@ -39,7 +39,7 @@ export function PlatformScreen<T>({ q, title, testID, children }: { q: UseQueryR
   const { colors } = useTheme();
   const show = q.data !== undefined && !q.isError;
   return (
-    <Screen title={title} testID={testID} style={{ gap: 10 }} refresh={<RefreshControl refreshing={q.isRefetching} onRefresh={() => void q.refetch()} tintColor={colors.ink} />}>
+    <Screen title={title} testID={testID} style={{ gap: 10 }} refresh={<RefreshControl refreshing={q.isRefetching} onRefresh={() => void q.refetch()} tintColor={colors.inkText} />}>
       {show ? children(q.data as T) : <PlatformState q={q} />}
     </Screen>
   );

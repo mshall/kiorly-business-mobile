@@ -32,7 +32,7 @@ export default function Search() {
   return (
     <Screen scroll style={{ paddingTop: insets.top + 8, gap: 12 }} testID="search">
       <Row gap={8}>
-        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t("common.back")} style={{ width: 44, height: 44, justifyContent: "center" }}><Icon name="back" color={colors.ink} mirror /></Pressable>
+        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t("common.back")} style={{ width: 44, height: 44, justifyContent: "center" }}><Icon name="back" color={colors.inkText} mirror /></Pressable>
         <TextInput testID="search-input" autoFocus value={q} onChangeText={setQ} placeholder={t("search.placeholder")} placeholderTextColor={colors.subtleText} returnKeyType="search" autoCapitalize="none"
           style={{ flex: 1, minHeight: 48, borderRadius: radius, paddingHorizontal: 14, color: colors.text, backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.ink, fontSize: 16, fontFamily: fontFamily(i18n.language, "regular"), textAlign: ar ? "right" : "left" }} />
       </Row>

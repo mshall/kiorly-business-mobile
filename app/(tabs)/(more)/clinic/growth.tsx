@@ -110,10 +110,10 @@ export default function Growth() {
                     {o.level === "doctor" ? <Banner tone="ink" body={t("clinic.growth.doctorNote")} testID="growth-doctor-note" /> : null}
 
                     <Card style={{ gap: 12 }} testID="growth-profile">
-                      <Row gap={10}><Icon name="link" size={20} color={colors.ink} /><T weight="semibold" style={{ flex: 1 }}>{t("clinic.growth.profile.title")}</T></Row>
+                      <Row gap={10}><Icon name="link" size={20} color={colors.inkText} /><T weight="semibold" style={{ flex: 1 }}>{t("clinic.growth.profile.title")}</T></Row>
                       {url ? (
                         <>
-                          <T selectable forceLatin testID="growth-profile-url" style={{ color: colors.ink }}>{url}</T>
+                          <T selectable forceLatin testID="growth-profile-url" style={{ color: colors.inkText }}>{url}</T>
                           <Row gap={8} style={{ flexWrap: "wrap" }}>
                             <Button small icon="share" title={t("clinic.growth.profile.share")} onPress={() => void share(name, url)} testID="growth-share" />
                             <Button small variant="secondary" title={t("clinic.growth.profile.whatsapp")} onPress={() => void openWhatsapp(shareMessage(name, url, lang, nurse))} testID="growth-whatsapp" />
@@ -213,7 +213,7 @@ export default function Growth() {
                         <SectionTitle title={t("clinic.growth.recs.title")} />
                         {o.recommendations.map((r) => (
                           <Row key={r.id} gap={8} style={{ alignItems: "flex-start" }}>
-                            <Icon name={r.severity === "high" ? "alert" : "info"} size={18} color={r.severity === "high" ? colors.warning : colors.ink} />
+                            <Icon name={r.severity === "high" ? "alert" : "info"} size={18} color={r.severity === "high" ? colors.warning : colors.inkText} />
                             <T variant="small" style={{ flex: 1 }}>{t(`clinic.growth.recs.${r.id}`, Object.fromEntries(Object.entries(r.params).map(([k, v]) => [k, localizeDigits(v, lang)])))}</T>
                           </Row>
                         ))}

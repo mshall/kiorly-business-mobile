@@ -6,6 +6,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { elevation, fontFamily, MIN_TOUCH, radii, radius, typeScale, useTheme, type Weight } from "@/theme";
+import { CHROME_SCALE_CAP, TEXT_SCALE_CAP } from "@/theme/a11y";
 import { haptic } from "@/lib/haptics";
 import { animationsEnabled, nativeDriver, useReducedMotion } from "@/lib/motion";
 import { PulseLine } from "./Pulse";
@@ -20,7 +21,7 @@ export function T({ variant = "body", weight, muted, color, forceLatin, style, .
   const { i18n } = useTranslation();
   const v = SIZES[variant];
   const tight = variant === "large" || variant === "display" ? (i18n.language.startsWith("ar") ? 0 : -0.6) : 0; // tight tracking for display (Latin only)
-  return <Text {...p} style={[{ fontSize: v.size, lineHeight: v.line, letterSpacing: tight, color: color ?? (muted ? colors.muted : colors.text), fontFamily: fontFamily(forceLatin ? "en" : i18n.language, weight ?? v.weight) }, style]} />;
+  return <Text maxFontSizeMultiplier={TEXT_SCALE_CAP[variant]} {...p} style={[{ fontSize: v.size, lineHeight: v.line, letterSpacing: tight, color: color ?? (muted ? colors.muted : colors.text), fontFamily: fontFamily(forceLatin ? "en" : i18n.language, weight ?? v.weight) }, style]} />;
 }
 
 // ---- Layout ----
@@ -101,7 +102,7 @@ export function Button({ title, onPress, variant = "primary", disabled, loading,
   const { colors } = useTheme();
   const ps = usePressScale(0.97);
   const bg = variant === "primary" ? colors.ink : variant === "danger" ? colors.danger : variant === "secondary" ? colors.surface : "transparent";
-  const fg = variant === "primary" ? colors.onInk : variant === "danger" ? colors.onDanger : colors.ink;
+  const fg = variant === "primary" ? colors.onInk : variant === "danger" ? colors.onDanger : colors.inkText;
   const off = disabled || loading;
   return (
     <Animated.View style={[{ transform: [{ scale: ps.scale }] }, style as ViewStyle]}>
@@ -110,11 +111,11 @@ export function Button({ title, onPress, variant = "primary", disabled, loading,
         disabled={off} onPress={() => { haptic.tap(); onPress?.(); }} onPressIn={ps.onPressIn} onPressOut={ps.onPressOut}
         style={({ pressed }) => ({
           minHeight: small ? MIN_TOUCH : 52, borderRadius: radius, paddingHorizontal: 20, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 8,
-          backgroundColor: pressed ? (variant === "primary" ? colors.inkHover : variant === "secondary" || variant === "ghost" ? colors.soft : bg) : bg, borderWidth: variant === "secondary" ? 1.5 : 0, borderColor: colors.ink, opacity: off ? 0.5 : 1,
+          backgroundColor: pressed ? (variant === "primary" ? colors.inkHover : variant === "secondary" || variant === "ghost" ? colors.soft : bg) : bg, borderWidth: variant === "secondary" ? 1.5 : 0, borderColor: colors.inkText, opacity: off ? 0.5 : 1,
         })}
       >
         {loading ? <ActivityIndicator color={fg} /> : icon ? <Icon name={icon} size={20} color={fg} /> : null}
-        <T variant="label" weight="semibold" numberOfLines={1} style={{ color: fg, fontSize: 16, flexShrink: 1 }}>{title}</T>
+        <T variant="label" weight="semibold" numberOfLines={1} maxFontSizeMultiplier={CHROME_SCALE_CAP} style={{ color: fg, fontSize: 16, flexShrink: 1 }}>{title}</T>
       </Pressable>
     </Animated.View>
   );
@@ -126,7 +127,7 @@ export function IconButton({ icon, onPress, label, testID, mirror, badge }: { ic
   return (
     <Pressable testID={testID} onPress={() => { haptic.tap(); onPress(); }} accessibilityRole="button" accessibilityLabel={label} hitSlop={4}
       style={({ pressed }) => ({ width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: pressed ? colors.ink : colors.border, backgroundColor: pressed ? colors.soft : colors.surface })}>
-      <Icon name={icon} size={20} color={colors.ink} mirror={mirror} />
+      <Icon name={icon} size={20} color={colors.inkText} mirror={mirror} />
       {badge ? <View aria-hidden style={{ position: "absolute", top: 9, end: 10, width: 8, height: 8, borderRadius: 4, backgroundColor: colors.pulse }} /> : null}
     </Pressable>
   );
@@ -138,7 +139,7 @@ export function Chip({ label, selected, onPress, testID, icon }: { label: string
   return (
     <Pressable testID={testID} onPress={() => { haptic.select(); onPress?.(); }} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: !!selected }}
       style={{ minHeight: MIN_TOUCH, paddingHorizontal: 16, borderRadius: 999, justifyContent: "center", alignItems: "center", flexDirection: "row", gap: 6, backgroundColor: selected ? colors.ink : colors.surface, borderWidth: 1, borderColor: selected ? colors.ink : colors.border }}>
-      {icon ? <Icon name={icon} size={16} color={selected ? colors.onInk : colors.ink} /> : null}
+      {icon ? <Icon name={icon} size={16} color={selected ? colors.onInk : colors.inkText} /> : null}
       <T variant="small" weight="medium" numberOfLines={1} color={selected ? colors.onInk : colors.text}>{label}</T>
     </Pressable>
   );
@@ -146,12 +147,12 @@ export function Chip({ label, selected, onPress, testID, icon }: { label: string
 
 export function Badge({ label, tone = "ink", icon, testID }: { testID?: string; label: string; tone?: "ink" | "ocean" | "success" | "warning" | "danger" | "muted"; icon?: IconName }) {
   const { colors } = useTheme();
-  const map = { ink: [colors.soft, colors.ink], ocean: [colors.soft, colors.ink2], success: [colors.successSoft, colors.success], warning: [colors.warningSoft, colors.warning], danger: [colors.dangerSoft, colors.danger], muted: [colors.ground, colors.muted] }[tone];
+  const map = { ink: [colors.soft, colors.inkText], ocean: [colors.soft, colors.ink2], success: [colors.successSoft, colors.success], warning: [colors.warningSoft, colors.warning], danger: [colors.dangerSoft, colors.danger], muted: [colors.ground, colors.muted] }[tone];
   return (
     <View testID={testID} style={{ flexDirection: "row", alignItems: "center", gap: 4, alignSelf: "flex-start", backgroundColor: map[0], borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 }}>
       {icon ? <Icon name={icon} size={14} color={map[1]} /> : null}
       {/* numberOfLines={1}: on Android, Arabic labels in a shrink-wrapped pill (e.g. "في الانتظار") are measured on one line but laid out on two, and the 2nd line is clipped ("في"). A single-line Text cannot wrap. */}
-      <T variant="caption" weight="semibold" numberOfLines={1} color={map[1]}>{label}</T>
+      <T variant="caption" weight="semibold" numberOfLines={1} maxFontSizeMultiplier={CHROME_SCALE_CAP} color={map[1]}>{label}</T>
     </View>
   );
 }
@@ -169,7 +170,7 @@ export function Field({ label, style, onFocus, onBlur, ...p }: TextInputProps & 
       <TextInput
         ref={inputRef as never}
         accessibilityLabel={label ?? p.placeholder} placeholderTextColor={colors.muted}
-        style={[{ minHeight: 50, borderRadius: radius, borderWidth: 1.5, borderColor: focused ? colors.ink : colors.border, ...(focused && Platform.OS === "web" ? ({ boxShadow: `0 0 0 4px ${colors.soft}`, outlineStyle: "none" } as object) : null), backgroundColor: colors.surface, color: colors.text, paddingHorizontal: 14, fontSize: 16, fontFamily: fontFamily(i18n.language, "regular"), textAlign: i18n.language.startsWith("ar") ? "right" : "left" }, style]}
+        style={[{ minHeight: 50, borderRadius: radius, borderWidth: 1.5, borderColor: focused ? colors.inkText : colors.inputBorder, ...(focused && Platform.OS === "web" ? ({ boxShadow: `0 0 0 4px ${colors.soft}`, outlineStyle: "none" } as object) : null), backgroundColor: colors.surface, color: colors.text, paddingHorizontal: 14, fontSize: 16, fontFamily: fontFamily(i18n.language, "regular"), textAlign: i18n.language.startsWith("ar") ? "right" : "left" }, style]}
         onFocus={(e) => { setFocused(true); scrollIntoView(inputRef.current); onFocus?.(e); }} onBlur={(e) => { setFocused(false); onBlur?.(e); }}
         {...p}
       />
@@ -192,9 +193,9 @@ export function Checkbox({ checked, onChange, label, testID }: { checked: boolea
 // ---- Feedback ----
 export function Banner({ tone = "warning", title, body, children, testID }: { tone?: "warning" | "danger" | "success" | "ink"; title?: string; body?: string; children?: ReactNode; testID?: string }) {
   const { colors } = useTheme();
-  const [bg, fg] = { warning: [colors.warningSoft, colors.warning], danger: [colors.dangerSoft, colors.danger], success: [colors.successSoft, colors.success], ink: [colors.soft, colors.ink] }[tone];
+  const [bg, fg] = { warning: [colors.warningSoft, colors.warning], danger: [colors.dangerSoft, colors.danger], success: [colors.successSoft, colors.success], ink: [colors.soft, colors.inkText] }[tone];
   return (
-    <View testID={testID} accessibilityRole="alert" style={{ backgroundColor: bg, borderRadius: radius, padding: 14, gap: 6, borderWidth: 1, borderColor: fg }}>
+    <View testID={testID} accessibilityRole="alert" accessibilityLiveRegion="assertive" style={{ backgroundColor: bg, borderRadius: radius, padding: 14, gap: 6, borderWidth: 1, borderColor: fg }}>
       {title ? <T variant="label" weight="bold" color={fg}>{title}</T> : null}
       {body ? <T variant="small" color={colors.text}>{body}</T> : null}
       {children}

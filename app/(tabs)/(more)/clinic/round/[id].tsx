@@ -99,7 +99,7 @@ export default function Round() {
             <T variant="small" muted>{formatTime(v.plannedStartsAt, i18n.language)} - {formatTime(v.plannedEndsAt, i18n.language)}{v.district ? ` · ${v.district.replace(/-/g, " ")}` : ""}</T>
             {v.address?.masked ? <Banner tone="ink" body={t("clinic.rounds.masked")} /> : (
               <View style={{ gap: 4 }}>
-                <Row gap={6}><Icon name="pin" size={16} color={colors.ink} /><T variant="small" weight="medium" style={{ flex: 1 }}>{[v.address?.line1, v.address?.building && `${t("clinic.round.bldg")} ${v.address.building}`, v.address?.floor && `${t("clinic.round.floor")} ${v.address.floor}`].filter(Boolean).join("، ")}</T></Row>
+                <Row gap={6}><Icon name="pin" size={16} color={colors.inkText} /><T variant="small" weight="medium" style={{ flex: 1 }}>{[v.address?.line1, v.address?.building && `${t("clinic.round.bldg")} ${v.address.building}`, v.address?.floor && `${t("clinic.round.floor")} ${v.address.floor}`].filter(Boolean).join("، ")}</T></Row>
                 {v.address?.landmark ? <T variant="caption" muted>{v.address.landmark}</T> : null}
                 {v.navigationUrl ? <Button small variant="secondary" icon="navigation" title={t("clinic.round.navigate")} onPress={() => void Linking.openURL(v.navigationUrl!)} /> : null}
               </View>

@@ -97,7 +97,7 @@ export function UpgradeSheet({ product, featureKey, onClose }: { product: Produc
           <T variant="small" weight="semibold" color={colors.muted}>{t("lite.forYou")}</T>
           <T testID="upgrade-benefit">{benefit}</T>
           <Card style={{ gap: 6, padding: 12 }}>
-            <Row gap={8}><Icon name="award" size={18} color={colors.ink} /><T weight="semibold">{t("lite.planNeeded")}</T></Row>
+            <Row gap={8}><Icon name="award" size={18} color={colors.inkText} /><T weight="semibold">{t("lite.planNeeded")}</T></Row>
             <T variant="small" muted>{t("lite.planValue", { plan })}</T>
           </Card>
           <Row gap={8} style={{ alignItems: "flex-start" }}><Icon name="shield" size={18} color={colors.success} /><T variant="small" muted style={{ flex: 1 }}>{t("lite.safetyStays")}</T></Row>

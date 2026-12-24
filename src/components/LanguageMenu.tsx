@@ -43,7 +43,7 @@ export function LanguageMenu({ variant = "button", onChanged, testID = "language
       {variant === "row" ? (
         <Pressable testID={testID} onPress={() => { haptic.tap(); setOpen(true); }} accessibilityRole="button" accessibilityLabel={label} accessibilityHint={t("me.language")} accessibilityState={{ expanded: open }}
           style={({ pressed }) => ({ minHeight: layout.touch, flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 4, borderRadius: radii.md, backgroundColor: pressed ? colors.soft : "transparent" })}>
-          <Icon name="globe" size={22} color={colors.ink} />
+          <Icon name="globe" size={22} color={colors.inkText} />
           <T weight="semibold" style={{ flex: 1 }}>{t("me.language")}</T>
           <T variant="small" muted>{info.name}</T>
           <Icon name="chevronDown" size={18} color={colors.subtleText} />
@@ -51,7 +51,7 @@ export function LanguageMenu({ variant = "button", onChanged, testID = "language
       ) : (
         <Pressable testID={testID} onPress={() => { haptic.tap(); setOpen(true); }} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ expanded: open }} hitSlop={4}
           style={({ pressed }) => ({ height: layout.touch, minWidth: layout.touch, paddingHorizontal: 12, borderRadius: radii.full, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, borderWidth: 1, borderColor: pressed ? colors.ink : colors.border, backgroundColor: pressed ? colors.soft : colors.surface })}>
-          <Icon name="globe" size={18} color={colors.ink} />
+          <Icon name="globe" size={18} color={colors.inkText} />
           <T variant="caption" weight="semibold" forceLatin color={colors.text} style={{ letterSpacing: 0.6 }}>{info.short}</T>
           <Icon name="chevronDown" size={14} color={colors.subtleText} />
         </Pressable>
@@ -65,7 +65,7 @@ export function LanguageMenu({ variant = "button", onChanged, testID = "language
               <Pressable key={l.code} testID={`${testID}-${l.code}`} onPress={() => void pick(l.code)} accessibilityRole="radio" accessibilityState={{ selected: sel, checked: sel }} accessibilityLabel={l.name}
                 style={({ pressed }) => ({ minHeight: 56, borderRadius: radii.md, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", justifyContent: "space-between", borderWidth: sel ? 2 : 1, borderColor: sel ? colors.ink : colors.border, backgroundColor: sel ? colors.soft : pressed ? colors.raised : colors.surface })}>
                 <T weight={sel ? "semibold" : "medium"} style={{ fontSize: 17 }} {...({ lang: l.code } as object)}>{l.name}</T>
-                {sel ? <Icon name="check" size={20} color={colors.ink} /> : null}
+                {sel ? <Icon name="check" size={20} color={colors.inkText} /> : null}
               </Pressable>
             );
           })}

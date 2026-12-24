@@ -17,7 +17,7 @@ export function DirectionBanner() {
     <View pointerEvents="box-none" style={{ position: "absolute", top: insets.top + 8, left: 12, right: 12, zIndex: 50 }}>
       <Pressable testID="direction-banner" onPress={dismissDirectionBanner} accessibilityRole="alert" accessibilityLiveRegion="polite" accessibilityHint={t("direction.gotIt")}
         style={{ flexDirection: "row", alignItems: "center", gap: 10, padding: 12, borderRadius: radius, backgroundColor: colors.soft, borderWidth: 1, borderColor: colors.ink }}>
-        <Icon name="info" size={20} color={colors.ink} />
+        <Icon name="info" size={20} color={colors.inkText} />
         <T variant="small" style={{ flex: 1 }}>{t("direction.restart")}</T>
         <View testID="direction-banner-dismiss" style={{ minHeight: MIN_TOUCH, justifyContent: "center", paddingHorizontal: 8 }}>
           <T variant="small" weight="semibold" color={colors.ink2}>{t("direction.gotIt")}</T>
