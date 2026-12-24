@@ -1,0 +1,70 @@
+{
+  "name": "@kiorly/barcode",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kiorly barcode and QR capability (KUXF CAP-01): code classifier and router table, GS1 element string parser, scan debounce, scanner ports with lazy native init, one QR encoder and SVG renderer, ar/en/fr/es labels, kill switch kuxf.barcode. Pure TypeScript, zero runtime dependencies; native scanning stays behind ports.",
+  "main": "dist/cjs/index.js",
+  "types": "dist/types/index.d.ts",
+  "module": "dist/esm/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/cjs/index.js"
+    },
+    "./gs1": {
+      "types": "./dist/types/gs1/index.d.ts",
+      "import": "./dist/esm/gs1/index.js",
+      "require": "./dist/cjs/gs1/index.js",
+      "default": "./dist/cjs/gs1/index.js"
+    },
+    "./classify": {
+      "types": "./dist/types/classify/index.d.ts",
+      "import": "./dist/esm/classify/index.js",
+      "require": "./dist/cjs/classify/index.js",
+      "default": "./dist/cjs/classify/index.js"
+    },
+    "./router": {
+      "types": "./dist/types/router/index.d.ts",
+      "import": "./dist/esm/router/index.js",
+      "require": "./dist/cjs/router/index.js",
+      "default": "./dist/cjs/router/index.js"
+    },
+    "./scan": {
+      "types": "./dist/types/scan/index.d.ts",
+      "import": "./dist/esm/scan/index.js",
+      "require": "./dist/cjs/scan/index.js",
+      "default": "./dist/cjs/scan/index.js"
+    },
+    "./qr": {
+      "types": "./dist/types/qr/index.d.ts",
+      "import": "./dist/esm/qr/index.js",
+      "require": "./dist/cjs/qr/index.js",
+      "default": "./dist/cjs/qr/index.js"
+    },
+    "./i18n": {
+      "types": "./dist/types/i18n/index.d.ts",
+      "import": "./dist/esm/i18n/index.js",
+      "require": "./dist/cjs/i18n/index.js",
+      "default": "./dist/cjs/i18n/index.js"
+    },
+    "./flag": {
+      "types": "./dist/types/flag/index.d.ts",
+      "import": "./dist/esm/flag/index.js",
+      "require": "./dist/cjs/flag/index.js",
+      "default": "./dist/cjs/flag/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:vendor": "node scripts/pack-vendor.mjs"
+  }
+}
