@@ -29,6 +29,8 @@
     "pack:network-adaptation": "node packages/network-adaptation/scripts/pack-vendor.mjs",
     "build:barcode": "node packages/barcode/scripts/build.mjs",
     "pack:barcode": "node packages/barcode/scripts/pack-vendor.mjs",
+    "build:printing": "node packages/printing/scripts/build.mjs",
+    "pack:printing": "node packages/printing/scripts/pack-vendor.mjs",
     "build:offline": "node packages/offline/scripts/build.mjs",
     "pack:offline": "node packages/offline/scripts/pack-vendor.mjs",
     "build:biometrics": "node packages/biometrics/scripts/build.mjs",
