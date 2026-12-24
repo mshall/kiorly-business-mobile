@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "status": "PROPOSED. Rungs, floors and guards come from the first synthetic benchmark (see Clinic _docs/document-capture/benchmarks/). Structural guard proxies did not separate rungs that OCR separated, so floorRung (lowest rung the slow-network bias may use) is set from the measured OCR ladder, not from the guard. Needs device-captured validation before any activation claim.",
+  "notes": [
+    "targetKB is the founder's indicative band, never a hard limit: the guard wins and the result is flagged OVER_TARGET.",
+    "Rungs are listed from highest to lowest fidelity. The selector never returns a rung whose guard failed unless every rung failed (GUARD_UNMET returns the highest fidelity rung).",
+    "guard values are computed on a 1654 px wide analysis raster against the capture the SDK received (content-aware, needs no ground truth).",
+    "floorRung: index of the lowest-fidelity rung that bias \"small\" (contract DOCUMENT_SMALL, slow network) may select. Set from the OCR ladder: below it, numeric recall in lab tables and Latin CER worsened in the measured set."
+  ],
+  "analysis": {
+    "width": 1654,
+    "activeWindowVariance": 100
+  },
+  "profiles": {
+    "STANDARD_TEXT": {
+      "kind": "adaptive",
+      "contractProfile": "DOCUMENT_STANDARD",
+      "targetKB": [
+        200,
+        500
+      ],
+      "colour": "grey",
+      "contrast": "stretch",
+      "sharpen": 0.6,
+      "subsampling": "4:2:0",
+      "rungs": [
+        {
+          "edge": 2200,
+          "quality": 78
+        },
+        {
+          "edge": 2000,
+          "quality": 72
+        },
+        {
+          "edge": 1800,
+          "quality": 66
+        },
+        {
+          "edge": 1600,
+          "quality": 60
+        }
+      ],
+      "guard": {
+        "ssimMin": 0.85,
+        "edgeRatioMin": 0.85
+      },
+      "floorRung": 2
+    },
+    "DETAILED_MEDICAL": {
+      "kind": "adaptive",
+      "contractProfile": "DOCUMENT_STANDARD",
+      "targetKB": [
+        400,
+        900
+      ],
+      "colour": "grey",
+      "contrast": "stretch",
+      "sharpen": 0.5,
+      "subsampling": "4:2:0",
+      "rungs": [
+        {
+          "edge": 2480,
+          "quality": 88
+        },
+        {
+          "edge": 2300,
+          "quality": 82
+        },
+        {
+          "edge": 2100,
+          "quality": 76
+        },
+        {
+          "edge": 1900,
+          "quality": 70
+        }
+      ],
+      "guard": {
+        "ssimMin": 0.85,
+        "edgeRatioMin": 0.85
+      },
+      "floorRung": 1
+    },
+    "COLOUR_STAMPED": {
+      "kind": "adaptive",
+      "contractProfile": "DOCUMENT_STANDARD",
+      "targetKB": [
+        400,
+        1200
+      ],
+      "colour": "colour",
+      "contrast": "none",
+      "sharpen": 0.4,
+      "subsampling": "4:2:0",
+      "rungs": [
+        {
+          "edge": 2300,
+          "quality": 82
+        },
+        {
+          "edge": 2100,
+          "quality": 76
+        },
+        {
+          "edge": 1900,
+          "quality": 70
+        },
+        {
+          "edge": 1700,
+          "quality": 64
+        }
+      ],
+      "guard": {
+        "ssimMin": 0.85,
+        "edgeRatioMin": 0.85,
+        "chromaRetentionMin": 0.8
+      },
+      "floorRung": 2
+    },
+    "IDENTITY": {
+      "kind": "quality-driven",
+      "contractProfile": "DOCUMENT_STANDARD",
+      "targetKB": null,
+      "colour": "colour",
+      "contrast": "none",
+      "sharpen": 0,
+      "subsampling": "4:4:4",
+      "rungs": [
+        {
+          "edge": 2480,
+          "quality": 92
+        },
+        {
+          "edge": 2480,
+          "quality": 88
+        },
+        {
+          "edge": 2300,
+          "quality": 86
+        },
+        {
+          "edge": 2100,
+          "quality": 82
+        }
+      ],
+      "guard": {
+        "ssimMin": 0.85,
+        "edgeRatioMin": 0.92,
+        "chromaRetentionMin": 0.9
+      },
+      "floorRung": 1
+    },
+    "PASSTHROUGH": {
+      "kind": "passthrough",
+      "contractProfile": "NONE",
+      "targetKB": null,
+      "note": "Byte-identical copy. No decode, no resize, no recompress, no metadata strip. Used for every non-document mode and for retained originals."
+    }
+  },
+  "modeMap": {
+    "DOCUMENT_SCAN": "ADAPTIVE",
+    "PRESCRIPTION_SCAN": "ADAPTIVE",
+    "INSURANCE_DOCUMENT": "ADAPTIVE",
+    "FINANCIAL_DOCUMENT": "ADAPTIVE",
+    "ID_DOCUMENT": "IDENTITY",
+    "CONSENT_DOCUMENT": "ADAPTIVE",
+    "HISTORICAL_RECORD": "ADAPTIVE",
+    "CLINICAL_ORIGINAL": "PASSTHROUGH",
+    "AESTHETICS_ORIGINAL": "PASSTHROUGH",
+    "CALIBRATED_3D_CAPTURE": "PASSTHROUGH",
+    "DICOM_ORIGINAL": "PASSTHROUGH",
+    "GENERIC_FILE_IMPORT": "PASSTHROUGH"
+  },
+  "classifier": {
+    "note": "ADAPTIVE modes: IDENTITY (landscape card with high edge density) or COLOUR_STAMPED (coloured ink fraction) from cheap whole-image statistics on an 800 px thumbnail; otherwise STANDARD_TEXT, escalating to DETAILED_MEDICAL when no rung of STANDARD_TEXT meets its guard. Thresholds were set after looking at the synthetic fixture set (same-set tuning, not validated on other data).",
+    "thresholds": {
+      "colourFraction": 0.0015,
+      "idEdgeDensity": 0.05
+    }
+  },
+  "network": {
+    "label": "ASSUMED parameters, not measured; adjust to field data when available",
+    "scenarios": [
+      {
+        "id": "3G-poor",
+        "uploadMbps": 0.4,
+        "downloadMbps": 1.5,
+        "rttMs": 350
+      },
+      {
+        "id": "3G-typical",
+        "uploadMbps": 1.0,
+        "downloadMbps": 3.0,
+        "rttMs": 200
+      },
+      {
+        "id": "4G-congested",
+        "uploadMbps": 4.0,
+        "downloadMbps": 12.0,
+        "rttMs": 90
+      },
+      {
+        "id": "4G-good",
+        "uploadMbps": 12.0,
+        "downloadMbps": 30.0,
+        "rttMs": 50
+      }
+    ],
+    "efficiency": 0.8,
+    "setupRoundTrips": 3
+  }
+}
