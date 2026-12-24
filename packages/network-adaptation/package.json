@@ -1,0 +1,70 @@
+{
+  "name": "@kiorly/network-adaptation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kiorly network adaptation (CAP-05): connection quality classes, exponential backoff with jitter, data-saver policy and transfer budgets that media, sync and document upload can read; ports for React Native NetInfo and the web Network Information API. Zero runtime dependencies, pure TypeScript.",
+  "main": "dist/cjs/index.js",
+  "types": "dist/types/index.d.ts",
+  "module": "dist/esm/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/cjs/index.js"
+    },
+    "./classify": {
+      "types": "./dist/types/classify.d.ts",
+      "import": "./dist/esm/classify.js",
+      "require": "./dist/cjs/classify.js",
+      "default": "./dist/cjs/classify.js"
+    },
+    "./backoff": {
+      "types": "./dist/types/backoff.d.ts",
+      "import": "./dist/esm/backoff.js",
+      "require": "./dist/cjs/backoff.js",
+      "default": "./dist/cjs/backoff.js"
+    },
+    "./budgets": {
+      "types": "./dist/types/budgets.d.ts",
+      "import": "./dist/esm/budgets.js",
+      "require": "./dist/cjs/budgets.js",
+      "default": "./dist/cjs/budgets.js"
+    },
+    "./ports": {
+      "types": "./dist/types/ports.d.ts",
+      "import": "./dist/esm/ports.js",
+      "require": "./dist/cjs/ports.js",
+      "default": "./dist/cjs/ports.js"
+    },
+    "./controller": {
+      "types": "./dist/types/controller.d.ts",
+      "import": "./dist/esm/controller.js",
+      "require": "./dist/cjs/controller.js",
+      "default": "./dist/cjs/controller.js"
+    },
+    "./strings": {
+      "types": "./dist/types/strings.d.ts",
+      "import": "./dist/esm/strings.js",
+      "require": "./dist/cjs/strings.js",
+      "default": "./dist/cjs/strings.js"
+    },
+    "./flag": {
+      "types": "./dist/types/flag.d.ts",
+      "import": "./dist/esm/flag.js",
+      "require": "./dist/cjs/flag.js",
+      "default": "./dist/cjs/flag.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:vendor": "node scripts/pack-vendor.mjs"
+  }
+}
