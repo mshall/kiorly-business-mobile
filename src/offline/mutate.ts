@@ -3,6 +3,7 @@ import { ApiError } from "@/api/errors";
 import type { Product } from "@/api/products";
 import { enqueue, flush, getQueue, loadQueue, uid, type Precondition } from "./queue";
 import { markOnline } from "./network";
+import { OfflineError } from "@kiorly/offline";
 
 export interface MutateOpts {
   label: string;
@@ -35,8 +36,13 @@ export async function mutate<T = unknown>(product: Product, method: Method, path
     if (e instanceof ApiError && e.isNetwork) {
       markOnline(false);
       if (o.queueable) {
-        const op = await enqueue({ product, owner: o.owner, method, path, body, label: o.label, precondition: o.precondition, idempotencyKey, ...extra });
-        return { queued: true, opId: op.id };
+        try {
+          const op = await enqueue({ product, owner: o.owner, method, path, body, label: o.label, precondition: o.precondition, idempotencyKey, ...extra });
+          return { queued: true, opId: op.id };
+        } catch (q) {
+          if (q instanceof OfflineError && q.code === "OFFLINE_DISABLED") throw e; // kill switch kuxf.offline is OFF: behave as online-only, the caller sees the network error
+          throw q;
+        }
       }
     }
     throw e;
