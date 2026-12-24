@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+Packaging fix (W394). The 0.2.0 `dist/esm` output had extensionless relative imports (`./errors`), so native Node ESM failed with `ERR_MODULE_NOT_FOUND` on `import "@kiorly/barcode"` and `"@kiorly/barcode/qr"` (and `/classify`, `/router`, `/scan`). The build now rewrites relative specifiers in `dist/esm` to explicit `.js` / `/index.js` files.
+
+- No source or behaviour change: `dist/cjs`, `dist/types`, the `exports` map, compat outputs, the parity corpus (4113 texts, 5295 symbols) and the hash fixtures are unchanged.
+- New test `esm-packed-entries.test.ts` imports every public entry of the PACKED tarball in native Node ESM and CJS processes; `pack:barcode` now smoke-tests native ESM too.
+
 ## 0.2.0
 
 QR segmentation parity (KUXF CAP-01, W388). Answers the W381 finding: a product encoder calls `qrcode.create(string)`, which splits the text into numeric, alphanumeric and byte segments, so the 0.1.0 byte-only symbols differed (sometimes in version) from what the products print today.

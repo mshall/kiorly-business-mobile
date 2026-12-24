@@ -20,7 +20,7 @@ Shared barcode and QR capability (KUXF CAP-01). Pure TypeScript, no runtime depe
 - No Marketplace dependency. Platform claims (iOS, Android, Huawei, web camera) need device evidence from the adapter that implements the port.
 
 ## Build and vendor
-`npm run build:barcode`, then `npm run pack:barcode` (build, tests, `npm pack`, smoke install, tarball and sha256 into `vendor/`). Consume by pinned tarball: `"@kiorly/barcode": "file:vendor/kiorly-barcode-0.2.0.tgz"`.
+`npm run build:barcode`, then `npm run pack:barcode` (build, tests, `npm pack`, smoke install, tarball and sha256 into `vendor/`). Consume by pinned tarball: `"@kiorly/barcode": "file:vendor/kiorly-barcode-0.2.1.tgz"`.
 
 ## QR: which option replaces which product encoder (0.2.0)
 `encodeQr` keeps its 0.1.0 default (one byte segment). A product that must not change a symbol passes the option of the encoder it replaces. The symbols are then identical (version, mask, every module; SVG byte for byte), proved in `src/__tests__/barcode/qr-parity.test.ts` against the pinned `qrcode` 1.5 library and in `qr-products.test.ts` against hash fixtures of the two encoders that are not built on it.
