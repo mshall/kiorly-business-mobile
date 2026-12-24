@@ -1,0 +1,10 @@
+{
+  "name": "@kiorly/document-capture",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kiorly Document Capture SDK: platform-neutral contract, capture-mode policy, quality states, adapter registry. Zero runtime dependencies. Native adapters are separate lazily loaded modules (not in this package version).",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "files": ["src", "README.md"],
+  "sideEffects": false
+}
