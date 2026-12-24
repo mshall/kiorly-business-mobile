@@ -32,7 +32,9 @@
     "build:offline": "node packages/offline/scripts/build.mjs",
     "pack:offline": "node packages/offline/scripts/pack-vendor.mjs",
     "build:biometrics": "node packages/biometrics/scripts/build.mjs",
-    "pack:biometrics": "node packages/biometrics/scripts/pack-vendor.mjs"
+    "pack:biometrics": "node packages/biometrics/scripts/pack-vendor.mjs",
+    "build:signature": "node packages/signature/scripts/build.mjs",
+    "pack:signature": "node packages/signature/scripts/pack-vendor.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/ibm-plex-sans-arabic": "^0.4.2",
