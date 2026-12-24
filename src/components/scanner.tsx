@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Modal, Platform, Pressable, TextInput, View } from "react-native";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { useTranslation } from "react-i18next";
+import { shouldAccept } from "@kiorly/barcode/scan";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { fontFamily, MIN_TOUCH, radius, useTheme } from "@/theme";
 import { haptic } from "@/lib/haptics";
@@ -9,8 +10,8 @@ import { Button, Row, T } from "./ui";
 import { Icon } from "./Icon";
 
 const TYPES = ["qr", "ean13", "ean8", "code128", "code39", "upc_a", "upc_e", "datamatrix", "itf14", "pdf417"] as const;
-/** Debounce identical scans (cameras report the same code many times a second). */
-export const shouldAccept = (code: string, last: { code: string; at: number } | null, now: number, windowMs = 1500) => !last || last.code !== code || now - last.at > windowMs;
+/** Debounce identical scans (cameras report the same code many times a second): the rule lives in `@kiorly/barcode` (KUXF adoption, W381). */
+export { shouldAccept };
 
 /** Full-screen scanner. `onCode` may return false to keep scanning (e.g. unknown code) or true/void to close. */
 export function ScannerSheet({ visible, onClose, onCode, title, hint }: { visible: boolean; onClose: () => void; onCode: (code: string) => boolean | void | Promise<boolean | void>; title?: string; hint?: string }) {
