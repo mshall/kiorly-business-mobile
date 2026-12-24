@@ -30,7 +30,9 @@
     "build:barcode": "node packages/barcode/scripts/build.mjs",
     "pack:barcode": "node packages/barcode/scripts/pack-vendor.mjs",
     "build:offline": "node packages/offline/scripts/build.mjs",
-    "pack:offline": "node packages/offline/scripts/pack-vendor.mjs"
+    "pack:offline": "node packages/offline/scripts/pack-vendor.mjs",
+    "build:biometrics": "node packages/biometrics/scripts/build.mjs",
+    "pack:biometrics": "node packages/biometrics/scripts/pack-vendor.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/ibm-plex-sans-arabic": "^0.4.2",
