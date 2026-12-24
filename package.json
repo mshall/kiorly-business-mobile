@@ -25,8 +25,12 @@
     "gen:guides": "node tools/guides/bundle.mjs",
     "build:document-capture": "node packages/document-capture/scripts/build.mjs",
     "pack:document-capture": "node packages/document-capture/scripts/pack-vendor.mjs",
+    "build:network-adaptation": "node packages/network-adaptation/scripts/build.mjs",
+    "pack:network-adaptation": "node packages/network-adaptation/scripts/pack-vendor.mjs",
     "build:barcode": "node packages/barcode/scripts/build.mjs",
     "pack:barcode": "node packages/barcode/scripts/pack-vendor.mjs",
+    "build:offline": "node packages/offline/scripts/build.mjs",
+    "pack:offline": "node packages/offline/scripts/pack-vendor.mjs",
     "build:biometrics": "node packages/biometrics/scripts/build.mjs",
     "pack:biometrics": "node packages/biometrics/scripts/pack-vendor.mjs"
   },
