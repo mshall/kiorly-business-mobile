@@ -5,7 +5,7 @@ describe("parseColor", () => {
   it("parses #rgb, #rgba, #rrggbb and #rrggbbaa", () => {
     expect(parseColor("#fff")).toEqual({ r: 255, g: 255, b: 255, a: 1 });
     expect(parseColor("#0008")).toEqual({ r: 0, g: 0, b: 0, a: 0x88 / 255 });
-    expect(parseColor("#362FA2")).toEqual({ r: 0x36, g: 0x2f, b: 0xa2, a: 1 });
+    expect(parseColor("#3730A3")).toEqual({ r: 0x37, g: 0x30, b: 0xa3, a: 1 });
     expect(parseColor("#00000080")?.a).toBeCloseTo(128 / 255, 6);
   });
   it("rejects everything else instead of guessing", () => {
