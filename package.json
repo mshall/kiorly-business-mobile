@@ -40,16 +40,20 @@
     "build:signature": "node packages/signature/scripts/build.mjs",
     "pack:signature": "node packages/signature/scripts/pack-vendor.mjs",
     "build:secure-sharing": "node packages/secure-sharing/scripts/build.mjs",
-    "pack:secure-sharing": "node packages/secure-sharing/scripts/pack-vendor.mjs"
+    "pack:secure-sharing": "node packages/secure-sharing/scripts/pack-vendor.mjs",
+    "build:sync": "node packages/sync/scripts/build.mjs",
+    "pack:sync": "node packages/sync/scripts/pack-vendor.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/ibm-plex-sans-arabic": "^0.4.2",
     "@expo-google-fonts/jost": "^0.4.2",
     "@expo/metro-runtime": "~58.0.19",
+    "@kiorly/barcode": "file:vendor/kiorly-barcode-0.1.0.tgz",
     "@kiorly/contracts": "file:vendor/kiorly-contracts-2.0.1.tgz",
     "@kiorly/deep-links": "file:vendor/kiorly-deep-links-0.1.0.tgz",
     "@kiorly/field-visit": "file:vendor/kiorly-field-visit-0.1.0.tgz",
     "@kiorly/mobile-foundation": "file:vendor/kiorly-mobile-foundation-0.1.0.tgz",
+    "@kiorly/offline": "file:vendor/kiorly-offline-0.1.0.tgz",
     "@kiorly/ui-components": "file:vendor/kiorly-ui-components-0.10.1.tgz",
     "@react-native-async-storage/async-storage": "^2.2.0",
     "@react-native-community/netinfo": "12.0.1",
