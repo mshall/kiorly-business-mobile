@@ -12,6 +12,7 @@
     "test": "jest",
     "check:dev-test-users": "node scripts/check-no-dev-test-users.mjs",
     "gen:assets": "node scripts/gen-assets.mjs",
+    "perf": "node perf/measure.mjs",
     "lint": "tsc --noEmit",
     "env:print": "node scripts/with-env.mjs",
     "start:test": "node scripts/with-env.mjs test -- expo start --dev-client",

@@ -1,0 +1,29 @@
+{
+  "_note": "Regression budget for the Business app (W236 M-16, 26 Dec 2026), mirroring the patient app perf budget. Baselines are filled by `node perf/measure.mjs --write-baseline` (static export, Hermes bytecode, test variant); budgets are ceilings over the baseline. An exception needs a written justification in the PR.",
+  "baselineCommit": "7d29598",
+  "baseline": {
+    "android": {
+      "hermesBytes": 5439560,
+      "assetBytes": 2794510,
+      "assetFiles": 51,
+      "modules": 1868
+    },
+    "ios": {
+      "hermesBytes": 5442645,
+      "assetBytes": 2794896,
+      "assetFiles": 48,
+      "modules": 1871
+    }
+  },
+  "budget": {
+    "hermesBytesGrowthPct": 6,
+    "assetBytesGrowthPct": 10,
+    "modulesGrowthPct": 8
+  },
+  "deviceMetrics": {
+    "_note": "Cold/warm start, resident memory and first-screen network cost need a device or simulator run of a native build; none exists in this session, so these are UNVERIFIED and relative to the first measured baseline on the same device.",
+    "coldStartGrowthPct": 10,
+    "warmStartGrowthPct": 10,
+    "residentMemoryGrowthPct": 10
+  }
+}
