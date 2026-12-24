@@ -90,6 +90,6 @@ describe("kill switch flag and labels", () => {
     expect(isRtl("ar-EG")).toBe(true); expect(isRtl("fr")).toBe(false);
     expect(normaliseLocale("fr_CA")).toBe("fr"); expect(normaliseLocale("de")).toBe("en");
     expect(barcodeLabel("es-MX", "barcode.close")).toBe("Cerrar");
-    expect(BARCODE_VERSION).toBe("0.2.0");
+    expect(BARCODE_VERSION).toBe("0.2.1");
   });
 });

@@ -75,6 +75,15 @@ try {
     assert.strictEqual(i18n.barcodeLabel("fr", "barcode.close"), "Fermer");
   `);
   sh(process.execPath, [join(proj, "smoke.cjs")], proj);
+  // 0.2.1: native Node ESM (no bundler) must load every public entry; 0.2.0 failed with ERR_MODULE_NOT_FOUND on extensionless imports.
+  writeFileSync(join(proj, "smoke.mjs"), `
+    import assert from "node:assert";
+    const entries = ["", "/gs1", "/classify", "/router", "/scan", "/qr", "/i18n", "/flag"];
+    for (const e of entries) assert.ok(Object.keys(await import("@kiorly/barcode" + e)).length > 0, e);
+    const { qrSvg } = await import("@kiorly/barcode/qr");
+    assert.ok(qrSvg("https://kiorly.example/l/smoke", { compat: "qrcode" }).startsWith("<svg "));
+  `);
+  sh(process.execPath, [join(proj, "smoke.mjs")], proj);
   for (const rel of ["dist/esm/index.js", "dist/esm/qr/index.js", "dist/types/gs1/index.d.ts"]) if (!existsSync(join(proj, "node_modules/@kiorly/barcode", rel))) { console.error("missing after install", rel); process.exit(1); }
 
   console.log("== 5. vendor copy and checksum");

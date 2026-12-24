@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/barcode",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Kiorly barcode and QR capability (KUXF CAP-01): code classifier and router table, GS1 element string parser, scan debounce, scanner ports with lazy native init, one QR encoder and SVG renderer, ar/en/fr/es labels, kill switch kuxf.barcode. Pure TypeScript, zero runtime dependencies; native scanning stays behind ports.",
   "main": "dist/cjs/index.js",
