@@ -1,4 +1,4 @@
-export const PRINTING_VERSION = "0.1.0";
+export const PRINTING_VERSION = "0.1.1";
 
 export { PrintError, PRINT_ERROR_CODES, AMBIGUOUS_OUTCOME_CODES, classifyError, isPrintError, type PrintErrorCode } from "./errors";
 export { sha256Hex, contentHash } from "./hash";

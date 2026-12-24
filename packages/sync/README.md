@@ -1,4 +1,4 @@
-# @kiorly/sync 0.1.0
+# @kiorly/sync 0.1.1
 
 Background sync and replay engine (KUXF capability CAP-04) on top of `@kiorly/offline`. Pure TypeScript, zero runtime dependencies, no React Native or DOM import. Status: BUILT and FIXTURE_TESTED only; not adopted by any app, not deployed, **no device evidence** (the OS background task is a port with fakes: UNVERIFIED on iOS and Android).
 

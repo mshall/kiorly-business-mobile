@@ -2,6 +2,10 @@
 
 Semver. A new capability or entry point is a minor. Nothing in 0.1.0 changed behaviour; `SDK_VERSION` moved to the new version (one line in `src/index.ts`, noted to the contract owner DC-01).
 
+## 0.2.1 (W410) patch, build only
+
+Native Node ESM: `dist/esm` relative specifiers now carry explicit `.js` / `/index.js` (shared post-build step `scripts/esm-explicit-specifiers.mjs`). 0.x.0 failed `import "<pkg>"` with `ERR_MODULE_NOT_FOUND` in a native ESM process. `dist/cjs`, `dist/types`, the exports map and runtime behaviour are unchanged apart from the version constant.
+
 ## Unreleased (DC-12 / W402), minor, additive: ships with the next `pack:vendor`
 
 - `ocr-handoff` entry: `buildOcrHandoff`, a pure decision record that says whether an upload may be offered to the SERVER-SIDE document reading engine (W346), with page readiness, language hints (ar, en, fr, es) and four-language wording. Paper-document modes only; clinical originals, Aesthetics, calibrated 3D, DICOM and generic imports are never eligible. Always states that extraction is not verification (authenticity, identity, credential status and approval are not assessed). No OCR, no bytes, no text, no file names in the record; kill switch `enabled` defaults ON. Not exported from the contract entry; `SDK_VERSION` and the vendored tarball are unchanged until the next pack.

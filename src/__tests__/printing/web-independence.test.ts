@@ -80,7 +80,7 @@ describe("independence (KUXF: selective import, no Marketplace, no hidden runtim
     const pkg = JSON.parse(fs.readFileSync(path.join(SRC, "../package.json"), "utf8"));
     for (const k of ["dependencies", "peerDependencies", "optionalDependencies"]) expect(pkg[k]).toBeUndefined();
     expect(pkg.name).toBe("@kiorly/printing");
-    expect(pkg.version).toBe("0.1.0");
+    expect(pkg.version).toBe("0.1.1");
   });
   it("never reads the clock for document content, randomness, or a font file path", () => {
     const joined = src.filter((f) => !f.includes(`${path.sep}testing${path.sep}`)).map((f) => fs.readFileSync(f, "utf8")).join("\n");

@@ -1,4 +1,4 @@
-# @kiorly/secure-sharing 0.1.0
+# @kiorly/secure-sharing 0.1.1
 
 Secure sharing client core (KUXF capability CAP-09). Pure TypeScript, zero runtime dependencies, no React Native or DOM import. Status: BUILT and FIXTURE_TESTED (fake transport, deep-links resolver from this repository). Not yet adopted by any app; nothing deployed. Server half: `@kiorly/platform/share-token` (kiorly-backend-components 0.11.0).
 

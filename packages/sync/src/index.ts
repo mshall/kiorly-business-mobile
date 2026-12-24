@@ -4,7 +4,7 @@
  * `@kiorly/network-adaptation`, and a typed conflict envelope that parks an operation for a person (never overwrites, never auto-retries).
  * Class E (online-only) operations never reach the transport. Events and status carry ids, codes and counts only.
  */
-export const SYNC_VERSION = "0.1.0";
+export const SYNC_VERSION = "0.1.1";
 
 export * from "./contract";
 export * from "./types";

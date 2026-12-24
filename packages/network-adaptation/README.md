@@ -1,4 +1,4 @@
-# @kiorly/network-adaptation 0.1.0
+# @kiorly/network-adaptation 0.1.1
 
 KUXF capability CAP-05. Tells the app how good the connection is and what a transfer may cost, so media, sync and document upload adapt instead of failing. Pure TypeScript, zero runtime dependencies, no Marketplace dependency. Status labels: BUILT and FIXTURE_TESTED (fake ports). No device claim: nothing here has run on a phone or in a browser matrix (UNVERIFIED).
 

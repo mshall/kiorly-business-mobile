@@ -1,4 +1,4 @@
-# @kiorly/signature (v0.1.0): consent receipts and signature stroke model
+# @kiorly/signature (v0.1.1): consent receipts and signature stroke model
 
 CAP-11 of the Kiorly Universal Experience Framework (KUXF-12). Pure TypeScript, zero runtime dependencies, no native code, no UI, no network, no logging.
 

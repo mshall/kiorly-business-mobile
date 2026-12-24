@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/printing",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Kiorly printing and labels (KUXF CAP-08): idempotent print jobs where a retry re-renders and never re-posts the business transaction, template registry, 58/80 mm thermal width rules and label sizes, one bilingual PDF and text-receipt API (ar/en/fr/es, RTL). Zero runtime dependencies; printer, OS, font, deflate and QR access are ports.",
   "main": "dist/cjs/index.js",

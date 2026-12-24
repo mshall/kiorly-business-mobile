@@ -1,5 +1,5 @@
 /** Package version. Moves with `package.json` (a test pins both). */
-export const BIOMETRICS_VERSION = "0.1.0";
+export const BIOMETRICS_VERSION = "0.1.1";
 /** Kill switch registered in the contracts flag catalogue (default ON). It only turns the local lock layer off; it never relaxes a server step-up requirement. */
 export const KILL_SWITCH_FLAG = "kuxf.biometrics";
 

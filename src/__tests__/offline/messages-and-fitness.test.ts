@@ -40,7 +40,7 @@ describe("messages (ar, en, fr, es)", () => {
 
 describe("package fitness", () => {
   test("zero runtime and peer dependencies, own semver, kill switch key", () => {
-    expect(pkg.name).toBe("@kiorly/offline"); expect(pkg.version).toBe(OFFLINE_VERSION); expect(OFFLINE_VERSION).toBe("0.1.0");
+    expect(pkg.name).toBe("@kiorly/offline"); expect(pkg.version).toBe(OFFLINE_VERSION); expect(OFFLINE_VERSION).toBe("0.1.1");
     expect(pkg.dependencies).toBeUndefined(); expect(pkg.peerDependencies).toBeUndefined();
     expect(OFFLINE_FLAG_KEY).toBe("kuxf.offline");
   });

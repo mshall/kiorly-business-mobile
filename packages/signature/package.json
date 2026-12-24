@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/signature",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Kiorly consent receipts and signature stroke capture model (CAP-11, KUXF-12). Receipt shape, canonical content hashing, one-way auditable revocation, stroke model with minimum-ink validation behind a drawing-surface port, ar/en/fr/es strings. Records an acknowledgement; makes no legal-equivalence claim. Pure TypeScript, zero runtime dependencies.",
   "main": "dist/cjs/index.js",

@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/network-adaptation",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Kiorly network adaptation (CAP-05): connection quality classes, exponential backoff with jitter, data-saver policy and transfer budgets that media, sync and document upload can read; ports for React Native NetInfo and the web Network Information API. Zero runtime dependencies, pure TypeScript.",
   "main": "dist/cjs/index.js",

@@ -1,5 +1,5 @@
 /** @kiorly/signature: consent receipts and signature stroke model (CAP-11, KUXF-12). Records an acknowledgement; makes no legal-equivalence claim. */
-export const SIGNATURE_VERSION = "0.1.0";
+export const SIGNATURE_VERSION = "0.1.1";
 export * from "./errors";
 export * from "./canonical";
 export { sha256Hex, sha256OfString, utf8 } from "./sha256";

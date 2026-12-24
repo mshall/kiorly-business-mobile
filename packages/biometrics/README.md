@@ -1,4 +1,4 @@
-# @kiorly/biometrics (v0.1.0, CAP-02)
+# @kiorly/biometrics (v0.1.1, CAP-02)
 
 Biometric screen lock and server-verified step-up, as two separate things that can never be mistaken for each other. Pure TypeScript, zero runtime dependencies, no React, no native import. Tests: `src/__tests__/biometrics/` (synthetic, fake ports, no device).
 

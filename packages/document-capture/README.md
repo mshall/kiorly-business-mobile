@@ -1,4 +1,4 @@
-# @kiorly/document-capture (contract plus shared runtime, v0.2.0)
+# @kiorly/document-capture (contract plus shared runtime, v0.2.1)
 
 The Kiorly Document Capture SDK, platform neutral part: the contract (DC-01), and the shared runtime on top of it (DC-05): capability detection and adapter selection with fallbacks, the multi-page session state machine, the quality-validation result model, upload preparation, privacy-safe metrics, a `web` adapter and optional React hooks. No native code, zero runtime dependencies, no Google, Huawei, AWS or Marketplace code.
 
