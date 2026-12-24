@@ -28,7 +28,9 @@
     "build:network-adaptation": "node packages/network-adaptation/scripts/build.mjs",
     "pack:network-adaptation": "node packages/network-adaptation/scripts/pack-vendor.mjs",
     "build:barcode": "node packages/barcode/scripts/build.mjs",
-    "pack:barcode": "node packages/barcode/scripts/pack-vendor.mjs"
+    "pack:barcode": "node packages/barcode/scripts/pack-vendor.mjs",
+    "build:offline": "node packages/offline/scripts/build.mjs",
+    "pack:offline": "node packages/offline/scripts/pack-vendor.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/ibm-plex-sans-arabic": "^0.4.2",
