@@ -1,0 +1,34 @@
+{
+  "name": "@kiorly/sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kiorly background sync and replay engine (CAP-04): drains the @kiorly/offline queue through a transport port with an idempotency key on every request, FIFO per owner, bounded concurrency, retry and backoff from @kiorly/network-adaptation, a typed conflict envelope that parks operations for a person, and an OS background-task port. Class E operations never reach the transport. Zero runtime dependencies.",
+  "main": "dist/cjs/index.js",
+  "types": "dist/types/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "module": "dist/esm/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/cjs/index.js"
+    },
+    "./testing": {
+      "types": "./dist/types/testing.d.ts",
+      "import": "./dist/esm/testing.js",
+      "require": "./dist/cjs/testing.js",
+      "default": "./dist/cjs/testing.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:vendor": "node scripts/pack-vendor.mjs"
+  }
+}
