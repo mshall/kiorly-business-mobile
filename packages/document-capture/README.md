@@ -1,4 +1,4 @@
-# @kiorly/document-capture (contract plus shared runtime, v0.2.1)
+# @kiorly/document-capture (contract plus shared runtime, v0.3.1)
 
 The Kiorly Document Capture SDK, platform neutral part: the contract (DC-01), and the shared runtime on top of it (DC-05): capability detection and adapter selection with fallbacks, the multi-page session state machine, the quality-validation result model, upload preparation, privacy-safe metrics, a `web` adapter and optional React hooks. No native code, zero runtime dependencies, no Google, Huawei, AWS or Marketplace code.
 
@@ -14,7 +14,7 @@ The Kiorly Document Capture SDK, platform neutral part: the contract (DC-01), an
 | `.../runtime` | `selectAdapter`, `planEntries`, `runEntryPlan`, `validateOutcome`, `sha256Hex`, `FileSystemTempStore`, `CaptureMetrics`, mime table, error normalisation | nothing |
 | `.../session` | `reduceSession`, `CaptureSessionController`, `assessPageQuality`, view model, hint strings, `sweepTempFiles` | nothing |
 | `.../upload` | `prepareUpload`, `runUpload`, `planChunks`, metadata stripping | nothing |
-| `.../web` | `createWebCapture` (adapter plus store), `createDomWebHost` | a browser (injected) |
+| `.../web` | `createWebCapture` (adapter plus store), `createDomWebHost`, live desktop camera (`LiveCameraController`, `createLiveCameraPort`) | a browser (injected) |
 | `.../react` | `useCaptureController`, `useCaptureSession`, `useReviewViewModel` | optional peer `react` |
 
 ## Flow
@@ -63,3 +63,7 @@ The web adapter (`createWebCapture`) is the reference implementation of this int
 ## Not in this package
 
 Native adapters (DC-02 iOS, DC-03 Android, DC-04 Huawei and HarmonyOS), image editing (an `EditApplier` from a platform module), measuring of blur, glare and skew and the benchmark that sets thresholds (DC-06), OCR (extraction stays server side), the React Native screens (DC-13 UX spec first), binding of `FileSystemPort` to a concrete file system (a few lines in the app or in a platform adapter module).
+
+## Live camera on the web (0.3.0)
+
+`WebHost.liveCamera` (optional) is the desktop webcam path. `createLiveCameraPort({ env, host, present })` builds it: `env` is the browser's `navigator.mediaDevices`, `ImageCapture` and a canvas factory, `present(controller)` is the screen's hook that shows the viewfinder. The screen subscribes to the `LiveCameraController`, binds its `<video>` with `attach`, and calls `shoot()`, `retake()`, `confirm()` and `cancel()`. Browsers that honour the `capture` attribute keep the OS camera (file input); the live camera is used only where `cameraCapture` is false. Behaviour is fixed by tests: the camera is requested only after the screen starts it, one permission prompt per refusal, the stream stops on every exit, nothing is handed over before `confirm()`, nothing is transformed (frame quality 1 for clinical originals, 0.97 for paper documents), modes that forbid the raw camera or delegate capture never open it, file names are never read.

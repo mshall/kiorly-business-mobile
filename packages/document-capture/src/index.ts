@@ -7,5 +7,5 @@ export * from "./metadata";
 export * from "./registry";
 export * from "./i18n";
 export type * from "./types";
-export const SDK_VERSION = "0.2.1";
+export const SDK_VERSION = "0.3.1";
 export * from "./strings";

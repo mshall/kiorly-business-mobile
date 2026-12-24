@@ -185,7 +185,7 @@ describe("idempotency key and metadata", () => {
     const store = new MemoryStore();
     const prep = await prepareUpload(input("DOCUMENT_SCAN", [sessionPage(store, syntheticJpeg())]), { store, clock: new FakeClock() });
     expect(Object.keys(prep.metadata).sort()).toEqual(["adapterId", "byteSizeAfter", "byteSizeBefore", "compressionProfile", "contentSha256", "durationMs", "mode", "onDevice", "originalRetained", "pageCount", "sdkVersion", "transforms"]);
-    expect(prep.metadata.sdkVersion).toBe("0.2.1"); expect(prep.metadata.onDevice).toBe(true); expect(prep.metadata.contentSha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(prep.metadata.sdkVersion).toBe("0.3.1"); expect(prep.metadata.onDevice).toBe(true); expect(prep.metadata.contentSha256).toMatch(/^[0-9a-f]{64}$/);
     expect(JSON.stringify(prep)).not.toMatch(/SYNTHETIC|\.jpg"\s*:\s*"[^"]*\//);
   });
   it("refuses an empty page list", async () => { await expect(prepareUpload(input("DOCUMENT_SCAN", []), { store: new MemoryStore() })).rejects.toMatchObject({ code: "INTERNAL" }); });

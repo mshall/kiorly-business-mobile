@@ -183,6 +183,7 @@
    "scanHint": "Cada escaneo añade una unidad a su lote.",
    "notInCount": "Este lote no forma parte del recuento",
    "queueLabel": "Líneas del recuento de existencias",
+   "conflict": "Otra persona modificó {{count}} lote(s) desde que empezó. La hoja se actualizó: revísela y vuelva a contar.",
    "submit": "Enviar para aprobación",
    "submitDone": "Enviado para aprobación",
    "approve": "Aprobar",

@@ -10,6 +10,7 @@ import { useQueue, useSyncStatus } from "@/hooks/useRead";
 import { useOnline } from "@/offline/network";
 import { dependentsOf, resolve, type QueuedOp } from "@/offline/queue";
 import { syncNow } from "@/offline/mutate";
+import { isCountOp, keepMyCount } from "@/offline/countRebase";
 import { useSessions } from "@/auth/SessionProvider";
 import { PRODUCT_META } from "@/api/products";
 import { formatDay, formatTime } from "@/lib/format";
@@ -30,7 +31,9 @@ export default function SyncCentre() {
     if (!sel) return;
     // S14: a clinical record (vitals, visit note, sign-off) is never thrown away with one tap
     if (a === "discard" && sel.clinical && !confirmClinical) { setConfirmClinical(true); return; }
-    await resolve(sel.id, a, { confirmClinical: true }); setSel(null); setConfirmClinical(false); if (a !== "discard") void run(); toast.show(a === "discard" ? t("sync.discard") : t("sync.keepMine"));
+    if (a === "keepMine" && isCountOp(sel)) await keepMyCount(sel); // stock count: re-based on the server's counted value, never a blind overwrite (KUXF-05b)
+    else await resolve(sel.id, a, { confirmClinical: true });
+    setSel(null); setConfirmClinical(false); if (a !== "discard") void run(); toast.show(a === "discard" ? t("sync.discard") : t("sync.keepMine"));
   };
   return (
     <Screen testID="sync-centre">

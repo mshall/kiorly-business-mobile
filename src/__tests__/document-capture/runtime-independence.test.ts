@@ -47,11 +47,11 @@ describe("package independence, whole tree (contract, runtime, upload, web, reac
     expect(pkg.dependencies ?? {}).toEqual({});
     expect(pkg.peerDependencies).toEqual({ react: ">=18" }); expect(pkg.peerDependenciesMeta.react.optional).toBe(true);
     expect(Object.keys(pkg.exports).sort()).toEqual([".", "./ocr-handoff", "./package.json", "./react", "./runtime", "./session", "./upload", "./web"]);
-    expect(pkg.version).toBe("0.2.1"); expect(pkg.sideEffects).toBe(false);
-    expect(fs.readFileSync(path.join(root, "src/index.ts"), "utf8")).toContain('SDK_VERSION = "0.2.1"');
+    expect(pkg.version).toBe("0.3.1"); expect(pkg.sideEffects).toBe(false);
+    expect(fs.readFileSync(path.join(root, "src/index.ts"), "utf8")).toContain('SDK_VERSION = "0.3.1"');
   });
-  it("CHANGELOG records 0.2.0 as a minor, additive release", () => {
+  it("CHANGELOG records 0.3.0 and 0.2.0 as minor, additive releases", () => {
     const log = fs.readFileSync(path.join(root, "CHANGELOG.md"), "utf8");
-    expect(log).toMatch(/## 0\.2\.0/); expect(log).toMatch(/minor/i); expect(log).toMatch(/## 0\.1\.0/);
+    expect(log).toMatch(/## 0\.3\.0/); expect(log).toMatch(/## 0\.2\.0/); expect(log).toMatch(/minor/i); expect(log).toMatch(/## 0\.1\.0/);
   });
 });

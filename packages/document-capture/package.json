@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/document-capture",
-  "version": "0.2.1",
+  "version": "0.3.1",
   "private": true,
   "description": "Kiorly Document Capture SDK: platform-neutral contract plus the shared runtime (capability detection, adapter selection with fallbacks, multi-page session state machine, quality model, upload preparation, web adapter, optional React hooks). Zero runtime dependencies. Native adapters are separate lazily loaded modules.",
   "main": "dist/cjs/index.js",

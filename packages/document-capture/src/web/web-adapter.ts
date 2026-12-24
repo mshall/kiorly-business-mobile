@@ -6,9 +6,10 @@ import { acceptForMode, isMimeAllowed, normaliseMime } from "../runtime/mime";
 import { randomId, systemClock, type Clock, type RandomSource, type TempFileStore } from "../runtime/ports";
 import type { AdapterManifest, CaptureAdapter, CaptureCapabilities, CaptureOutcome, CapturedPage, CaptureRequest, PageMime, PageOrigin, TempFileRef } from "../types";
 import { SDK_VERSION } from "../index";
+import type { LiveCameraPort } from "./live-camera";
 
 /**
- * Web adapter: file input, the browser's camera capture where supported, and PDF import. It is NOT a native scanner and does not claim parity with one:
+ * Web adapter: file input, the browser's camera capture where supported, an optional live desktop camera (`WebHost.liveCamera`), and PDF import. It is NOT a native scanner and does not claim parity with one:
  * `nativeScanner` is UNAVAILABLE, `scan()` returns SCANNER_UNAVAILABLE, nothing is cropped, deskewed, enhanced or re-encoded (no canvas), so the file the person
  * chose or captured is exactly what the session receives. Quality hints come from the shared quality model, not from this adapter.
  *
@@ -22,6 +23,11 @@ export interface PickRequest { readonly accept: string; readonly multiple: boole
 export interface WebHost {
   /** true when the browser is known to honour the `capture` attribute (mobile browsers). Never guessed: false when unsure. */
   readonly cameraCapture: boolean;
+  /**
+   * Optional live camera for desktop browsers (getUserMedia, `createLiveCameraPort`). Used only where `cameraCapture` is false: a browser that honours the
+   * `capture` attribute keeps using the OS camera. Absent or unavailable means no desktop camera, never a guess.
+   */
+  readonly liveCamera?: LiveCameraPort;
   /** Opens the chooser. Resolves null when the person cancels. */
   pickFiles(req: PickRequest, signal?: AbortSignal): Promise<readonly WebFileLike[] | null>;
   createObjectUrl(file: WebFileLike): string;
@@ -74,10 +80,10 @@ export function createWebCapture(o: WebAdapterOptions): WebCapture {
   const store = o.store ?? new WebTempFileStore(o.host, clock, o.random);
   const host = o.host;
 
-  async function collect(req: CaptureRequest, origin: PageOrigin, pick: PickRequest, signal?: AbortSignal): Promise<CaptureOutcome> {
+  async function collect(req: CaptureRequest, origin: PageOrigin, source: (signal?: AbortSignal) => Promise<readonly WebFileLike[] | null>, signal?: AbortSignal): Promise<CaptureOutcome> {
     const t0 = clock.now();
     try {
-      const files = await host.pickFiles(pick, signal);
+      const files = await source(signal);
       if (files === null || signal?.aborted) return { status: "CANCELLED" };
       if (files.length === 0) return { status: "CANCELLED" };
       if (files.length > req.maxPages) throw new CaptureError("PAGE_LIMIT_EXCEEDED");
@@ -102,17 +108,20 @@ export function createWebCapture(o: WebAdapterOptions): WebCapture {
   const adapter: CaptureAdapter = {
     manifest: WEB_MANIFEST,
     async detect(): Promise<CaptureCapabilities> {
-      return { adapterId: "web", nativeScanner: "UNAVAILABLE", unavailableReason: "NOT_IMPLEMENTED", multiPage: true, galleryImport: true, rawCamera: host.cameraCapture, importFile: true, pdfOutput: false, onDeviceProcessing: true, needsNetworkForFirstUse: false };
+      return { adapterId: "web", nativeScanner: "UNAVAILABLE", unavailableReason: "NOT_IMPLEMENTED", multiPage: true, galleryImport: true, rawCamera: host.cameraCapture || host.liveCamera?.available === true, importFile: true, pdfOutput: false, onDeviceProcessing: true, needsNetworkForFirstUse: false };
     },
     async scan(): Promise<CaptureOutcome> { return { status: "FAILED", error: new CaptureError("SCANNER_UNAVAILABLE") }; },
     async captureRaw(req, signal): Promise<CaptureOutcome> {
       try { assertEntryAllowed(req.mode, "RAW_CAMERA"); } catch (e) { return { status: "FAILED", error: toCaptureError(e) }; }
-      if (!host.cameraCapture) return { status: "FAILED", error: new CaptureError("DEVICE_UNSUPPORTED") };
-      return collect({ ...req, maxPages: 1 }, "RAW_CAMERA", { accept: "image/*", multiple: false, capture: "environment" }, signal);
+      const one = { ...req, maxPages: 1 };
+      if (host.cameraCapture) return collect(one, "RAW_CAMERA", (s) => host.pickFiles({ accept: "image/*", multiple: false, capture: "environment" }, s), signal);
+      const live = host.liveCamera;
+      if (live?.available) return collect(one, "RAW_CAMERA", async (s) => { const f = await live.run({ mode: req.mode }, s); return f ? [f] : null; }, signal);
+      return { status: "FAILED", error: new CaptureError("DEVICE_UNSUPPORTED") };
     },
     async importFiles(req, signal): Promise<CaptureOutcome> {
       try { assertEntryAllowed(req.mode, "IMPORT"); } catch (e) { return { status: "FAILED", error: toCaptureError(e) }; }
-      return collect(req, "IMPORT", { accept: acceptForMode(req.mode as CaptureMode), multiple: req.maxPages > 1 }, signal);
+      return collect(req, "IMPORT", (s) => host.pickFiles({ accept: acceptForMode(req.mode as CaptureMode), multiple: req.maxPages > 1 }, s), signal);
     },
     async release(requestId): Promise<void> { await store.releaseRequest(requestId); },
   };

@@ -36,7 +36,7 @@ try {
   const names = info.files.map((f) => f.path);
   const bad = names.filter((n) => /(^|\/)(__tests__|scripts|tsconfig[^/]*\.json)(\/|$)|\.test\.|\.map$/.test(n));
   if (bad.length) { console.error("tarball contains files that must not ship:", bad); process.exit(1); }
-  for (const must of ["package.json", "README.md", "CHANGELOG.md", "dist/cjs/index.js", "dist/esm/index.js", "dist/types/index.d.ts", "dist/cjs/web/index.js", "dist/cjs/react/index.js", "dist/cjs/upload/index.js", "dist/cjs/session/index.js", "dist/cjs/runtime/index.js"]) {
+  for (const must of ["package.json", "README.md", "CHANGELOG.md", "dist/cjs/index.js", "dist/esm/index.js", "dist/types/index.d.ts", "dist/cjs/web/index.js", "dist/cjs/web/live-camera.js", "dist/cjs/ocr-handoff.js", "dist/cjs/react/index.js", "dist/cjs/upload/index.js", "dist/cjs/session/index.js", "dist/cjs/runtime/index.js"]) {
     if (!names.includes(must)) { console.error("tarball is missing", must, "(partial build)"); process.exit(1); }
   }
   console.log(`   ${info.filename}: ${names.length} files, ${info.size} bytes packed`);
@@ -65,6 +65,11 @@ try {
     assert.strictEqual(session.initialSession({ requestId: "r", mode: "ID_DOCUMENT", maxPages: 3 }).phase, "IDLE");
     assert.strictEqual(upload.planChunks(3 * 1024 * 1024).length, 3);
     assert.strictEqual(typeof web.createWebCapture, "function");
+    assert.strictEqual(typeof web.LiveCameraController, "function");
+    assert.strictEqual(typeof web.createLiveCameraPort, "function");
+    assert.strictEqual(core.CAPTURE_STRINGS.en["documentCapture.error.PERMISSION_DENIED"].length > 0, true);
+    assert.strictEqual(core.CAPTURE_STRINGS.en["documentCapture.clinicalOriginalNotice"], "The file is kept exactly as captured");
+    assert.strictEqual(typeof require("@kiorly/document-capture/ocr-handoff").buildOcrHandoff, "function");
     const reactEntry = require("@kiorly/document-capture/react"); // loads only because react is resolvable from this project below
   `.replace('const reactEntry = require("@kiorly/document-capture/react"); // loads only because react is resolvable from this project below', "// react entry is covered by the repository tests (needs the optional peer)"));
   sh(process.execPath, [join(proj, "smoke.cjs")], proj);
