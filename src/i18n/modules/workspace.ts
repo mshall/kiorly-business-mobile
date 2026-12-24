@@ -28,6 +28,7 @@ const en = {
     product: { CLINIC: "Clinic", PHARMACY: "Pharmacy", LAB: "Laboratory", RADIOLOGY: "Radiology", DENTAL: "Dental" },
     next_step: { ASSESS: "assessment", CONSENT: "clinical consent", READINESS: "readiness", FOLLOW_UP: "follow-up" },
   },
+  kg: { title: "Step-by-step guides", menuHint: "Short how-to steps for this app", search: "Search guides", empty: "No guides match your search", draft: "Draft", fallback: "Shown in English", open: "Open this screen", count: "{{count}} guides available", appliesWhen: "Applies when", step: "Step {{n}}", show: "Show steps", hide: "Hide steps" },
 };
 const ar: typeof en = {
   ws: {
@@ -58,5 +59,6 @@ const ar: typeof en = {
     product: { CLINIC: "العيادة", PHARMACY: "الصيدلية", LAB: "المعمل", RADIOLOGY: "الأشعة", DENTAL: "الأسنان" },
     next_step: { ASSESS: "التقييم", CONSENT: "الموافقة الطبية", READINESS: "الجاهزية", FOLLOW_UP: "المتابعة" },
   },
+  kg: { title: "أدلة خطوة بخطوة", menuHint: "خطوات سريعة لاستخدام التطبيق", search: "ابحث في الأدلة", empty: "لا توجد أدلة مطابقة لبحثك", draft: "مسودة", fallback: "معروض بالإنجليزية", open: "افتح هذه الشاشة", count: "{{count}} دليل متاح", appliesWhen: "ينطبق عندما", step: "الخطوة {{n}}", show: "إظهار الخطوات", hide: "إخفاء الخطوات" },
 };
 export const workspaceStrings = { en, ar };

@@ -1,0 +1,933 @@
+[
+ {
+  "guideId": "bm-account-switch",
+  "module": "business-mobile",
+  "personas": [],
+  "deepLink": "/me",
+  "locales": {
+   "en": {
+    "title": "Add another product, switch workspace, or sign out",
+    "status": "AUTHORED_UNREVIEWED",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Open **More**."
+     },
+     {
+      "id": "s2",
+      "text": "Tap **Add another product**.",
+      "when": "If you want to connect another product"
+     },
+     {
+      "id": "s3",
+      "text": "Open **Workspaces**.",
+      "when": "If you want to switch workspace"
+     },
+     {
+      "id": "s4",
+      "text": "Tap **Sign out**.",
+      "when": "If you want to sign out"
+     },
+     {
+      "id": "s5",
+      "text": "In **Choose what to sign out of**, choose the product to sign out of, or **Sign out of everything** when you have several.",
+      "when": "If you want to sign out + more than one product is connected"
+     },
+     {
+      "id": "s6",
+      "text": "In the confirmation window, select **Sign out**.",
+      "when": "If you want to sign out"
+     }
+    ]
+   },
+   "ar": {
+    "title": "إضافة منتج تاني أو التبديل بين مساحات العمل أو تسجيل الخروج",
+    "status": "AUTHORED_UNREVIEWED",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "افتح **المزيد**."
+     },
+     {
+      "id": "s2",
+      "text": "اضغط على **إضافة منتج آخر**.",
+      "when": "لو عايز تربط منتج تاني"
+     },
+     {
+      "id": "s3",
+      "text": "افتح **مساحات العمل**.",
+      "when": "لو عايز تبدّل مساحة العمل"
+     },
+     {
+      "id": "s4",
+      "text": "اضغط على **تسجيل الخروج**.",
+      "when": "لو عايز تسجّل خروج"
+     },
+     {
+      "id": "s5",
+      "text": "في **اختر ما تريد الخروج منه** اختر المنتج اللي هتخرج منه، أو **الخروج من كل الحسابات** لو عندك أكتر من منتج.",
+      "when": "لو عايز تسجّل خروج + فيه أكتر من منتج متصل"
+     },
+     {
+      "id": "s6",
+      "text": "في نافذة التأكيد اضغط على **تسجيل الخروج**.",
+      "when": "لو عايز تسجّل خروج"
+     }
+    ]
+   },
+   "es": {
+    "title": "Agregar otro producto, cambiar de espacio de trabajo o cerrar sesión",
+    "status": "MACHINE_DRAFT",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Abra **Más**."
+     },
+     {
+      "id": "s2",
+      "text": "Toque **Agregar otro producto**.",
+      "when": "Si quiere conectar otro producto"
+     },
+     {
+      "id": "s3",
+      "text": "Abra **Espacios de trabajo**.",
+      "when": "Si quiere cambiar de espacio de trabajo"
+     },
+     {
+      "id": "s4",
+      "text": "Toque **Cerrar sesión**.",
+      "when": "Si quiere cerrar sesión"
+     },
+     {
+      "id": "s5",
+      "text": "En **Elija de qué desea cerrar sesión**, elija el producto del que cerrar sesión, o **Cerrar todas las sesiones** si tiene varios.",
+      "when": "Si quiere cerrar sesión + hay más de un producto conectado"
+     },
+     {
+      "id": "s6",
+      "text": "En la ventana de confirmación, seleccione **Cerrar sesión**.",
+      "when": "Si quiere cerrar sesión"
+     }
+    ]
+   },
+   "fr": {
+    "title": "Ajouter un produit, changer d’espace de travail ou se déconnecter",
+    "status": "MACHINE_DRAFT",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Ouvrez **Plus**."
+     },
+     {
+      "id": "s2",
+      "text": "Touchez **Ajouter un autre produit**.",
+      "when": "Si vous voulez connecter un autre produit"
+     },
+     {
+      "id": "s3",
+      "text": "Ouvrez **Espaces de travail**.",
+      "when": "Si vous voulez changer d’espace de travail"
+     },
+     {
+      "id": "s4",
+      "text": "Touchez **Se déconnecter**.",
+      "when": "Si vous voulez vous déconnecter"
+     },
+     {
+      "id": "s5",
+      "text": "Dans **Choisissez ce dont vous voulez vous déconnecter**, choisissez le produit dont vous voulez vous déconnecter, ou **Tout déconnecter** si vous en avez plusieurs.",
+      "when": "Si vous voulez vous déconnecter + plusieurs produits sont connectés"
+     },
+     {
+      "id": "s6",
+      "text": "Dans la fenêtre de confirmation, sélectionnez **Se déconnecter**.",
+      "when": "Si vous voulez vous déconnecter"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "guideId": "bm-desk-pay",
+  "module": "business-mobile",
+  "personas": [],
+  "locales": {
+   "en": {
+    "title": "Collect a payment at the front desk (where enabled)",
+    "status": "AUTHORED_UNREVIEWED",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Open **Payment**."
+     },
+     {
+      "id": "s2",
+      "text": "In **Deposit**, choose the amount type for a deposit.",
+      "when": "If you collect online + you take a deposit and not the full amount"
+     },
+     {
+      "id": "s3",
+      "text": "Tap **Create payment link and QR**.",
+      "when": "If you collect online"
+     },
+     {
+      "id": "s4",
+      "text": "Tap **Check status**.",
+      "when": "If you collect online"
+     },
+     {
+      "id": "s5",
+      "text": "In **Amount received in cash**, enter the amount of cash you actually received.",
+      "when": "If the patient pays cash"
+     },
+     {
+      "id": "s6",
+      "text": "Tap **Record cash**.",
+      "when": "If the patient pays cash"
+     }
+    ]
+   },
+   "ar": {
+    "title": "تحصيل دفعة على الاستقبال (لو متاحة)",
+    "status": "AUTHORED_UNREVIEWED",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "افتح **الدفع**."
+     },
+     {
+      "id": "s2",
+      "text": "في **عربون** اختر نوع المبلغ للعربون.",
+      "when": "لو بتحصّل أونلاين + بتاخد عربون مش المبلغ كله"
+     },
+     {
+      "id": "s3",
+      "text": "اضغط على **إنشاء رابط ورمز الدفع**.",
+      "when": "لو بتحصّل أونلاين"
+     },
+     {
+      "id": "s4",
+      "text": "اضغط على **تحقق من الحالة**.",
+      "when": "لو بتحصّل أونلاين"
+     },
+     {
+      "id": "s5",
+      "text": "في **المبلغ المستلم نقدًا** اكتب مبلغ الكاش اللي استلمته فعلًا.",
+      "when": "لو المريض بيدفع كاش"
+     },
+     {
+      "id": "s6",
+      "text": "اضغط على **تسجيل النقد**.",
+      "when": "لو المريض بيدفع كاش"
+     }
+    ]
+   },
+   "es": {
+    "title": "Cobrar un pago en recepción (donde esté activado)",
+    "status": "MACHINE_DRAFT",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Abra **Payment** (etiqueta en inglés, aún sin traducir en el producto)."
+     },
+     {
+      "id": "s2",
+      "text": "En **Deposit** (etiqueta en inglés, aún sin traducir en el producto), elija el tipo de importe para un depósito.",
+      "when": "Si cobra en línea + toma un depósito y no el importe total"
+     },
+     {
+      "id": "s3",
+      "text": "Toque **Create payment link and QR** (etiqueta en inglés, aún sin traducir en el producto).",
+      "when": "Si cobra en línea"
+     },
+     {
+      "id": "s4",
+      "text": "Toque **Check status** (etiqueta en inglés, aún sin traducir en el producto).",
+      "when": "Si cobra en línea"
+     },
+     {
+      "id": "s5",
+      "text": "En **Amount received in cash** (etiqueta en inglés, aún sin traducir en el producto), escriba el importe de efectivo realmente recibido.",
+      "when": "Si el paciente paga en efectivo"
+     },
+     {
+      "id": "s6",
+      "text": "Toque **Record cash** (etiqueta en inglés, aún sin traducir en el producto).",
+      "when": "Si el paciente paga en efectivo"
+     }
+    ]
+   },
+   "fr": {
+    "title": "Encaisser un paiement à l’accueil (si activé)",
+    "status": "MACHINE_DRAFT",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Ouvrez **Payment** (libellé anglais, non traduit dans le produit)."
+     },
+     {
+      "id": "s2",
+      "text": "Dans **Deposit** (libellé anglais, non traduit dans le produit), choisissez le type de montant pour un acompte.",
+      "when": "Si vous encaissez en ligne + vous prenez un acompte et non le montant total"
+     },
+     {
+      "id": "s3",
+      "text": "Touchez **Create payment link and QR** (libellé anglais, non traduit dans le produit).",
+      "when": "Si vous encaissez en ligne"
+     },
+     {
+      "id": "s4",
+      "text": "Touchez **Check status** (libellé anglais, non traduit dans le produit).",
+      "when": "Si vous encaissez en ligne"
+     },
+     {
+      "id": "s5",
+      "text": "Dans **Amount received in cash** (libellé anglais, non traduit dans le produit), saisissez le montant d’espèces réellement reçu.",
+      "when": "Si le patient paie en espèces"
+     },
+     {
+      "id": "s6",
+      "text": "Touchez **Record cash** (libellé anglais, non traduit dans le produit).",
+      "when": "Si le patient paie en espèces"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "guideId": "bm-devices",
+  "module": "business-mobile",
+  "personas": [],
+  "deepLink": "/devices",
+  "locales": {
+   "en": {
+    "title": "See your devices, sign one out, turn on the app lock and notifications",
+    "status": "AUTHORED_UNREVIEWED",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Open **More**."
+     },
+     {
+      "id": "s2",
+      "text": "Open **Devices and sessions**."
+     },
+     {
+      "id": "s3",
+      "text": "Tap **Sign out this device**.",
+      "when": "If another active device is listed"
+     },
+     {
+      "id": "s4",
+      "text": "In the confirmation window, select **Sign out this device**.",
+      "when": "If another active device is listed"
+     },
+     {
+      "id": "s5",
+      "text": "Tap **Biometric app lock** to turn it on.",
+      "when": "If biometrics are available on this phone"
+     },
+     {
+      "id": "s6",
+      "text": "In **Lock after**, choose **Immediately**, 30 s or 300 s.",
+      "when": "If biometrics are available on this phone + the lock is on"
+     },
+     {
+      "id": "s7",
+      "text": "Tap **Push notifications** to turn it on.",
+      "when": "If notifications are not blocked in system settings"
+     },
+     {
+      "id": "s8",
+      "text": "Tap **Open system settings**.",
+      "when": "If you see **Blocked in system settings**"
+     }
+    ]
+   },
+   "ar": {
+    "title": "شوف أجهزتك وسجّل خروج جهاز، وشغّل قفل التطبيق والإشعارات",
+    "status": "AUTHORED_UNREVIEWED",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "افتح **المزيد**."
+     },
+     {
+      "id": "s2",
+      "text": "افتح **الأجهزة والجلسات**."
+     },
+     {
+      "id": "s3",
+      "text": "اضغط على **تسجيل خروج هذا الجهاز**.",
+      "when": "لو فيه جهاز نشط تاني ظاهر"
+     },
+     {
+      "id": "s4",
+      "text": "في نافذة التأكيد اضغط على **تسجيل خروج هذا الجهاز**.",
+      "when": "لو فيه جهاز نشط تاني ظاهر"
+     },
+     {
+      "id": "s5",
+      "text": "اضغط على **قفل التطبيق بالبصمة** لتجعله مفعّلًا.",
+      "when": "لو البصمة متاحة على الموبايل ده"
+     },
+     {
+      "id": "s6",
+      "text": "في **القفل بعد** اختر **فورًا** أو ٣٠ ثانية أو ٣٠٠ ثانية.",
+      "when": "لو البصمة متاحة على الموبايل ده + القفل شغّال"
+     },
+     {
+      "id": "s7",
+      "text": "اضغط على **الإشعارات الفورية** لتجعله مفعّلًا.",
+      "when": "لو الإشعارات مش محظورة من إعدادات النظام"
+     },
+     {
+      "id": "s8",
+      "text": "اضغط على **فتح إعدادات النظام**.",
+      "when": "لو هتشوف **محظورة من إعدادات النظام**"
+     }
+    ]
+   },
+   "es": {
+    "title": "Ver sus dispositivos, cerrar uno, activar el bloqueo y las notificaciones",
+    "status": "MACHINE_DRAFT",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Abra **Más**."
+     },
+     {
+      "id": "s2",
+      "text": "Abra **Dispositivos y sesiones**."
+     },
+     {
+      "id": "s3",
+      "text": "Toque **Cerrar sesión en este dispositivo**.",
+      "when": "Si aparece otro dispositivo activo"
+     },
+     {
+      "id": "s4",
+      "text": "En la ventana de confirmación, seleccione **Cerrar sesión en este dispositivo**.",
+      "when": "Si aparece otro dispositivo activo"
+     },
+     {
+      "id": "s5",
+      "text": "Toque **Bloqueo biométrico de la aplicación** para dejarlo en activado.",
+      "when": "Si hay biometría disponible en este teléfono"
+     },
+     {
+      "id": "s6",
+      "text": "En **Bloquear después de**, elija **Inmediatamente**, 30 s o 300 s.",
+      "when": "Si hay biometría disponible en este teléfono + el bloqueo está activado"
+     },
+     {
+      "id": "s7",
+      "text": "Toque **Notificaciones push** para dejarlo en activado.",
+      "when": "Si las notificaciones no están bloqueadas en los ajustes del sistema"
+     },
+     {
+      "id": "s8",
+      "text": "Toque **Abrir la configuración del sistema**.",
+      "when": "Si ve **Bloqueadas en la configuración del sistema**"
+     }
+    ]
+   },
+   "fr": {
+    "title": "Voir vos appareils, en déconnecter un, activer le verrouillage et les notifications",
+    "status": "MACHINE_DRAFT",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Ouvrez **Plus**."
+     },
+     {
+      "id": "s2",
+      "text": "Ouvrez **Appareils et sessions**."
+     },
+     {
+      "id": "s3",
+      "text": "Touchez **Déconnecter cet appareil**.",
+      "when": "Si un autre appareil actif est listé"
+     },
+     {
+      "id": "s4",
+      "text": "Dans la fenêtre de confirmation, sélectionnez **Déconnecter cet appareil**.",
+      "when": "Si un autre appareil actif est listé"
+     },
+     {
+      "id": "s5",
+      "text": "Touchez **Verrouillage biométrique de l’application** pour le mettre sur activé.",
+      "when": "Si la biométrie est disponible sur ce téléphone"
+     },
+     {
+      "id": "s6",
+      "text": "Dans **Verrouiller après**, choisissez **Immédiatement**, 30 s ou 300 s.",
+      "when": "Si la biométrie est disponible sur ce téléphone + le verrouillage est activé"
+     },
+     {
+      "id": "s7",
+      "text": "Touchez **Notifications push** pour le mettre sur activé.",
+      "when": "Si les notifications ne sont pas bloquées dans les réglages système"
+     },
+     {
+      "id": "s8",
+      "text": "Touchez **Ouvrir les paramètres du système**.",
+      "when": "Si vous voyez **Bloquées dans les paramètres du système**"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "guideId": "bm-inbox-ack",
+  "module": "business-mobile",
+  "personas": [],
+  "deepLink": "/inbox",
+  "locales": {
+   "en": {
+    "title": "Open a safety alert and acknowledge it",
+    "status": "AUTHORED_UNREVIEWED",
+    "needsNativeReview": false,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Open **Inbox**."
+     },
+     {
+      "id": "s2",
+      "text": "Open **Safety alerts**."
+     },
+     {
+      "id": "s3",
+      "text": "In **Note (optional)**, enter an optional note.",
+      "when": "If you want to add a note"
+     },
+     {
+      "id": "s4",
+      "text": "Tap **Acknowledge**."
+     },
+     {
+      "id": "s5",
+      "text": "Tap **Mark all read**.",
+      "when": "If your plan includes messages"
+     }
+    ]
+   },
+   "ar": {
+    "title": "افتح تنبيه سلامة وأكّد استلامه",
+    "status": "AUTHORED_UNREVIEWED",
+    "needsNativeReview": false,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "افتح **الوارد**."
+     },
+     {
+      "id": "s2",
+      "text": "افتح **تنبيهات السلامة**."
+     },
+     {
+      "id": "s3",
+      "text": "في **ملاحظة (اختياري)** اكتب ملاحظة اختيارية.",
+      "when": "لو عايز تضيف ملاحظة"
+     },
+     {
+      "id": "s4",
+      "text": "اضغط على **إقرار**."
+     },
+     {
+      "id": "s5",
+      "text": "اضغط على **تحديد الكل كمقروء**.",
+      "when": "لو خطتك فيها الرسائل"
+     }
+    ]
+   },
+   "es": {
+    "title": "Abrir una alerta de seguridad y confirmarla",
+    "status": "MACHINE_DRAFT",
+    "needsNativeReview": false,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Abra **Mensajes**."
+     },
+     {
+      "id": "s2",
+      "text": "Abra **Alertas de seguridad**."
+     },
+     {
+      "id": "s3",
+      "text": "En **Nota (opcional)**, escriba una nota opcional.",
+      "when": "Si quiere añadir una nota"
+     },
+     {
+      "id": "s4",
+      "text": "Toque **Dar por enterado**."
+     },
+     {
+      "id": "s5",
+      "text": "Toque **Marcar todo como leído**.",
+      "when": "Si su plan incluye mensajes"
+     }
+    ]
+   },
+   "fr": {
+    "title": "Ouvrir une alerte de sécurité et l’accuser",
+    "status": "MACHINE_DRAFT",
+    "needsNativeReview": false,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Ouvrez **Messages**."
+     },
+     {
+      "id": "s2",
+      "text": "Ouvrez **Alertes de sécurité**."
+     },
+     {
+      "id": "s3",
+      "text": "Dans **Note (facultatif)**, saisissez une note facultative.",
+      "when": "Si vous voulez ajouter une note"
+     },
+     {
+      "id": "s4",
+      "text": "Touchez **Prendre en compte**."
+     },
+     {
+      "id": "s5",
+      "text": "Touchez **Tout marquer comme lu**.",
+      "when": "Si votre formule inclut les messages"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "guideId": "bm-sign-in",
+  "module": "business-mobile",
+  "personas": [],
+  "deepLink": "/sign-in",
+  "locales": {
+   "en": {
+    "title": "Sign in to a product in the Kiorly for Business app",
+    "status": "AUTHORED_UNREVIEWED",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Open **Sign in**."
+     },
+     {
+      "id": "s2",
+      "text": "In **Choose your workplace product**, choose the product you work in, from the grid."
+     },
+     {
+      "id": "s3",
+      "text": "In **Sign-in method**, choose **Kiorly Passport** or **Password**.",
+      "when": "If the app offers both methods"
+     },
+     {
+      "id": "s4",
+      "text": "Tap **Sign in with Kiorly Passport**.",
+      "when": "If the method is Kiorly Passport"
+     },
+     {
+      "id": "s5",
+      "text": "In **Email**, enter your work e-mail.",
+      "when": "If the method is Password"
+     },
+     {
+      "id": "s6",
+      "text": "In **Password**, enter your product password.",
+      "when": "If the method is Password"
+     },
+     {
+      "id": "s7",
+      "text": "Tap **Sign in**.",
+      "when": "If the method is Password"
+     },
+     {
+      "id": "s8",
+      "text": "In **Verification code**, enter the verification code from your authenticator app.",
+      "when": "If the method is Password + the app asks for a verification code"
+     }
+    ]
+   },
+   "ar": {
+    "title": "تسجيل الدخول لمنتج في تطبيق كيورلي للأعمال",
+    "status": "AUTHORED_UNREVIEWED",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "افتح **تسجيل الدخول**."
+     },
+     {
+      "id": "s2",
+      "text": "في **اختر منتج مكان عملك** اختر المنتج اللي بتشتغل فيه من الشبكة."
+     },
+     {
+      "id": "s3",
+      "text": "في **طريقة الدخول** اختر **كيورلي باسبورت** أو **كلمة المرور**.",
+      "when": "لو التطبيق بيعرض الطريقتين"
+     },
+     {
+      "id": "s4",
+      "text": "اضغط على **الدخول عبر كيورلي باسبورت**.",
+      "when": "لو الطريقة كيورلي باسبورت"
+     },
+     {
+      "id": "s5",
+      "text": "في **البريد الإلكتروني** اكتب بريدك الإلكتروني للشغل.",
+      "when": "لو الطريقة كلمة المرور"
+     },
+     {
+      "id": "s6",
+      "text": "في **كلمة المرور** اكتب كلمة سر المنتج.",
+      "when": "لو الطريقة كلمة المرور"
+     },
+     {
+      "id": "s7",
+      "text": "اضغط على **دخول**.",
+      "when": "لو الطريقة كلمة المرور"
+     },
+     {
+      "id": "s8",
+      "text": "في **رمز التحقق** اكتب كود التحقق من تطبيق المصادقة.",
+      "when": "لو الطريقة كلمة المرور + التطبيق بيطلب كود تحقق"
+     }
+    ]
+   },
+   "es": {
+    "title": "Iniciar sesión en un producto de la aplicación Kiorly for Business",
+    "status": "MACHINE_DRAFT",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Abra **Iniciar sesión**."
+     },
+     {
+      "id": "s2",
+      "text": "En **Elija el producto de su lugar de trabajo**, elija el producto en el que trabaja, de la cuadrícula."
+     },
+     {
+      "id": "s3",
+      "text": "En **Método de inicio de sesión**, elija **Kiorly Passport** o **Contraseña**.",
+      "when": "Si la aplicación ofrece ambos métodos"
+     },
+     {
+      "id": "s4",
+      "text": "Toque **Iniciar sesión con Kiorly Passport**.",
+      "when": "Si el método es Kiorly Passport"
+     },
+     {
+      "id": "s5",
+      "text": "En **Correo electrónico**, escriba su correo de trabajo.",
+      "when": "Si el método es Contraseña"
+     },
+     {
+      "id": "s6",
+      "text": "En **Contraseña**, escriba la contraseña del producto.",
+      "when": "Si el método es Contraseña"
+     },
+     {
+      "id": "s7",
+      "text": "Toque **Iniciar sesión**.",
+      "when": "Si el método es Contraseña"
+     },
+     {
+      "id": "s8",
+      "text": "En **Código de verificación**, escriba el código de verificación de su aplicación de autenticación.",
+      "when": "Si el método es Contraseña + la aplicación pide un código de verificación"
+     }
+    ]
+   },
+   "fr": {
+    "title": "Se connecter à un produit dans l’application Kiorly for Business",
+    "status": "MACHINE_DRAFT",
+    "needsNativeReview": true,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Ouvrez **Se connecter**."
+     },
+     {
+      "id": "s2",
+      "text": "Dans **Choisissez votre produit de travail**, choisissez le produit où vous travaillez, dans la grille."
+     },
+     {
+      "id": "s3",
+      "text": "Dans **Méthode de connexion**, choisissez **Kiorly Passport** ou **Mot de passe**.",
+      "when": "Si l’application propose les deux méthodes"
+     },
+     {
+      "id": "s4",
+      "text": "Touchez **Se connecter avec Kiorly Passport**.",
+      "when": "Si la méthode est Kiorly Passport"
+     },
+     {
+      "id": "s5",
+      "text": "Dans **E-mail**, saisissez votre e-mail professionnel.",
+      "when": "Si la méthode est Mot de passe"
+     },
+     {
+      "id": "s6",
+      "text": "Dans **Mot de passe**, saisissez le mot de passe du produit.",
+      "when": "Si la méthode est Mot de passe"
+     },
+     {
+      "id": "s7",
+      "text": "Touchez **Se connecter**.",
+      "when": "Si la méthode est Mot de passe"
+     },
+     {
+      "id": "s8",
+      "text": "Dans **Code de vérification**, saisissez le code de vérification de votre application d’authentification.",
+      "when": "Si la méthode est Mot de passe + l’application demande un code de vérification"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "guideId": "bm-sync",
+  "module": "business-mobile",
+  "personas": [],
+  "deepLink": "/sync",
+  "locales": {
+   "en": {
+    "title": "Check what is waiting to sync and resolve a conflict",
+    "status": "AUTHORED_UNREVIEWED",
+    "needsNativeReview": false,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Open **More**."
+     },
+     {
+      "id": "s2",
+      "text": "Open **Sync and offline**."
+     },
+     {
+      "id": "s3",
+      "text": "Tap **Sync now**.",
+      "when": "If the screen shows **Online**"
+     },
+     {
+      "id": "s4",
+      "text": "Tap **Keep my change**.",
+      "when": "If a record shows **This record changed on the server**"
+     },
+     {
+      "id": "s5",
+      "text": "Tap **Retry**.",
+      "when": "If a change shows **Failed**"
+     }
+    ]
+   },
+   "ar": {
+    "title": "اتأكد إيه اللي مستني يتزامن وحل التعارض",
+    "status": "AUTHORED_UNREVIEWED",
+    "needsNativeReview": false,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "افتح **المزيد**."
+     },
+     {
+      "id": "s2",
+      "text": "افتح **المزامنة وبدون اتصال**."
+     },
+     {
+      "id": "s3",
+      "text": "اضغط على **زامن الآن**.",
+      "when": "لو الشاشة بتعرض **متصل**"
+     },
+     {
+      "id": "s4",
+      "text": "اضغط على **الاحتفاظ بتعديلي**.",
+      "when": "لو سجل ظاهر عليه **تغيّر هذا السجل على الخادم**"
+     },
+     {
+      "id": "s5",
+      "text": "اضغط على **إعادة المحاولة**.",
+      "when": "لو تغيير ظاهر عليه **فشل**"
+     }
+    ]
+   },
+   "es": {
+    "title": "Comprobar qué espera sincronización y resolver un conflicto",
+    "status": "MACHINE_DRAFT",
+    "needsNativeReview": false,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Abra **Más**."
+     },
+     {
+      "id": "s2",
+      "text": "Abra **Sincronización y modo sin conexión**."
+     },
+     {
+      "id": "s3",
+      "text": "Toque **Sincronizar ahora**.",
+      "when": "Si la pantalla muestra **Con conexión**"
+     },
+     {
+      "id": "s4",
+      "text": "Toque **Conservar mi cambio**.",
+      "when": "Si un registro muestra **Este registro cambió en el servidor**"
+     },
+     {
+      "id": "s5",
+      "text": "Toque **Intentar de nuevo**.",
+      "when": "Si un cambio muestra **Fallido**"
+     }
+    ]
+   },
+   "fr": {
+    "title": "Vérifier ce qui attend la synchronisation et résoudre un conflit",
+    "status": "MACHINE_DRAFT",
+    "needsNativeReview": false,
+    "steps": [
+     {
+      "id": "s1",
+      "text": "Ouvrez **Plus**."
+     },
+     {
+      "id": "s2",
+      "text": "Ouvrez **Synchronisation et hors ligne**."
+     },
+     {
+      "id": "s3",
+      "text": "Touchez **Synchroniser maintenant**.",
+      "when": "Si l’écran affiche **En ligne**"
+     },
+     {
+      "id": "s4",
+      "text": "Touchez **Conserver ma modification**.",
+      "when": "Si un enregistrement affiche **Cet enregistrement a changé sur le serveur**"
+     },
+     {
+      "id": "s5",
+      "text": "Touchez **Réessayer**.",
+      "when": "Si une modification affiche **Échec**"
+     }
+    ]
+   }
+  }
+ }
+]
