@@ -1,32 +1,28 @@
-// Last successful copy of each screen's data, for offline reading. It can hold health and business data, so it is stored with the offline queue's key
-// (AES-256-GCM, key in Keychain / Keystore), expires after a day, and is wiped when a product session ends.
+// Last successful copy of each screen's data, for offline reading (class A). It can hold health and business data, so it is stored sealed (AES-256-GCM, key in
+// Keychain / Keystore), expires after a day, and is wiped when a product session ends. The logic lives in `@kiorly/offline` (KUXF adoption, W381); this module wires
+// the app's ports and keeps the old function names.
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { open, seal } from "./vault";
+import { CACHE_PREFIX, MAX_CACHE_AGE_MS as MAX_AGE, cacheKey as ck, createReadCache } from "@kiorly/offline";
+import { SEALED, open, seal } from "./vault";
 
-const PREFIX = "kw-cache:";
-export const MAX_CACHE_AGE_MS = 24 * 3600 * 1000;
-export const cacheKey = (product: string, path: string, query?: unknown) => `${PREFIX}${product}:${path}:${JSON.stringify(query ?? {})}`;
+export const MAX_CACHE_AGE_MS = MAX_AGE;
+export const cacheKey = ck;
+
+const cache = createReadCache({
+  storage: {
+    get: (k) => AsyncStorage.getItem(k),
+    set: (k, v) => AsyncStorage.setItem(k, v),
+    remove: (k) => AsyncStorage.removeItem(k),
+    keys: async () => [...(await AsyncStorage.getAllKeys())],
+    removeMany: (keys) => AsyncStorage.multiRemove(keys),
+  },
+  vault: { encryptsAtRest: true, isSealed: (s) => s.startsWith(SEALED), seal, open },
+  prefix: CACHE_PREFIX,
+  // TODO(kuxf.offline): add `isEnabled` once the flag is wired (see queue.ts).
+});
 
 /** Best effort: when it cannot be encrypted it is not stored at all. */
-export async function writeCache(key: string, data: unknown): Promise<void> {
-  try { await AsyncStorage.setItem(key, await seal(JSON.stringify({ at: new Date().toISOString(), data }))); } catch { /* no offline copy */ }
-}
-
-export async function readCache<T>(key: string, now = Date.now()): Promise<{ at: string; data: T } | null> {
-  try {
-    const raw = await AsyncStorage.getItem(key);
-    const text = raw ? await open(raw) : null;
-    if (!text) return null;
-    const c = JSON.parse(text) as { at: string; data: T };
-    return now - new Date(c.at).getTime() < MAX_CACHE_AGE_MS ? c : null;
-  } catch { return null; }
-}
-
+export const writeCache = (key: string, data: unknown): Promise<void> => cache.write(key, data);
+export const readCache = <T>(key: string, now = Date.now()): Promise<{ at: string; data: T } | null> => cache.read<T>(key, now);
 /** One product's copies, or all of them. Never throws: sign-out must not fail because of the cache. */
-export async function clearReadCache(product?: string): Promise<void> {
-  try {
-    const prefix = product ? `${PREFIX}${product}:` : PREFIX;
-    const keys = (await AsyncStorage.getAllKeys()).filter((k) => k.startsWith(prefix));
-    if (keys.length) await AsyncStorage.multiRemove(keys);
-  } catch { /* nothing to clear */ }
-}
+export const clearReadCache = (product?: string): Promise<void> => cache.clear(product);
