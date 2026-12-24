@@ -1,0 +1,58 @@
+{
+  "name": "@kiorly/biometrics",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kiorly biometrics and step-up (CAP-02): screen-lock policy and controller (grace, enabled state), step-up challenge/verdict/grant types with server-verified assurance levels, native biometric behind a port. A local biometric result is a screen lock and can never satisfy a step-up. Never stores, transmits or logs biometric data. Zero runtime dependencies.",
+  "main": "dist/cjs/index.js",
+  "types": "dist/types/index.d.ts",
+  "module": "dist/esm/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/cjs/index.js"
+    },
+    "./lock": {
+      "types": "./dist/types/lock/index.d.ts",
+      "import": "./dist/esm/lock/index.js",
+      "require": "./dist/cjs/lock/index.js",
+      "default": "./dist/cjs/lock/index.js"
+    },
+    "./step-up": {
+      "types": "./dist/types/stepup/index.d.ts",
+      "import": "./dist/esm/stepup/index.js",
+      "require": "./dist/cjs/stepup/index.js",
+      "default": "./dist/cjs/stepup/index.js"
+    },
+    "./expo": {
+      "types": "./dist/types/expo/index.d.ts",
+      "import": "./dist/esm/expo/index.js",
+      "require": "./dist/cjs/expo/index.js",
+      "default": "./dist/cjs/expo/index.js"
+    },
+    "./strings": {
+      "types": "./dist/types/strings.d.ts",
+      "import": "./dist/esm/strings.js",
+      "require": "./dist/cjs/strings.js",
+      "default": "./dist/cjs/strings.js"
+    },
+    "./testing": {
+      "types": "./dist/types/testing/index.d.ts",
+      "import": "./dist/esm/testing/index.js",
+      "require": "./dist/cjs/testing/index.js",
+      "default": "./dist/cjs/testing/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:vendor": "node scripts/pack-vendor.mjs"
+  }
+}
