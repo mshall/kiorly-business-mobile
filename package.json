@@ -25,6 +25,8 @@
     "gen:guides": "node tools/guides/bundle.mjs",
     "build:document-capture": "node packages/document-capture/scripts/build.mjs",
     "pack:document-capture": "node packages/document-capture/scripts/pack-vendor.mjs",
+    "build:barcode": "node packages/barcode/scripts/build.mjs",
+    "pack:barcode": "node packages/barcode/scripts/pack-vendor.mjs",
     "build:search": "node packages/search/scripts/build.mjs",
     "pack:search": "node packages/search/scripts/pack-vendor.mjs"
   },
