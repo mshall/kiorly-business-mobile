@@ -30,12 +30,15 @@ export function providerOrigin(env: string | undefined): string {
 export const onboardingAvailable = (env: string | undefined): boolean => providerOrigin(env) !== "";
 
 /**
- * Flag. No catalogued key exists yet for the staff-app part of onboarding, so it is OFF unless the build sets EXPO_PUBLIC_KIORLY_ONBOARDING=on
- * or a product bootstrap carries `kiorex.staff_onboarding: true` (proposed key; any explicit false wins).
+ * Flag. ON by default since 26 Dec 2026 (founder order: flags default ON). Kill switches: the build variable EXPO_PUBLIC_KIORLY_ONBOARDING set to
+ * `off` or `false`, or a product bootstrap carrying `kiorex.staff_onboarding: false` (proposed key; an explicit false always wins).
+ * ON only shows the entry point and still needs a configured provider origin (`onboardingAvailable`); the server decides everything else
+ * (its own applicant-portal flag, ownership, scan and verification), so a server that has the portal off answers "not available".
  */
 export function onboardingEnabled(env: string | undefined, flags: (Record<string, boolean> | undefined)[]): boolean {
   if (flags.some((f) => f?.["kiorex.staff_onboarding"] === false)) return false;
-  return env === "on" || flags.some((f) => f?.["kiorex.staff_onboarding"] === true);
+  if (["off", "false", "0"].includes((env ?? "").trim().toLowerCase())) return false;
+  return true;
 }
 
 /** What the person must do on a task (nothing for a task waiting on a person at Kiorly). */
