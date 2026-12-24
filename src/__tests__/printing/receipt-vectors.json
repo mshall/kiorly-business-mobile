@@ -1,0 +1,82 @@
+{
+ "doc": {
+  "title": "Noor Pharmacy Receipt 2026 branch Nasr City",
+  "lines": [
+   {
+    "name": "Paracetamol 500 mg tablets box of twenty",
+    "qty": 2,
+    "unitPrice": "45.50",
+    "lineTotal": "91.00"
+   },
+   {
+    "name": "Vitamin C",
+    "qty": 1,
+    "unitPrice": "120.00",
+    "lineTotal": "120.00"
+   }
+  ],
+  "total": "211.00",
+  "footer": "Thank you for choosing us, get well soon"
+ },
+ "docAr": {
+  "title": "صيدلية النور",
+  "lines": [
+   {
+    "name": "باراسيتامول ٥٠٠ مجم علبة",
+    "qty": 2,
+    "unitPrice": "45.50",
+    "lineTotal": "91.00"
+   }
+  ],
+  "total": "91.00",
+  "footer": "شكرا لزيارتكم"
+ },
+ "en58": [
+  "   Noor Pharmacy Receipt 2026",
+  "        branch Nasr City",
+  "--------------------------------",
+  "Paracetamol 500 mg tablets 91.00",
+  "box of twenty                   ",
+  "2 x 45.50",
+  "Vitamin C                 120.00",
+  "1 x 120.00",
+  "--------------------------------",
+  "TOTAL                     211.00",
+  "",
+  " Thank you for choosing us, get",
+  "           well soon"
+ ],
+ "en80": [
+  "  Noor Pharmacy Receipt 2026 branch Nasr City",
+  "------------------------------------------------",
+  "Paracetamol 500 mg tablets box of twenty   91.00",
+  "2 x 45.50",
+  "Vitamin C                                 120.00",
+  "1 x 120.00",
+  "------------------------------------------------",
+  "TOTAL                                     211.00",
+  "",
+  "    Thank you for choosing us, get well soon"
+ ],
+ "ar58": [
+  "          صيدلية النور",
+  "--------------------------------",
+  "91.00   باراسيتامول ٥٠٠ مجم علبة",
+  "                       2 x 45.50",
+  "--------------------------------",
+  "91.00                      TOTAL",
+  "",
+  "         شكرا لزيارتكم"
+ ],
+ "ar80": [
+  "                  صيدلية النور",
+  "------------------------------------------------",
+  "91.00                   باراسيتامول ٥٠٠ مجم علبة",
+  "                                       2 x 45.50",
+  "------------------------------------------------",
+  "91.00                                      TOTAL",
+  "",
+  "                 شكرا لزيارتكم"
+ ],
+ "hash": "071bea9c"
+}
