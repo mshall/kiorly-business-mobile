@@ -39,6 +39,8 @@
     "pack:biometrics": "node packages/biometrics/scripts/pack-vendor.mjs",
     "build:signature": "node packages/signature/scripts/build.mjs",
     "pack:signature": "node packages/signature/scripts/pack-vendor.mjs",
+    "build:secure-sharing": "node packages/secure-sharing/scripts/build.mjs",
+    "pack:secure-sharing": "node packages/secure-sharing/scripts/pack-vendor.mjs",
     "build:sync": "node packages/sync/scripts/build.mjs",
     "pack:sync": "node packages/sync/scripts/pack-vendor.mjs"
   },
