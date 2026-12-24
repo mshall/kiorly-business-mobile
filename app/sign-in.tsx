@@ -56,7 +56,8 @@ export default function SignIn() {
     } catch (e) {
       haptic.error();
       const err = e as ApiError;
-      if (err.code === "MFA_REQUIRED" || err.code === "MFA_CODE_REQUIRED") { setNeedMfa(true); setError(t("signIn.mfa")); }
+      if (err.code === "MFA_REQUIRED" || err.code === "MFA_CODE_REQUIRED") { setNeedMfa(true); setError(t(needMfa && mfa ? "signIn.mfaInvalid" : "signIn.mfaPrompt")); }
+      else if (needMfa && mfa && (err.status === 401 || err.status === 400)) setError(t("signIn.mfaInvalid")); // the code is what failed, not the password the person already got right
       else setError(err.isNetwork ? t("signIn.network") : err.status === 404 ? t("signIn.notFound") : err.status === 401 || err.status === 400 ? t("signIn.invalid") : err.message);
     } finally { setBusy(false); }
   };
@@ -144,11 +145,11 @@ export default function SignIn() {
             </View>
           ) : (
             <View style={{ gap: space[4] }} testID="signin-password-panel">
-              <Field label={t(DEV_ROLES[product] ? `signIn.${product}Role` : "signIn.email")} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType={DEV_ROLES[product] ? "default" : "email-address"} autoComplete={DEV_ROLES[product] ? "off" : "email"} testID="signin-email" />
+              <Field label={t(DEV_ROLES[product] ? `signIn.${product}Role` : "signIn.email")} value={email} onChangeText={setEmail} autoCapitalize="none" autoCorrect={false} keyboardType={DEV_ROLES[product] ? "default" : "email-address"} autoComplete={DEV_ROLES[product] ? "off" : "email"} textContentType={DEV_ROLES[product] ? "none" : "emailAddress"} returnKeyType="next" testID="signin-email" />
               {meta.login === "devlogin"
                 ? <Field label={t(DEV_ROLES[product] ? `signIn.${product}Org` : "signIn.org")} value={org} onChangeText={setOrg} autoCapitalize="none" placeholder={t("signIn.orgHint")} testID="signin-org" />
-                : <Field label={t("signIn.password")} value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoComplete="password" testID="signin-password" onSubmitEditing={() => valid && void submit()} />}
-              {needMfa ? <Field label={t("signIn.mfa")} value={mfa} onChangeText={setMfa} keyboardType="number-pad" testID="signin-mfa" /> : null}
+                : <Field label={t("signIn.password")} value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoComplete="password" textContentType="password" returnKeyType="go" testID="signin-password" onSubmitEditing={() => valid && void submit()} />}
+              {needMfa ? <Field label={t("signIn.mfa")} value={mfa} onChangeText={setMfa} keyboardType="number-pad" autoComplete="one-time-code" textContentType="oneTimeCode" autoCapitalize="none" autoCorrect={false} returnKeyType="go" onSubmitEditing={() => valid && void submit()} testID="signin-mfa" /> : null}
               <Button title={t("signIn.submit")} onPress={() => void submit()} loading={busy} disabled={!valid} testID="signin-submit" />
             </View>
           )}

@@ -103,6 +103,8 @@
   "invalid": "Correo electrónico o contraseña incorrectos",
   "network": "No se puede conectar con el servidor. Revise su conexión.",
   "mfa": "Código de verificación",
+  "mfaPrompt": "Escriba su código de verificación para continuar.",
+  "mfaInvalid": "Ese código no funcionó. Revíselo e inténtelo de nuevo.",
   "connected": "Conectado",
   "addAccount": "Agregar otro producto",
   "planBasic": "Basic",

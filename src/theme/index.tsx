@@ -4,12 +4,17 @@ import { prefs } from "@/lib/storage";
 
 // Kiorly design tokens: vendored from _brand (src/brand/theme.ts, generated from tokens.json). Indigo primary, Ocean secondary, coral Pulse accent only.
 import { paperNative } from "./paper";
+import { touchMinFor } from "./a11y";
 import { colorsFor, shadow as brandShadow, theme as brand } from "@/brand/theme";
 
 export interface Palette {
   ink: string; ink2: string; pulse: string; ground: string; surface: string; text: string; muted: string; border: string;
   onInk: string; onDanger: string; soft: string; danger: string; dangerSoft: string; success: string; successSoft: string; warning: string; warningSoft: string; overlay: string;
   raised: string; subtle: string; hairline: string; borderStrong: string; subtleText: string; pulseSoft: string; info: string; infoSoft: string; inkHover: string;
+  /** `ink` as a FOREGROUND (text, icon, outline) on surfaces: equals `ink` in light; a lighter indigo in dark where `ink` (a fill colour) is only 2.65:1 on the surface (W285). */
+  inkText: string;
+  /** Border of an editable control: at least 3:1 against the surface (WCAG 1.4.11). `border` stays the decorative hairline. */
+  inputBorder: string;
 }
 const build = (scheme: "light" | "dark"): Palette => {
   const c = colorsFor(scheme);
@@ -18,6 +23,7 @@ const build = (scheme: "light" | "dark"): Palette => {
     onInk: c.onPrimary, onDanger: scheme === "dark" ? "#2A0A0A" : "#FFFFFF", soft: c.primarySoft, danger: c.danger, dangerSoft: c.dangerSoft,
     success: c.success, successSoft: c.successSoft, warning: c.warning, warningSoft: c.warningSoft, overlay: c.overlay,
     raised: c.surfaceRaised, subtle: c.bgSubtle, hairline: c.hairline, borderStrong: c.borderStrong, subtleText: c.textSubtle, pulseSoft: c.accentSoft, info: c.info, infoSoft: c.infoSoft, inkHover: c.primaryHover,
+    inkText: scheme === "dark" ? c.focus : c.primary, inputBorder: scheme === "dark" ? c.input : paperNative.light.borderStrong,
   };
   // Light: paper surfaces (shared with the web apps). Dark: the brand navy tokens (Unified Brand Identity V1.0), not the old charcoal paper dark.
   return scheme === "dark" ? brandPalette : { ...brandPalette, ...paperNative[scheme] };
@@ -46,7 +52,7 @@ export const layeredShadow = (scheme: "light" | "dark" = "light") => Platform.OS
   : brandShadow(3, scheme);
 export const radius = radii.md;
 export const radiusLg = radii.xl;
-export const MIN_TOUCH = layout.touch;
+export const MIN_TOUCH = touchMinFor(Platform.OS); // 44 iOS/web, 48 Android (W236 M-08); layout.touch stays the shared iOS value
 
 export type ThemePref = "system" | "light" | "dark";
 /** LIGHT is the default theme (founder, 24 Nov 2026), never "follow the system". Only an explicit Light / Dark / System choice is stored and restored. */

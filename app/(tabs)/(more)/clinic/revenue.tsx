@@ -33,7 +33,7 @@ export default function Revenue() {
                     </Row>
                     <Card style={{ gap: 10 }}>
                       <Row style={{ justifyContent: "space-between" }}><SectionTitle title={t("clinic.revenue.daily")} />{trend != null ? <Badge tone={trend >= 0 ? "success" : "warning"} label={`${trend >= 0 ? "+" : ""}${trend}%`} /> : null}</Row>
-                      <BarChart data={series} color={colors.ink} format={(n) => compactMoney(n, lang, "").trim()} />
+                      <BarChart data={series} color={colors.inkText} format={(n) => compactMoney(n, lang, "").trim()} />
                     </Card>
                     <Card style={{ gap: 8 }}>
                       <KV k={t("clinic.revenue.last30")} v={formatMoney(s.last30.net, lang)} />

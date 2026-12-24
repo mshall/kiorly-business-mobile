@@ -64,7 +64,7 @@ export default function QuickVitals() {
         </View>
       ) : (
         <View style={{ gap: 12, marginTop: 8 }}>
-          <Card style={{ gap: 4 }}><Row style={{ justifyContent: "space-between" }}><Row gap={8}><Icon name="user" size={18} color={colors.ink} /><T weight="semibold" testID="vitals-patient">{label || "…"}</T></Row><Button small variant="ghost" title={t("clinic.vitals.change")} onPress={() => { setPid(null); setPicked(null); setResult(null); }} /></Row></Card>
+          <Card style={{ gap: 4 }}><Row style={{ justifyContent: "space-between" }}><Row gap={8}><Icon name="user" size={18} color={colors.inkText} /><T weight="semibold" testID="vitals-patient">{label || "…"}</T></Row><Button small variant="ghost" title={t("clinic.vitals.change")} onPress={() => { setPid(null); setPicked(null); setResult(null); }} /></Row></Card>
           {series.length > 1 ? <Card style={{ gap: 6 }}><T variant="caption" muted>{t("clinic.vitals.trend")}</T><Sparkline data={series} color={colors.ink2} height={36} /></Card> : null}
           {result ? (
             <Banner tone={result.critical ? "danger" : "success"} testID="vitals-result" title={result.critical ? t("clinic.vitals.criticalTitle") : t("clinic.vitals.recorded")} body={result.critical ? t("clinic.vitals.criticalBody") : result.flags?.length ? `${t("clinic.vitals.flags")}: ${result.flags.join(", ")}` : t("clinic.vitals.normal")} />

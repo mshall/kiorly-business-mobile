@@ -38,7 +38,7 @@ export function PushPrimer() {
   const allow = async () => { setBusy(true); try { await enable(); } finally { setBusy(false); setOpen(false); } };
   const point = (icon: "shield" | "pill" | "flask", text: string) => (
     <Row gap={12} style={{ alignItems: "flex-start" }}>
-      <View style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: colors.soft, alignItems: "center", justifyContent: "center" }}><Icon name={icon} size={18} color={colors.ink} /></View>
+      <View style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: colors.soft, alignItems: "center", justifyContent: "center" }}><Icon name={icon} size={18} color={colors.inkText} /></View>
       <T style={{ flex: 1 }}>{text}</T>
     </Row>
   );

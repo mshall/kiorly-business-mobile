@@ -14,7 +14,7 @@ export function EmptyState({ icon = "search", title, hint, action }: { icon?: Ic
   return (
     <View style={{ alignItems: "center", padding: 28, gap: 10 }}>
       <BrandIllustration />
-      <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: colors.soft, alignItems: "center", justifyContent: "center", marginTop: -8 }}><Icon name={icon} size={24} color={colors.ink} /></View>
+      <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: colors.soft, alignItems: "center", justifyContent: "center", marginTop: -8 }}><Icon name={icon} size={24} color={colors.inkText} /></View>
       <T variant="h2" style={{ textAlign: "center" }}>{title}</T>
       {hint ? <T muted style={{ textAlign: "center" }}>{hint}</T> : null}
       {action}

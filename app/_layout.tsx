@@ -47,7 +47,7 @@ function Shell() {
   // A language switch that restarts the app reopens this screen (plain routes only; see lang/switch.ts isSafeRestoreRoute).
   useEffect(() => { switcher.setRouteProvider(() => pathname ?? null); }, [pathname]);
   const common = {
-    headerStyle: { backgroundColor: colors.surface }, headerShadowVisible: false, animation: "slide_from_right" as const, headerTintColor: colors.ink,
+    headerStyle: { backgroundColor: colors.surface }, headerShadowVisible: false, animation: "slide_from_right" as const, headerTintColor: colors.inkText,
     headerTitleStyle: { fontFamily: fontFamily(i18n.language, "semibold"), color: colors.text }, contentStyle: { backgroundColor: colors.ground }, headerBackButtonDisplayMode: "minimal" as const,
   };
   if (!ready) return null; // wait for stored sessions so first requests carry the token

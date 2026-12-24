@@ -45,7 +45,7 @@ export function usePullRefresh(q: { refetch: () => Promise<unknown>; isRefetchin
   const { colors } = useTheme();
   const [busy, setBusy] = useState(false);
   const onRefresh = useCallback(async () => { setBusy(true); try { await Promise.all([q.refetch(), extra?.()]); } finally { setBusy(false); } }, [q, extra]);
-  return <RefreshControl refreshing={busy} onRefresh={onRefresh} tintColor={colors.ink} colors={[colors.ink]} />;
+  return <RefreshControl refreshing={busy} onRefresh={onRefresh} tintColor={colors.inkText} colors={[colors.inkText]} />;
 }
 
 export function useSyncStatus() {

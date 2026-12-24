@@ -51,7 +51,7 @@ export default function Barcode() {
               <T variant="h2">{drugName(res.drug, ar)}</T>
               <T variant="small" muted>{[res.drug.strength, res.drug.dosageForm].filter(Boolean).join(" · ")}</T>
               <DrugBadges rxOnly={res.requiresPrescription ?? res.drug.rxOnly} controlled={res.drug.controlled} coldChain={res.drug.coldChain} />
-              <T variant="display" style={{ fontSize: 30 }} color={colors.ink}>{money(res.price, lang)}</T>
+              <T variant="display" style={{ fontSize: 30 }} color={colors.inkText}>{money(res.price, lang)}</T>
             </Card>
             <Row gap={10}>
               <StatTile label={t("pharmacy.barcode.onHand")} value={res.stock?.onHand ?? 0} icon="box" tone={res.stock?.onHand ? "ink" : "danger"} />

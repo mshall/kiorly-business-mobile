@@ -47,14 +47,14 @@ export default function Upgrade() {
   return (
     <Screen padded={false} testID="upgrade" style={{ paddingBottom: 32 }}>
       <View style={{ paddingTop: insets.top + space[2], paddingHorizontal: space[5], paddingBottom: space[5] }}>
-        <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)"))} accessibilityRole="button" accessibilityLabel={t("common.back")} style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", marginStart: -space[2], backgroundColor: pressed ? colors.soft : "transparent" })}><Icon name="back" color={colors.ink} mirror /></Pressable>
-        <View style={{ width: 56, height: 56, borderRadius: radii.lg, backgroundColor: colors.soft, alignItems: "center", justifyContent: "center", marginTop: space[3] }}><Icon name="award" size={28} color={colors.ink} /></View>
+        <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)"))} accessibilityRole="button" accessibilityLabel={t("common.back")} style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", marginStart: -space[2], backgroundColor: pressed ? colors.soft : "transparent" })}><Icon name="back" color={colors.inkText} mirror /></Pressable>
+        <View style={{ width: 56, height: 56, borderRadius: radii.lg, backgroundColor: colors.soft, alignItems: "center", justifyContent: "center", marginTop: space[3] }}><Icon name="award" size={28} color={colors.inkText} /></View>
         <T variant="display" style={{ marginTop: space[4] }} accessibilityRole="header" testID="upgrade-title">{t("upgrade.title")}</T>
         <T color={colors.muted} style={{ marginTop: space[1] }}>{t("upgrade.subtitle", { product: name, org: (i18n.language.startsWith("ar") && b?.org.nameAr) || b?.org.name || "", plan: planLabel })}</T>
         <View style={{ marginTop: space[3], gap: space[1] }} testID="web-plan-note" accessible accessibilityRole="text">
           <T weight="semibold">{t("lite.webPlan.title")}</T>
           <T variant="small" muted>{t("lite.webPlan.body")}</T>
-          {planUrl ? <Pressable onPress={() => void Linking.openURL(planUrl)} accessibilityRole="link" accessibilityLabel={t("lite.webPlan.open")} style={{ minHeight: 44, justifyContent: "center" }}><T weight="semibold" color={colors.ink}>{t("lite.webPlan.open")}</T></Pressable> : null}
+          {planUrl ? <Pressable onPress={() => void Linking.openURL(planUrl)} accessibilityRole="link" accessibilityLabel={t("lite.webPlan.open")} style={{ minHeight: 44, justifyContent: "center" }}><T weight="semibold" color={colors.inkText}>{t("lite.webPlan.open")}</T></Pressable> : null}
         </View>
       </View>
       <View style={{ paddingHorizontal: 16, gap: 14 }}>

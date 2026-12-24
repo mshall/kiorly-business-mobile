@@ -100,7 +100,7 @@ export default function Home() {
       {products.some((p) => p !== "radiology" && p !== "dental") ? <IconButton icon="search" label={t("common.search")} testID="open-search" onPress={() => go("/search")} /> : null}
       <IconButton icon="logout" mirror label={t("signOutDlg.avatar")} testID="open-account-menu" onPress={() => setMenu(true)} />
     </BrandHeader>
-    <Screen padded={false} refresh={<RefreshControl refreshing={false} onRefresh={() => void refresh()} tintColor={colors.ink} />} style={{ paddingTop: space[2], paddingHorizontal: layout.gutter, gap: space[4] }} testID="home">
+    <Screen padded={false} refresh={<RefreshControl refreshing={false} onRefresh={() => void refresh()} tintColor={colors.inkText} />} style={{ paddingTop: space[2], paddingHorizontal: layout.gutter, gap: space[4] }} testID="home">
       <SignOutSheet visible={menu} onClose={() => setMenu(false)} />
       <View style={{ paddingHorizontal: space[1], gap: space[1] }}>
         <T variant="display" numberOfLines={2} accessibilityRole="header" testID="home-greeting">{t(greetingKey(), { name })}</T>

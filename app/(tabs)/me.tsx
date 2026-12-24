@@ -71,7 +71,7 @@ export default function Me() {
       <SectionTitle title={t("me.security")} />
       <Card style={{ gap: 12 }}>
         <Row style={{ justifyContent: "space-between" }} gap={12}>
-          <Row gap={12} style={{ flex: 1 }}><Icon name="fingerprint" size={22} color={colors.ink} /><View style={{ flex: 1 }}><T weight="semibold">{t("me.lock")}</T><T variant="caption" muted>{lock.available ? t("me.lockHint") : t("me.lockUnavailable")}</T></View></Row>
+          <Row gap={12} style={{ flex: 1 }}><Icon name="fingerprint" size={22} color={colors.inkText} /><View style={{ flex: 1 }}><T weight="semibold">{t("me.lock")}</T><T variant="caption" muted>{lock.available ? t("me.lockHint") : t("me.lockUnavailable")}</T></View></Row>
           <Switch testID="lock-switch" value={lock.enabled} disabled={!lock.available} trackColor={{ true: colors.ink, false: colors.border }} onValueChange={async (v) => { const ok = await lock.setEnabled(v); if (!ok) toast.show(t("me.lockUnavailable"), "error"); }} />
         </Row>
         {lock.enabled ? (
@@ -82,7 +82,7 @@ export default function Me() {
       <Card style={{ gap: 8 }} testID="me-notifications">
         <Row style={{ justifyContent: "space-between" }} gap={12}>
           <Row gap={12} style={{ flex: 1 }}>
-            <Icon name="bell" size={22} color={colors.ink} />
+            <Icon name="bell" size={22} color={colors.inkText} />
             <View style={{ flex: 1 }}>
               <T weight="semibold">{t("pushPrompt.settingsRow")}</T>
               <T variant="caption" muted>{push.status === "granted" ? t("pushPrompt.stateOn") : push.status === "denied" ? t("pushPrompt.stateDenied") : push.status === "unsupported" ? t("pushPrompt.stateUnsupported") : t("pushPrompt.stateOff")}</T>
