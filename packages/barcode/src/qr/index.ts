@@ -1,9 +1,15 @@
 import { BarcodeError } from "../errors";
+import { charCountBits, hasLoneSurrogate, modeIndicator, optimalSegments, bestVersion, segmentLikeQrcode, type Segment, type SegMode } from "./segments";
+
+export type { SegMode } from "./segments";
 
 /**
- * One pure-TypeScript QR Code Model 2 encoder (byte mode, versions 1 to 40, error correction L/M/Q/H, automatic mask choice) and one SVG renderer.
+ * One pure-TypeScript QR Code Model 2 encoder (versions 1 to 40, error correction L/M/Q/H, automatic mask choice) and one SVG renderer.
  * It replaces the duplicated server and mobile QR producers (registry duplicate D1) in new code. Output is pinned, module for module and byte for
  * byte, to the `qrcode` 1.5 library the existing copies use (test oracle): error correction M, 4-module quiet zone, black on white by default.
+ * Segmentation (0.2.0): the default stays byte mode (0.1.0 output unchanged). `compat: "qrcode"` (or `segmentation: "auto"`) cuts the text into numeric,
+ * alphanumeric and byte segments the way `qrcode.create(string)` does, which is what every product encoder calls: the symbol is then identical to the one
+ * those encoders print today, version and mask included (see `segments.ts` and `src/__tests__/barcode/qr-parity.test.ts`).
  * Payload rule for callers: encode a link or code only, never patient data. This module never logs and never echoes the payload in errors.
  */
 export type QrEcc = "L" | "M" | "Q" | "H";
@@ -13,6 +19,8 @@ export interface QrCode {
   readonly size: number;
   readonly ecc: QrEcc;
   readonly mask: number;
+  /** The segments that were encoded, in order (mode and character or byte count). */
+  readonly segments: ReadonlyArray<{ readonly mode: SegMode; readonly length: number }>;
   /** modules[row][col], true = dark. */
   readonly modules: ReadonlyArray<ReadonlyArray<boolean>>;
 }
@@ -132,7 +140,9 @@ const maskAt = (mask: number, row: number, col: number): boolean => {
 };
 
 /** Penalty rules N1 to N4 exactly as the `qrcode` library scores them (it only counts finder-like runs fully inside the symbol). */
-function penalty(m: boolean[][], size: number): number {
+type N4Rule = "qrcode" | "floor" | "ceil-1";
+/** Rule N4 (dark share) as three product encoders compute it: `qrcode` 1.5, the specimen label encoder (floor, as the standard words it) and the dental portal encoder (ceiling minus one). */
+function penalty(m: boolean[][], size: number, n4: N4Rule = "qrcode"): number {
   let points = 0;
   for (let a = 0; a < size; a++) {
     let sameCol = 0, sameRow = 0, lastCol: boolean | null = null, lastRow: boolean | null = null, bitsCol = 0, bitsRow = 0;
@@ -154,7 +164,10 @@ function penalty(m: boolean[][], size: number): number {
   }
   let dark = 0;
   for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (m[r]![c]) dark++;
-  return points + Math.abs(Math.ceil((dark * 100) / (size * size) / 5) - 10) * 10;
+  const cells = size * size;
+  if (n4 === "floor") return points + Math.floor(Math.abs((dark * 100) / cells - 50) / 5) * 10;
+  if (n4 === "ceil-1") return points + (Math.ceil(Math.abs(dark * 20 - cells * 10) / cells) - 1) * 10;
+  return points + Math.abs(Math.ceil((dark * 100) / cells / 5) - 10) * 10;
 }
 
 export interface EncodeQrOptions {
@@ -162,27 +175,77 @@ export interface EncodeQrOptions {
   ecc?: QrEcc;
   /** Lowest version to use (1 to 40), default 1. The encoder raises it when the payload needs more room. */
   minVersion?: number;
+  /**
+   * `"byte"` (default, the 0.1.0 behaviour): one byte segment. `"auto"`: numeric, alphanumeric and byte segments chosen like `qrcode` 1.5 `create(string)`
+   * (shortest bit stream, same version estimate, same tie breaks). Empty text is accepted and encoded as an empty byte segment.
+   */
+  segmentation?: "byte" | "auto";
+  /**
+   * `"qrcode"`: reproduce `qrcode.create(string)` exactly. Implies `segmentation: "auto"` and, like the library, refuses empty text and text with an
+   * unpaired surrogate (`BarcodeError` `INVALID_PAYLOAD`; the library throws there). Use it when a product encoder is replaced and its symbols must not change.
+   * `"dental"` and `"lab-specimens"`: byte mode with the mask rule of the dental portal encoder and of the lab specimen label encoder (they score the dark
+   * share differently from the library and from each other, so about two symbols in a hundred take another mask). The product keeps its own size limit.
+   */
+  compat?: "qrcode" | "dental" | "lab-specimens";
 }
 
-/** Encodes text (UTF-8, byte mode) into a QR symbol. Throws BarcodeError PAYLOAD_TOO_LONG when it does not fit version 40 at the chosen level. */
+const ALNUM = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
+
+/** Encodes text into a QR symbol: one byte segment (default) or, with `compat: "qrcode"` / `segmentation: "auto"`, numeric, alphanumeric and byte segments like `qrcode.create(string)`. Throws BarcodeError PAYLOAD_TOO_LONG when it does not fit version 40 at the chosen level. */
 export function encodeQr(text: string, opts: EncodeQrOptions = {}): QrCode {
   const ecc = opts.ecc ?? "M";
   if (!(ecc in ECC_ORDINAL)) throw new BarcodeError("INVALID_OPTION");
   const minV = opts.minVersion ?? MIN_VERSION;
   if (!Number.isInteger(minV) || minV < MIN_VERSION || minV > MAX_VERSION) throw new BarcodeError("INVALID_OPTION");
-  const bytes = utf8Bytes(String(text));
-  let ver = minV;
-  for (;; ver++) {
-    if (ver > MAX_VERSION) throw new BarcodeError("PAYLOAD_TOO_LONG");
-    const used = 4 + (ver <= 9 ? 8 : 16) + bytes.length * 8;
-    if (used <= numDataCodewords(ver, ecc) * 8) break;
+  if (opts.compat !== undefined && opts.compat !== "qrcode" && opts.compat !== "dental" && opts.compat !== "lab-specimens") throw new BarcodeError("INVALID_OPTION");
+  if (opts.segmentation !== undefined && opts.segmentation !== "byte" && opts.segmentation !== "auto") throw new BarcodeError("INVALID_OPTION");
+  if (opts.compat === "qrcode" && opts.segmentation === "byte") throw new BarcodeError("INVALID_OPTION");
+  if ((opts.compat === "dental" || opts.compat === "lab-specimens") && opts.segmentation === "auto") throw new BarcodeError("INVALID_OPTION");
+  const n4: N4Rule = opts.compat === "dental" ? "ceil-1" : opts.compat === "lab-specimens" ? "floor" : "qrcode";
+  const str = String(text);
+  const auto = opts.compat === "qrcode" || opts.segmentation === "auto";
+  if (opts.compat === "qrcode" && (str === "" || hasLoneSurrogate(str))) throw new BarcodeError("INVALID_PAYLOAD");
+  const dataBitsOf = (v: number): number => numDataCodewords(v, ecc) * 8;
+
+  let segments: Segment[];
+  let ver: number;
+  if (!auto) {
+    segments = [{ mode: "byte", data: str, length: str.length }];
+    const nbytes = utf8Bytes(str).length;
+    ver = minV;
+    for (;; ver++) {
+      if (ver > MAX_VERSION) throw new BarcodeError("PAYLOAD_TOO_LONG");
+      if (4 + charCountBits("byte", ver) + nbytes * 8 <= dataBitsOf(ver)) break;
+    }
+  } else {
+    let best: number | undefined;
+    if (str === "") { segments = [{ mode: "byte", data: "", length: 0 }]; best = bestVersion(segments, dataBitsOf); }
+    else if (minV > MIN_VERSION) { segments = optimalSegments(str, minV); best = bestVersion(segments, dataBitsOf); } // a forced version re-optimises for it, as the library does
+    else ({ segments, version: best } = segmentLikeQrcode(str, dataBitsOf));
+    if (best === undefined) throw new BarcodeError("PAYLOAD_TOO_LONG");
+    ver = Math.max(minV, best);
   }
+
   const bits: number[] = [];
   const put = (v: number, n: number) => { for (let i = n - 1; i >= 0; i--) bits.push((v >>> i) & 1); };
-  put(0x4, 4);
-  put(bytes.length, ver <= 9 ? 8 : 16);
-  for (const b of bytes) put(b, 8);
-  const cap = numDataCodewords(ver, ecc) * 8;
+  for (const sg of segments) {
+    put(modeIndicator(sg.mode), 4);
+    if (sg.mode === "byte") {
+      const bytes = utf8Bytes(sg.data);
+      put(bytes.length, charCountBits("byte", ver));
+      for (const b of bytes) put(b, 8);
+    } else if (sg.mode === "numeric") {
+      put(sg.data.length, charCountBits("numeric", ver));
+      for (let i = 0; i < sg.data.length; i += 3) { const g = sg.data.slice(i, i + 3); put(parseInt(g, 10), g.length * 3 + 1); }
+    } else {
+      put(sg.data.length, charCountBits("alphanumeric", ver));
+      for (let i = 0; i < sg.data.length; i += 2) {
+        if (i + 1 < sg.data.length) put(ALNUM.indexOf(sg.data[i]!) * 45 + ALNUM.indexOf(sg.data[i + 1]!), 11);
+        else put(ALNUM.indexOf(sg.data[i]!), 6);
+      }
+    }
+  }
+  const cap = dataBitsOf(ver);
   put(0, Math.min(4, cap - bits.length));
   put(0, (8 - (bits.length % 8)) % 8);
   for (let pad = 0xec; bits.length < cap; pad ^= 0xec ^ 0x11) put(pad, 8);
@@ -243,12 +306,12 @@ export function encodeQr(text: string, opts: EncodeQrOptions = {}): QrCode {
   let best = 0, bestScore = Infinity;
   for (let mask = 0; mask < 8; mask++) {
     drawFormat(mask); applyMask(mask);
-    const s = penalty(m, size);
+    const s = penalty(m, size, n4);
     if (s < bestScore) { best = mask; bestScore = s; }
     applyMask(mask);
   }
   drawFormat(best); applyMask(best);
-  return { version: ver, size, ecc, mask: best, modules: m };
+  return { version: ver, size, ecc, mask: best, segments: segments.map((g) => ({ mode: g.mode, length: g.mode === "byte" ? utf8Bytes(g.data).length : g.data.length })), modules: m };
 }
 
 export interface QrSvgOptions {
@@ -288,9 +351,9 @@ export function qrToSvg(qr: QrCode, opts: QrSvgOptions = {}): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" ${w}viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges"><path fill="${light}" d="M0 0h${total}v${total}H0z"/><path stroke="${dark}" d="${path}"/></svg>\n`;
 }
 
-/** Convenience: encode and render. Default error correction M, quiet zone 4: byte-identical to the previous `qrSvg(url)` helper. */
+/** Convenience: encode and render. Default error correction M, quiet zone 4. With `compat: "qrcode"` byte-identical to the `qrcode` library's `toString(url, { type: "svg" })` that the product `qr-svg.ts` copies call. */
 export function qrSvg(text: string, opts: EncodeQrOptions & QrSvgOptions = {}): string {
-  return qrToSvg(encodeQr(text, { ecc: opts.ecc, minVersion: opts.minVersion }), opts);
+  return qrToSvg(encodeQr(text, { ecc: opts.ecc, minVersion: opts.minVersion, segmentation: opts.segmentation, compat: opts.compat }), opts);
 }
 
 /** `data:` URI for an SVG string, for image components that take a URI. */
