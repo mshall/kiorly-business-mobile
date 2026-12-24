@@ -49,6 +49,12 @@
       "require": "./dist/cjs/react/index.js",
       "default": "./dist/cjs/react/index.js"
     },
+    "./ocr-handoff": {
+      "types": "./dist/types/ocr-handoff.d.ts",
+      "import": "./dist/esm/ocr-handoff.js",
+      "require": "./dist/cjs/ocr-handoff.js",
+      "default": "./dist/cjs/ocr-handoff.js"
+    },
     "./package.json": "./package.json"
   },
   "peerDependencies": {
