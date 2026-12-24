@@ -2,7 +2,11 @@
 
 Semver. A new capability or entry point is a minor. Nothing in 0.1.0 changed behaviour; `SDK_VERSION` moved to the new version (one line in `src/index.ts`, noted to the contract owner DC-01).
 
-## Unreleased (DC-12 / W402), minor, additive: ships with the next `pack:vendor`
+## 0.3.0 (DC-10 slice 1 / W409, plus DC-12 / W402), minor, additive
+
+- `web` entry, live camera for desktop browsers: `LiveCameraController` (states IDLE, REQUESTING, LIVE, REVIEW, DONE, CANCELLED, FAILED), `createLiveCameraPort`, and the optional `WebHost.liveCamera`. getUserMedia with a constraint fallback chain and no audio, one permission prompt per refusal, the stream stopped on every exit (shoot, confirm, cancel, failure, abort, unmount, a stream that arrives after cancel), the still held in memory for review and handed over only by `confirm()`, nothing transformed (browser photo API first, else one frame at the camera's own size, quality 1 for clinical-original modes and 0.97 for paper-document modes), delegated and raw-camera-forbidden modes never open the camera. Where the browser honours the `capture` attribute (phones) the adapter still uses the OS camera through the file input; the live camera is the desktop path. `detect().rawCamera` is true when either exists. File names are still never read.
+- Strings: the 21 `documentCapture.error.<CODE>` messages (the keys `CaptureError.messageKey` carries), `documentCapture.clinicalOriginalNotice` ("The file is kept exactly as captured"), and five live camera strings, in ar, en, fr, es. fr and es are MACHINE_DRAFT (`MACHINE_DRAFT_CAPTURE_LOCALES`). `CAPTURE_STRING_KEYS` now also lists these; a test checks every key in every locale.
+- Includes the `ocr-handoff` entry that was unreleased on 0.2.0:
 
 - `ocr-handoff` entry: `buildOcrHandoff`, a pure decision record that says whether an upload may be offered to the SERVER-SIDE document reading engine (W346), with page readiness, language hints (ar, en, fr, es) and four-language wording. Paper-document modes only; clinical originals, Aesthetics, calibrated 3D, DICOM and generic imports are never eligible. Always states that extraction is not verification (authenticity, identity, credential status and approval are not assessed). No OCR, no bytes, no text, no file names in the record; kill switch `enabled` defaults ON. Not exported from the contract entry; `SDK_VERSION` and the vendored tarball are unchanged until the next pack.
 
