@@ -1,0 +1,9 @@
+{
+  "name": "@kiorly/document-capture-ios",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kiorly Document Capture iOS and iPadOS adapter (ios-visionkit): Expo native module over Apple VisionKit VNDocumentCameraViewController. System framework only, no third-party scanner, no paid SDK.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "sideEffects": false
+}
