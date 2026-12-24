@@ -130,7 +130,7 @@
   "hint": {
    "ok": "La photo est correcte.",
    "tooSmall": "La photo est petite. Rapprochez-vous pour que le texte soit net.",
-   "tooLarge": "La photo dépasse 10 MB. Reprenez-la.",
+   "tooLarge": "La photo dépasse 5 MB. Reprenez-la.",
    "rotate": "Le document semble coupé ou de travers. Placez toute la page dans le cadre."
   },
   "online": "L’envoi de documents nécessite une connexion.",
@@ -141,6 +141,14 @@
    "SIGN_IN": "Connectez-vous à nouveau avec Kiorly Passport.",
    "TASK_CLOSED": "Cette étape n’accepte plus de documents.",
    "UPLOAD_QUARANTINED": "Le fichier n’a pas réussi le contrôle de sécurité.",
+   "APPLICATION_NOT_FOUND": "Cette candidature n’est pas disponible.",
+   "DOCUMENT_NOT_REQUESTED": "Ce document ne fait pas partie de votre candidature.",
+   "DOCUMENT_LOCKED": "Ce document est en cours de vérification ou a été accepté.",
+   "APPLICATION_LOCKED": "Les documents ne peuvent plus être modifiés à ce stade.",
+   "EVIDENCE_NOT_FOUND": "Fichier introuvable. Envoyez-le à nouveau.",
+   "FILE_UNREADABLE": "Le fichier n’a pas pu être lu. Reprenez la photo.",
+   "SCAN_UNAVAILABLE": "Le contrôle de sécurité est indisponible. Réessayez plus tard.",
+   "SERVICE_BUSY": "Le service est occupé. Réessayez dans un instant.",
    "FILE_TOO_LARGE": "Le fichier est trop volumineux.",
    "UNSUPPORTED_TYPE": "Ce type de fichier n’est pas accepté.",
    "INVITATION_NOT_FOUND": "L’invitation est introuvable.",
