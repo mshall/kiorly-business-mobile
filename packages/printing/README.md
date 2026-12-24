@@ -46,6 +46,7 @@ Job metadata holds ids, codes and counters only (`documentRef` must be an opaque
 
 - `PrinterPort.print({ jobId, document, copies, attempt, reprint })`: the OS or device. `jobId` is stable across attempts, pass it as a client request id where the device supports one.
 - `PdfPorts`: `arabicFont` bytes (never bundled; the Clinic uses Noto Naskh Arabic, OFL), `deflate`, `qr` (a function returning `{ size, get(row, col) }`, the shape of `qrcode`'s `create(...).modules`).
+- QR through the port: reuse the shared encoder, `qr: (text) => { const q = encodeQr(text); return { size: q.size, get: (r, c) => q.modules[r][c] }; }` with `encodeQr` from `@kiorly/barcode`. This package has no encoder of its own.
 - `PrintJobStore` (default in-memory), `FlagPort`, `PrintLogger`.
 
 ## Paper and labels

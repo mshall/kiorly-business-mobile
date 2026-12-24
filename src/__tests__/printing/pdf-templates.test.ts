@@ -3,6 +3,7 @@ import {
   type LabelSizeId, type PrintLocale, type RenderContext, type RenderedDocument,
 } from "../../../packages/printing/src";
 import { createSyntheticArabicFont, fakeQr } from "../../../packages/printing/src/testing";
+import { encodeQr } from "../../../packages/barcode/src";
 import { fullPorts, fullRenderer, latin1 } from "./helpers";
 
 const templates = createDefaultTemplates();
@@ -57,6 +58,13 @@ describe("PDF writer", () => {
     const qr = [{ direction: "ltr" as const, rows: [{ kind: "qr" as const, text: "id-1", size: 60 }] }];
     expect(() => createPdfRenderer({}).build(qr)).toThrow(expect.objectContaining({ code: "QR_PORT_MISSING" }));
     expect(latin1(createPdfRenderer({ qr: fakeQr }).build(qr))).toContain(" re");
+  });
+  it("the shared @kiorly/barcode QR encoder plugs into the QR port (no second encoder in the print package)", () => {
+    const viaBarcode = createPdfRenderer({ qr: (text) => { const q = encodeQr(text); return { size: q.size, get: (r, c) => q.modules[r]![c]! }; } });
+    const qr = [{ direction: "ltr" as const, rows: [{ kind: "qr" as const, text: "kiorly:ref:42", size: 80 }] }];
+    const bytes = viaBarcode.build(qr, { format: "THERMAL_58" });
+    assertValidPdf(bytes);
+    expect((latin1(bytes).match(/ re/g) ?? []).length).toBeGreaterThan(100);
   });
   it("Latin text uses WinAnsi so accents survive; unsupported code points become ?", () => {
     const text = latin1(fullRenderer().build([{ direction: "ltr", rows: [{ kind: "text", text: "Reçu é ñ ¿ œ 日" }] }], { format: "THERMAL_80" }));
