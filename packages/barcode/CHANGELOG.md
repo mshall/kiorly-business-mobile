@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0
+
+QR segmentation parity (KUXF CAP-01, W388). Answers the W381 finding: a product encoder calls `qrcode.create(string)`, which splits the text into numeric, alphanumeric and byte segments, so the 0.1.0 byte-only symbols differed (sometimes in version) from what the products print today.
+
+- `encodeQr`, `qrSvg`: new option `compat: "qrcode"` (numeric, alphanumeric and byte segments, same version estimate, same graph weights, same tie breaks, same mask choice as `qrcode` 1.5.x) and `segmentation: "auto" | "byte"`. The default stays `byte`: no 0.1.0 output changes.
+- `compat: "dental"` and `compat: "lab-specimens"`: byte mode with the dark-share rule of the dental portal and lab specimen label encoders (both differ from the library; about two symbols in a hundred took another mask).
+- `QrCode.segments` lists the encoded segments (mode and count). New error code `INVALID_PAYLOAD` (compat mode only: empty text, unpaired surrogate).
+- Zero runtime dependencies kept. Parity harness: corpus of 4113 texts (digits, upper case, mixed-case URLs, URLs ending in digits or letters, payment-link shapes with query strings and TLV content, Arabic and other UTF-8, capacity boundaries for all 40 versions and 4 levels, maximum lengths, empty, unpaired surrogates, seeded fuzz), 5295 symbol comparisons against the pinned library plus SVG byte checks for 6 configurations, and hash fixtures for the dental and lab specimen encoders.
+- Not covered: `qrcode-generator` users (radiology portal, account dev IdP), PNG output.
+
 ## 0.1.0
 
 First release (KUXF-02, CAP-01). Pure TypeScript, zero runtime dependencies.

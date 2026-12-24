@@ -35,7 +35,7 @@ try {
   const names = info.files.map((f) => f.path);
   const bad = names.filter((n) => /(^|\/)(__tests__|scripts|tsconfig[^/]*\.json)(\/|$)|\.test\.|\.map$/.test(n));
   if (bad.length) { console.error("tarball contains files that must not ship:", bad); process.exit(1); }
-  for (const must of ["package.json", "README.md", "CHANGELOG.md", "dist/cjs/index.js", "dist/esm/index.js", "dist/types/index.d.ts", ...["gs1", "classify", "router", "scan", "qr", "i18n", "flag"].map((s) => `dist/cjs/${s}/index.js`)]) {
+  for (const must of ["package.json", "README.md", "CHANGELOG.md", "dist/cjs/index.js", "dist/esm/index.js", "dist/types/index.d.ts", ...["gs1", "classify", "router", "scan", "qr", "i18n", "flag"].map((s) => `dist/cjs/${s}/index.js`), "dist/cjs/qr/segments.js"]) {
     if (!names.includes(must)) { console.error("tarball is missing", must, "(partial build)"); process.exit(1); }
   }
   console.log(`   ${info.filename}: ${names.length} files, ${info.size} bytes packed`);
@@ -63,6 +63,13 @@ try {
     const svg = qr.qrSvg("https://kiorly.example/l/smoke");
     assert.ok(svg.startsWith("<svg ") && svg.includes('shape-rendering="crispEdges"'));
     assert.strictEqual(qr.encodeQr("a").version, 1);
+    // 0.2.0: compat modes. A digit string uses numeric segments (smaller than byte mode); an empty text is refused like the qrcode library.
+    const digits = "0123456789".repeat(12);
+    assert.deepStrictEqual(qr.encodeQr(digits, { compat: "qrcode" }).segments, [{ mode: "numeric", length: 120 }]);
+    assert.deepStrictEqual(qr.encodeQr(digits).segments, [{ mode: "byte", length: 120 }]);
+    assert.ok(qr.encodeQr("https://kiorly.example/l/abc123", { compat: "dental" }).size >= 21);
+    assert.throws(() => qr.encodeQr("", { compat: "qrcode" }), (e) => e.code === "INVALID_PAYLOAD");
+    assert.ok(qr.qrSvg("https://kiorly.example/l/smoke", { compat: "qrcode" }).startsWith("<svg "));
     assert.strictEqual(scan.createScanDebouncer({ now: () => 0 }).accept("a"), true);
     assert.strictEqual(flag.isBarcodeEnabled({ "kuxf.barcode": false }), false);
     assert.strictEqual(i18n.barcodeLabel("fr", "barcode.close"), "Fermer");
