@@ -48,7 +48,7 @@ A product implements `SearchProvider` (`availability`, `search`) over its own lo
 
 ## Adoption (per product, separate PRs, none done here)
 
-1. `npm run pack:search` in this repo produces `vendor/kiorly-search-0.1.0.tgz` and `.sha256`; consumers add `"@kiorly/search": "file:vendor/kiorly-search-0.1.0.tgz"` like the other vendored packages.
+1. `node packages/search/scripts/pack-vendor.mjs` (npm scripts `build:search` and `pack:search` follow in a separate tiny PR, package.json is a merge hotspot) produces `vendor/kiorly-search-0.1.0.tgz` and `.sha256`; consumers add `"@kiorly/search": "file:vendor/kiorly-search-0.1.0.tgz"` like the other vendored packages.
 2. Biz `src/lib/search.ts`: keep `buildHits` (routes and ids unchanged), rank the merged hits with `rankItems` behind `kuxf.search`.
 3. Clinic web `filterPickListItems` and `global-patient-search`: client-side recall improves (accents, hamza, digits); server search keeps its own matching, send `tokens` as an extra hint only if the owner wants it.
 4. Pharmacy drug-name search: pass brand and generic names as fields.
