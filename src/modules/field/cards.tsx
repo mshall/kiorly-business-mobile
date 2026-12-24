@@ -17,6 +17,7 @@ import { useTheme } from "@/theme";
 import { getPosition } from "@/modules/clinic/location";
 import { activePlans, physioNoteBody, physioNoteReady, type PhysioNote, type PhysioPlanRow, FIELD_VITALS, canQueue, hiddenBy, recordPrecondition, emergencyNumber, fieldErrorKey, noteReady, parseVitals, recordSigned, vitalsBody, type FieldVisit, type FieldVital, type VisitRecord } from "@/modules/field/logic";
 import { intlTag } from "@/i18n/lang/languages";
+import { CLINICAL_ORIGINAL_PICTURE_OPTIONS } from "./clinicalCapture";
 
 export interface CardCtx { v: FieldVisit; email: string; offlineOn: boolean; onProgress: (p: Partial<{ vitals: boolean; recorded: boolean; signed: boolean }>) => void }
 const useErr = () => { const { t } = useTranslation(); return (e: unknown) => { const a = e as ApiError; const k = fieldErrorKey(a); return k === "common.failed" && a?.message ? a.message : t(k); }; };
@@ -90,7 +91,7 @@ export function PhotoCard({ v }: CardCtx) {
   const shoot = async () => {
     if (!cam.current) return; setBusy(true);
     try {
-      const pic = await cam.current.takePictureAsync({ quality: 0.6, skipProcessing: false });
+      const pic = await cam.current.takePictureAsync({ ...CLINICAL_ORIGINAL_PICTURE_OPTIONS }); // original fidelity: no lossy capture, no processing pass (finding F-1)
       if (!pic?.uri) return;
       const form = new FormData();
       if (Platform.OS === "web") { const blob = await (await fetch(pic.uri)).blob(); form.append("file", blob, "visit.jpg"); }
