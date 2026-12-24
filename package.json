@@ -22,7 +22,9 @@
     "build:android:test": "node scripts/build-native.mjs android test",
     "build:ios-sim:test": "node scripts/build-native.mjs ios-sim test",
     "gen:env-icons": "node -e \"require('@kiorly/mobile-foundation/env-icons')(require('sharp'), 'assets')\"",
-    "gen:guides": "node tools/guides/bundle.mjs"
+    "gen:guides": "node tools/guides/bundle.mjs",
+    "build:document-capture": "node packages/document-capture/scripts/build.mjs",
+    "pack:document-capture": "node packages/document-capture/scripts/pack-vendor.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/ibm-plex-sans-arabic": "^0.4.2",
