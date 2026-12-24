@@ -10,10 +10,12 @@
 | Queueable | Never queued (online only, tagged `OFFLINE:` in code) |
 |---|---|
 | Clinic: visit draft save (`PATCH /encounters/:id`, precondition `updatedAt`), quick vitals, home-visit depart/finish/"I'm OK"/abort | Prescription sign, lab approve, SOS/arrive (geostamp must be live), sample hand-off |
-| Pharmacy: stock-count lines (last write wins per lot), alert acks, inbox read marks | Rx override/sign-off/complete, receipts, countersign, order accept/reject, anything with money |
+| Pharmacy: stock-count lines (class D, compare-and-set per lot on the counted value the counter saw; a changed lot parks as a conflict, never last-write-wins: KUXF-05b), alert acks, inbox read marks | Rx override/sign-off/complete, receipts, countersign, order accept/reject, anything with money |
 | Lab: specimen collect (idempotent) | Validation, report signing, release |
 
 Safety alert acknowledgement is idempotent (first acknowledger wins), safe to retry.
 
 ## Limits
 On a phone the queue is stored encrypted (AES-256-GCM, key in the Keychain / Keystore, this device only; `src/offline/vault.ts`); if it cannot be encrypted the write is refused rather than saved in the clear, and web (development) keeps plain text. Sign-out (with a warning that counts unsent records) and device revocation delete the signed-out product's ops; an expired session keeps them for the same person's next sign-in. Screens show only the signed-in staff member's ops. `PATCH /encounters/:id` on a draft now also carries `baseUpdatedAt` (the revision the edit started from); the Clinic answers 409 `ENCOUNTER_CONFLICT` with the current copy if it moved, which parks the op as a conflict. *Keep my change* strips `baseUpdatedAt` so the replay is accepted.
+
+**Stock counts (KUXF-05b, POLICY-02).** `PUT /inventory/counts/:id/lines` carries `baseQtyCounted` per line (null = the lot was uncounted). If another counter changed the lot since, the pharmacy API answers 409 `STOCK_COUNT_CONFLICT` with the current value and writes nothing; online the screen refreshes and asks for a recount, offline the op is parked in the Sync centre (resource key `pharmacy.count:<id>` keeps later saves of the same count behind it). *Keep my change* on a stock-count conflict re-bases the counts on the server's current value and queues them again (a person decided); *Discard* needs the explicit clinical-style confirmation.
