@@ -5,7 +5,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import i18n from "@/i18n";
 import { ThemeProvider } from "@/theme";
 import { ToastProvider } from "@/components/ui";
-import { acceptBody, blocking, capturable, credentialState, onboardingEnabled, onboardingErrorKey, progress, qualityHints, sortTasks, taskAction, type ApplicationTask } from "@/modules/onboarding/logic";
+import { acceptBody, blocking, capturable, credentialState, onboardingAvailable, onboardingEnabled, onboardingErrorKey, progress, qualityHints, sortTasks, taskAction, type ApplicationTask } from "@/modules/onboarding/logic";
 import { passportTokenOf } from "@/modules/onboarding/api";
 import { markOnline } from "@/offline/network";
 
@@ -28,9 +28,15 @@ import Capture from "../../app/(tabs)/(more)/onboarding/capture";
 const T = (taskKey: string, kind: ApplicationTask["kind"], status: ApplicationTask["status"], extra: Partial<ApplicationTask> = {}): ApplicationTask => ({ taskKey, kind, status, required: true, ...extra });
 
 describe("onboarding logic (OB-31)", () => {
-  test("flag: off unless the build or a bootstrap turns it on; an explicit false wins", () => {
-    expect(onboardingEnabled(undefined, [undefined, {}])).toBe(false); expect(onboardingEnabled("on", [{}])).toBe(true);
+  test("flag: ON by default (founder order 26 Dec 2026); the build variable off/false/0 or a bootstrap false is the kill switch and an explicit false always wins", () => {
+    expect(onboardingEnabled(undefined, [undefined, {}])).toBe(true); expect(onboardingEnabled("on", [{}])).toBe(true); expect(onboardingEnabled("", [])).toBe(true);
     expect(onboardingEnabled(undefined, [{ "kiorex.staff_onboarding": true }])).toBe(true); expect(onboardingEnabled("on", [{ "kiorex.staff_onboarding": false }])).toBe(false);
+    expect(onboardingEnabled(undefined, [{ "kiorex.staff_onboarding": false }, { "kiorex.staff_onboarding": true }])).toBe(false);
+    for (const off of ["off", "false", "0", " OFF "]) expect(onboardingEnabled(off, [{}])).toBe(false);
+  });
+  test("ON by default still shows nothing without a provider origin (no request, no entry point)", () => {
+    expect(onboardingAvailable(undefined)).toBe(false); expect(onboardingAvailable("")).toBe(false);
+    expect(onboardingAvailable("https://provider.example.test/api/v1")).toBe(true);
   });
   test("task actions and order: what needs the person first; KYC and payment are not captured on the phone", () => {
     expect(taskAction(T("a", "CREDENTIAL", "REQUIRED"))).toBe("upload"); expect(taskAction(T("a", "DOCUMENT", "REJECTED"))).toBe("redo"); expect(taskAction(T("a", "KYC", "REQUIRED"))).toBe("none");
