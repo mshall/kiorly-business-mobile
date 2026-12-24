@@ -1,0 +1,76 @@
+{
+  "name": "@kiorly/adaptive-layout",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kiorly adaptive layout decisions (KUXF CAP-15): window size classes, grid columns, list/detail panes with rail or drawer, foldable hinge splits and right-to-left rules (what mirrors, what never does) as pure functions with ports and safe fallbacks. Zero runtime dependencies, no UI, no native module, no storage, no network.",
+  "main": "dist/cjs/index.js",
+  "types": "dist/types/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "module": "dist/esm/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/cjs/index.js"
+    },
+    "./breakpoints": {
+      "types": "./dist/types/breakpoints/index.d.ts",
+      "import": "./dist/esm/breakpoints/index.js",
+      "require": "./dist/cjs/breakpoints/index.js",
+      "default": "./dist/cjs/breakpoints/index.js"
+    },
+    "./window": {
+      "types": "./dist/types/window/index.d.ts",
+      "import": "./dist/esm/window/index.js",
+      "require": "./dist/cjs/window/index.js",
+      "default": "./dist/cjs/window/index.js"
+    },
+    "./grid": {
+      "types": "./dist/types/grid/index.d.ts",
+      "import": "./dist/esm/grid/index.js",
+      "require": "./dist/cjs/grid/index.js",
+      "default": "./dist/cjs/grid/index.js"
+    },
+    "./rtl": {
+      "types": "./dist/types/rtl/index.d.ts",
+      "import": "./dist/esm/rtl/index.js",
+      "require": "./dist/cjs/rtl/index.js",
+      "default": "./dist/cjs/rtl/index.js"
+    },
+    "./fold": {
+      "types": "./dist/types/fold/index.d.ts",
+      "import": "./dist/esm/fold/index.js",
+      "require": "./dist/cjs/fold/index.js",
+      "default": "./dist/cjs/fold/index.js"
+    },
+    "./layout": {
+      "types": "./dist/types/layout/index.d.ts",
+      "import": "./dist/esm/layout/index.js",
+      "require": "./dist/cjs/layout/index.js",
+      "default": "./dist/cjs/layout/index.js"
+    },
+    "./i18n": {
+      "types": "./dist/types/i18n/index.d.ts",
+      "import": "./dist/esm/i18n/index.js",
+      "require": "./dist/cjs/i18n/index.js",
+      "default": "./dist/cjs/i18n/index.js"
+    },
+    "./flag": {
+      "types": "./dist/types/flag/index.d.ts",
+      "import": "./dist/esm/flag/index.js",
+      "require": "./dist/cjs/flag/index.js",
+      "default": "./dist/cjs/flag/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:vendor": "node scripts/pack-vendor.mjs"
+  }
+}
