@@ -12,6 +12,24 @@ export interface ProviderApplication { applicationId: string; market: string; ve
 export interface ActivationGate { gate: string; scope: { level: string; ref: string }; open: boolean; evaluatedAt: string; blockingReasons?: string[] }
 
 /**
+ * Provider Services origin for the applicant routes (`/me/provider-applications`, F-02). Only `EXPO_PUBLIC_PROVIDER_API` is read; there is no Marketplace
+ * fallback and no default. Empty, malformed or plain http (except localhost) means "not configured": the entry point is hidden and nothing is requested.
+ * Call sites pass the literal `process.env.EXPO_PUBLIC_PROVIDER_API` so Expo can inline it.
+ */
+export function providerOrigin(env: string | undefined): string {
+  const v = (env ?? "").trim().replace(/\/+$/, "");
+  if (!v) return "";
+  try {
+    const u = new URL(v);
+    const local = ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname);
+    if (u.protocol === "https:" || (u.protocol === "http:" && local)) return v;
+  } catch { /* not a URL */ }
+  return "";
+}
+/** The applicant routes exist only when a provider origin is configured. */
+export const onboardingAvailable = (env: string | undefined): boolean => providerOrigin(env) !== "";
+
+/**
  * Flag. No catalogued key exists yet for the staff-app part of onboarding, so it is OFF unless the build sets EXPO_PUBLIC_KIORLY_ONBOARDING=on
  * or a product bootstrap carries `kiorex.staff_onboarding: true` (proposed key; any explicit false wins).
  */
@@ -58,7 +76,8 @@ export function credentialState(tasks: ApplicationTask[]): { state: CredentialSt
 }
 
 // ------------------------------------------------------------------------------------------------ document capture quality
-export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // object-store cap (engines object-store rules)
+/** The applicant upload rule of Provider Services (decoded bytes, JSON base64 body). A bigger file is refused on the phone, before anything is sent. */
+export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 export const MIN_LONG_SIDE = 1200;
 export type QualityHint = "tooSmall" | "tooLarge" | "rotate" | "ok";
 /** Checks a captured photo before upload. The server still sniffs the type, scans and caps the size. */
@@ -72,17 +91,51 @@ export function qualityHints(p: { width?: number; height?: number; bytes?: numbe
 }
 export const blocking = (h: QualityHint[]) => h.includes("tooLarge");
 
+/** Camera libraries may return a data URL on the web; the server wants the bare base64 text. */
+export const cleanBase64 = (b64: string): string => b64.replace(/^data:[^;,]*;base64,/, "").replace(/\s+/g, "");
+/** Decoded size of a base64 string, without decoding it. */
+export function base64Bytes(b64: string): number {
+  const c = cleanBase64(b64); if (!c) return 0;
+  const pad = c.endsWith("==") ? 2 : c.endsWith("=") ? 1 : 0;
+  return Math.floor((c.length * 3) / 4) - pad;
+}
+/** Body of `POST /me/provider-applications/:id/documents` (JSON, not multipart). */
+export interface DocumentUploadBody { taskKey: string; fileName: string; mimeType: string; contentBase64: string }
+export const documentUploadBody = (taskKey: string, base64: string): DocumentUploadBody => ({ taskKey, fileName: "document.jpg", mimeType: "image/jpeg", contentBase64: cleanBase64(base64) });
+
+/** Failures worth trying again: no connection, "slow down" and the gateway family. A 500 is not retried (the server decided), nor is any 4xx. */
+export const isRetryable = (e: { status?: number } | null | undefined): boolean => !!e && (e.status === 0 || e.status === 429 || e.status === 502 || e.status === 503 || e.status === 504);
+/** Bounded retry with growing waits (default 2 retries: 0.8 s, 1.6 s). `sleep` is injectable for tests. */
+export async function withRetry<T>(run: () => Promise<T>, o: { retries?: number; baseMs?: number; sleep?: (ms: number) => Promise<void> } = {}): Promise<T> {
+  const retries = o.retries ?? 2; const base = o.baseMs ?? 800; const sleep = o.sleep ?? ((ms) => new Promise<void>((r) => setTimeout(r, ms)));
+  for (let attempt = 0; ; attempt++) {
+    try { return await run(); }
+    catch (e) { if (attempt >= retries || !isRetryable(e as { status?: number })) throw e; await sleep(base * 2 ** attempt); }
+  }
+}
+
 // ------------------------------------------------------------------------------------------------ Passport invitations
 export interface Invitation { invitation_id: string; org_id: string; legal_name: string; role_hint: string; expires_at: string; invited_by_name?: string | null; credential_required?: { kind: string; taskKey?: string } | null }
 /** An invitation that requires a credential can be accepted only after the credential document was captured (evidence reference). */
 export const acceptBody = (inv: Invitation, evidenceRef: string | null) => (inv.credential_required ? (evidenceRef ? { credential_evidence_ref: evidenceRef } : null) : {});
 
-const KNOWN = ["TASK_CLOSED", "UPLOAD_QUARANTINED", "FILE_TOO_LARGE", "UNSUPPORTED_TYPE", "INVITATION_NOT_FOUND", "INVITATION_USED", "INVITATION_REVOKED", "INVITATION_EXPIRED", "CREDENTIAL_REQUIRED", "FEATURE_DISABLED"] as const;
+const KNOWN = ["TASK_CLOSED", "UPLOAD_QUARANTINED", "FILE_TOO_LARGE", "UNSUPPORTED_TYPE", "INVITATION_NOT_FOUND", "INVITATION_USED", "INVITATION_REVOKED", "INVITATION_EXPIRED", "CREDENTIAL_REQUIRED", "FEATURE_DISABLED",
+  "APPLICATION_NOT_FOUND", "DOCUMENT_NOT_REQUESTED", "DOCUMENT_LOCKED", "APPLICATION_LOCKED", "EVIDENCE_NOT_FOUND", "FILE_UNREADABLE", "SCAN_UNAVAILABLE", "SERVICE_BUSY"] as const;
+/** Codes the applicant routes send that share a sentence with a client code. */
+const ALIAS: Record<string, string> = { FILE_TYPE_NOT_ALLOWED: "UNSUPPORTED_TYPE", FILE_TYPE_MISMATCH: "UNSUPPORTED_TYPE", FILE_EMPTY: "FILE_UNREADABLE", INVALID_CONTENT: "FILE_UNREADABLE", EVIDENCE_REQUIRED: "EVIDENCE_NOT_FOUND" };
+/**
+ * Message key of a failure. A foreign, closed or unknown application all arrive as the same 404 `APPLICATION_NOT_FOUND`, and are worded the same, so the
+ * screen never tells which one it was. Anything unknown stays generic.
+ */
 export function onboardingErrorKey(e: { status?: number; code?: string } | null | undefined): string {
   if (!e) return "common.failed";
   if (e.status === 0) return "onboarding.err.OFFLINE";
-  if (e.code && (KNOWN as readonly string[]).includes(e.code)) return `onboarding.err.${e.code}`;
+  const code = e.code ? (ALIAS[e.code] ?? e.code) : "";
+  if (code && (KNOWN as readonly string[]).includes(code)) return `onboarding.err.${code}`;
   if (e.status === 401) return "onboarding.err.SIGN_IN";
   if (e.status === 403) return "common.notAllowed";
+  if (e.status === 413) return "onboarding.err.FILE_TOO_LARGE";
+  if (e.status === 415) return "onboarding.err.UNSUPPORTED_TYPE";
+  if (e.status === 429 || e.status === 502 || e.status === 503 || e.status === 504) return "onboarding.err.SERVICE_BUSY";
   return "common.failed";
 }
