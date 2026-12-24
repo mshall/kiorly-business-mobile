@@ -8,12 +8,15 @@ import { Progress, QueryView, SectionTitle, StatTile } from "@/components/kit";
 import { ScanField } from "@/components/scanner";
 import { useRead, usePullRefresh } from "@/hooks/useRead";
 import { api } from "@/api/client";
+import { ApiError } from "@/api/errors";
 import { mutate } from "@/offline/mutate";
+import { getQueue } from "@/offline/queue";
+import { COUNT_KIND } from "@/offline/countRebase";
 import { prefs } from "@/lib/storage";
 import { haptic } from "@/lib/haptics";
 import { useTheme } from "@/theme";
 import { usePh } from "@/modules/pharmacy/hooks";
-import { countDrugsKey, countStats, drugName, errText, hasScreen, setCounted, variance, type CountLine } from "@/modules/pharmacy/lib";
+import { countBaseMap, countDrugsKey, countResourceKey, countStats, countWriteLines, drugName, errText, hasScreen, pendingCountValues, setCounted, variance, type CountLine } from "@/modules/pharmacy/lib";
 
 interface Count { id: string; type: string; status: string; lines: (CountLine & { id: string })[] }
 interface LotInfo { id: string; lotNumber: string; expiryDate: string; drug?: { brandName: string; brandNameAr?: string } }
@@ -30,7 +33,9 @@ export default function StockCount() {
   const [dirty, setDirty] = useState<Set<string>>(new Set());
   const [drugIds, setDrugIds] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
-  useEffect(() => { if (q.data) setLines(q.data.lines); }, [q.data]);
+  // the counted value each lot had when this counter last saw it: sent with every save so another counter's change is a conflict, not an overwrite (KUXF-05b)
+  const [bases, setBases] = useState<Record<string, number | null>>({});
+  useEffect(() => { if (q.data) { setLines(q.data.lines); setBases({ ...countBaseMap(q.data.lines), ...pendingCountValues(getQueue(), countResourceKey(String(id))) }); } }, [q.data, id]);
   useEffect(() => { void prefs.get(countDrugsKey(String(id))).then((v) => { if (v) setDrugIds(JSON.parse(v)); }); }, [id]);
   const lotQs = useQueries({ queries: (drugIds.length ? drugIds : ["*"]).map((d) => ({ queryKey: ["pharmacy", "lots", d], queryFn: async () => (await api.get<{ items: LotInfo[] }>("pharmacy", "/inventory/lots", { query: d === "*" ? { pageSize: 200 } : { drugId: d, pageSize: 200 } })).items, staleTime: 120_000 })) });
   const lotMap = useMemo(() => { const m = new Map<string, LotInfo>(); lotQs.forEach((r) => r.data?.forEach((l) => m.set(l.id, l))); return m; }, [lotQs]);
@@ -50,21 +55,33 @@ export default function StockCount() {
     } catch (e) { toast.show(errText(e, t), "error"); return false; }
     return true;
   };
-  /** OFFLINE: line counts are queueable (PUT, last write wins per lot); submit/approve stay online. */
-  const save = async () => {
-    const payload = lines.filter((l) => dirty.has(l.lotId) && l.qtyCounted != null).map((l) => ({ lotId: l.lotId, qtyCounted: l.qtyCounted as number }));
-    if (!payload.length) return true;
-    const r = await mutate("pharmacy", "PUT", `/inventory/counts/${id}/lines`, { lines: payload }, { label: t("pharmacy.count.queueLabel"), owner, queueable: true });
-    setDirty(new Set());
-    if (r.queued) toast.show(t("common.offlineSaved"), "info");
-    return !r.queued;
+  /** OFFLINE: line counts are queueable (class D). Each line is compare-and-set on the counted value this counter saw; a changed lot is a conflict (409), never an overwrite. Submit/approve stay online. */
+  const save = async (): Promise<"ok" | "queued" | "conflict"> => {
+    const payload = countWriteLines(lines, dirty, bases);
+    if (!payload.length) return "ok";
+    try {
+      const r = await mutate("pharmacy", "PUT", `/inventory/counts/${id}/lines`, { lines: payload }, { label: t("pharmacy.count.queueLabel"), owner, queueable: true, kind: COUNT_KIND, clinical: true, resourceKey: countResourceKey(String(id)) });
+      setDirty(new Set());
+      setBases((b) => ({ ...b, ...Object.fromEntries(payload.map((p) => [p.lotId, p.qtyCounted])) })); // the next save is based on what this one wrote (or queued)
+      if (r.queued) { toast.show(t("common.offlineSaved"), "info"); return "queued"; }
+      return "ok";
+    } catch (e) {
+      if (e instanceof ApiError && e.code === "STOCK_COUNT_CONFLICT") {
+        const n = ((e.details as { conflicts?: unknown[] } | undefined)?.conflicts ?? []).length || 1;
+        toast.show(t("pharmacy.count.conflict", { count: n }), "error");
+        setDirty(new Set()); await q.refetch(); // show what the other counter wrote; this counter recounts on purpose
+        return "conflict";
+      }
+      throw e;
+    }
   };
   const act = async (action: "save" | "submit" | "approve" | "reject") => {
     setBusy(true);
     try {
-      const online = await save();
-      if (action === "save") { if (online) toast.show(t("common.saved")); }
-      else if (!online) toast.show(t("pharmacy.offlineOnly"), "error");
+      const r = await save();
+      if (action === "save") { if (r === "ok") toast.show(t("common.saved")); }
+      else if (r === "conflict") { /* already explained; nothing is submitted over an unresolved difference */ }
+      else if (r === "queued") toast.show(t("pharmacy.offlineOnly"), "error");
       else { await api.post("pharmacy", `/inventory/counts/${id}/${action}`, {}); toast.show(t(`pharmacy.count.${action}Done`)); haptic.success(); }
       await qc.invalidateQueries({ queryKey: ["pharmacy"] });
     } catch (e) { toast.show(errText(e, t), "error"); } finally { setBusy(false); }

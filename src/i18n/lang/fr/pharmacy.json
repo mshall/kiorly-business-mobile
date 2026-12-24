@@ -183,6 +183,7 @@
    "scanHint": "Chaque scan ajoute une unité à son lot.",
    "notInCount": "Ce lot ne fait pas partie de l’inventaire",
    "queueLabel": "Lignes de l’inventaire",
+   "conflict": "Un autre compteur a modifié {{count}} lot(s) depuis votre début. La feuille a été actualisée : vérifiez-la et recomptez.",
    "submit": "Soumettre pour approbation",
    "submitDone": "Soumis pour approbation",
    "approve": "Approuver",

@@ -113,6 +113,25 @@ export const remainingQty = (l: { quantity?: number; qtyDispensed?: number }) =>
 export const drugName = (d: { brandName?: string; brandNameAr?: string | null; name?: string } | null | undefined, ar: boolean) => (ar ? d?.brandNameAr || d?.brandName : d?.brandName) ?? d?.name ?? "";
 
 export const countDrugsKey = (id: string) => `kw-ph-count-${id}`;
+/** KUXF-05b POLICY-02: count lines are compare-and-set on the counted value the counter saw (`baseQtyCounted`, null = uncounted), never last-write-wins. */
+export const countResourceKey = (id: string) => `pharmacy.count:${id}`;
+export const countBaseMap = (lines: CountLine[]): Record<string, number | null> => Object.fromEntries(lines.map((l) => [l.lotId, l.qtyCounted ?? null]));
+export const countWriteLines = (lines: CountLine[], dirty: ReadonlySet<string>, bases: Record<string, number | null>) =>
+  lines.filter((l) => dirty.has(l.lotId) && l.qtyCounted != null).map((l) => ({ lotId: l.lotId, qtyCounted: l.qtyCounted as number, baseQtyCounted: bases[l.lotId] ?? null }));
+/** Counted values this device already queued for a count and not yet applied, oldest to newest: the base of the next save so it never conflicts with its own earlier queued write. */
+export const pendingCountValues = (ops: ReadonlyArray<{ status: string; resourceKey?: string; body?: unknown }>, key: string): Record<string, number> => {
+  const out: Record<string, number> = {};
+  for (const o of ops) if (o.resourceKey === key && o.status === "pending") for (const l of (o.body as { lines?: Array<{ lotId: string; qtyCounted: number }> } | undefined)?.lines ?? []) out[l.lotId] = l.qtyCounted;
+  return out;
+};
+export interface CountConflict { lotId: string; base: number | null; current: number | null; mine: number }
+/** The server answered 409 STOCK_COUNT_CONFLICT: the same body with the base of each conflicting lot moved to the value the server holds now. Only a person's "keep my count" uses it. */
+export const rebaseCountBody = (body: unknown, state: unknown): { lines: Array<{ lotId: string; qtyCounted: number; baseQtyCounted: number | null }> } => {
+  const cur = new Map(((state as { conflicts?: CountConflict[] } | null)?.conflicts ?? []).map((c) => [c.lotId, c.current]));
+  const ls = ((body as { lines?: Array<{ lotId: string; qtyCounted: number; baseQtyCounted?: number | null }> } | null)?.lines ?? []);
+  return { lines: ls.map((l) => ({ lotId: l.lotId, qtyCounted: l.qtyCounted, baseQtyCounted: cur.has(l.lotId) ? (cur.get(l.lotId) ?? null) : (l.baseQtyCounted ?? null) })) };
+};
+
 
 /** eRx P1: a line whose quantity the prescriber did not state (placeholder 1 from the Clinic) must be confirmed by a pharmacist before the Rx can be validated or drafted (the API enforces it). */
 export interface QtyLine { quantity?: number; quantitySource?: string | null; quantityConfirmedAt?: string | null; qtyDispensed?: number }

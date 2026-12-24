@@ -16,13 +16,17 @@ export interface MutateOpts {
   after?: string;
   /** S14: clinical write (see QueuedOp.clinical). */
   clinical?: boolean;
+  /** Registered operation kind (for example the stock-count write). */
+  kind?: string;
+  /** Ops of one owner with the same key replay in order and never overtake a parked one. */
+  resourceKey?: string;
 }
 export type MutateResult<T> = { queued: false; data: T } | { queued: true; opId: string };
 
 /** Send now; if the device is offline and the write is queueable, persist it and report `queued`. */
 export async function mutate<T = unknown>(product: Product, method: Method, path: string, body: unknown, o: MutateOpts): Promise<MutateResult<T>> {
   const idempotencyKey = o.idempotencyKey ?? uid() + uid();
-  const extra = { ...(o.after ? { after: o.after } : {}), ...(o.clinical ? { clinical: true } : {}) };
+  const extra = { ...(o.after ? { after: o.after } : {}), ...(o.clinical ? { clinical: true } : {}), ...(o.kind ? { kind: o.kind } : {}), ...(o.resourceKey ? { resourceKey: o.resourceKey } : {}) };
   if (o.after && o.queueable) {
     // its prerequisite is still waiting: this one must not overtake it, even if the network is back for a moment
     await loadQueue();
