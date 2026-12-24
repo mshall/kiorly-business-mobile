@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { Appearance, Platform, useColorScheme } from "react-native";
 import { prefs } from "@/lib/storage";
 
-// Kiorly design tokens: vendored from _brand (src/brand/theme.ts, generated from tokens.json). Indigo primary, Ocean secondary, coral Pulse accent only.
+// Kiorly design tokens: from @kiorly/ui-components/tokens (re-exported by src/brand/theme.ts). Indigo primary, Ocean secondary, coral Pulse accent only.
 import { paperNative } from "./paper";
 import { touchMinFor } from "./a11y";
 import { colorsFor, shadow as brandShadow, theme as brand } from "@/brand/theme";
