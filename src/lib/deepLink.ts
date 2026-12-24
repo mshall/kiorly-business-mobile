@@ -4,6 +4,7 @@
 // that checks the session and the caller's role.
 import { STAFF_HOME, STAFF_OPEN_ROUTE_KEYS, configuredHosts as parseConfiguredHosts, resolveStaffLink as resolvePreset } from "@kiorly/deep-links/presets";
 import type { ResolveOptions } from "@kiorly/deep-links";
+import { KUXF_DEEP_LINKS, isKuxfOn } from "@/lib/kuxfFlags";
 
 export interface StaffLinkTarget { kind: "home" | "open" | "signin" | "auth"; route: string; requiresSignIn: boolean }
 export const HOME: StaffLinkTarget = STAFF_HOME as StaffLinkTarget;
@@ -13,5 +14,8 @@ export const configuredHosts = (env: string | undefined = process.env.EXPO_PUBLI
 
 export function resolveStaffLink(raw: unknown, o: { hosts?: readonly string[]; allowInsecureLocal?: boolean } = {}): StaffLinkTarget {
   const opts: ResolveOptions = { hosts: o.hosts ?? configuredHosts(), allowInsecureLocal: o.allowInsecureLocal };
-  return resolvePreset(raw, opts) as StaffLinkTarget;
+  const t = resolvePreset(raw, opts) as StaffLinkTarget;
+  // Kill switch `kuxf.deep_links` (default ON): OFF opens Home for every incoming `open` link. The sign-in redirect and the Passport callback keep their own handling
+  // (contracts 2.15.0 catalogue text), so the kill switch can never break sign-in; the link table itself has no revocation or withdrawal route.
+  return t.kind === "open" && !isKuxfOn(KUXF_DEEP_LINKS) ? HOME : t;
 }

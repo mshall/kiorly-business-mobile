@@ -6,6 +6,7 @@ import type { Product } from "@/api/products";
 import { createOfflineQueue, hasConflict as hc, uid as u } from "@kiorly/offline";
 import type { OpStatus as OS, Precondition as P, QueuedOp as QO, Reader as R, Transport as T } from "@kiorly/offline";
 import { SEALED, open, seal } from "./vault";
+import { KUXF_OFFLINE, isKuxfOn } from "@/lib/kuxfFlags";
 
 export type OpStatus = OS;
 export type Precondition = P;
@@ -17,7 +18,9 @@ const q = createOfflineQueue<Product>({
   storage: { get: (k) => prefs.get(k), set: (k, v) => prefs.set(k, v), remove: (k) => prefs.remove(k) },
   vault: { encryptsAtRest: true, isSealed: (s) => s.startsWith(SEALED), seal, open },
   defaultClass: "D", // what every Biz queueable op is today; new call sites pass `kind` or `opClass` (stock count stays here until KUXF-05b rules on POLICY-02)
-  // TODO(kuxf.offline): add `isEnabled: () => flags.isOn("kuxf.offline")` once the flag is in a published contracts version this app pins.
+  // Kill switch `kuxf.offline` (contracts 2.15.0, default ON): OFF refuses NEW queued writes only (`mutate` then reports the network error as before); ops already stored still flush and
+  // clear, sign-out purge is unaffected, and no queueable call site is a revocation or withdrawal (see src/__tests__/kuxf-flags.test.ts).
+  isEnabled: () => isKuxfOn(KUXF_OFFLINE),
 });
 
 export const hasConflict = hc;

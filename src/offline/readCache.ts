@@ -4,6 +4,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { CACHE_PREFIX, MAX_CACHE_AGE_MS as MAX_AGE, cacheKey as ck, createReadCache } from "@kiorly/offline";
 import { SEALED, open, seal } from "./vault";
+import { KUXF_OFFLINE, isKuxfOn } from "@/lib/kuxfFlags";
 
 export const MAX_CACHE_AGE_MS = MAX_AGE;
 export const cacheKey = ck;
@@ -18,7 +19,7 @@ const cache = createReadCache({
   },
   vault: { encryptsAtRest: true, isSealed: (s) => s.startsWith(SEALED), seal, open },
   prefix: CACHE_PREFIX,
-  // TODO(kuxf.offline): add `isEnabled` once the flag is wired (see queue.ts).
+  isEnabled: () => isKuxfOn(KUXF_OFFLINE), // kill switch: OFF stores no new copy; reading, expiry and the sign-out wipe (`clear`) are never gated
 });
 
 /** Best effort: when it cannot be encrypted it is not stored at all. */

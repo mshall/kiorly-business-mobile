@@ -12,6 +12,7 @@ import type { Bootstrap, Session } from "@/api/types";
 import type { ApiError } from "@/api/errors";
 import { prefs, secureStore } from "@/lib/storage";
 import { signOutPlatform } from "@/workspace/platform";
+import { setKuxfFlagSnapshot } from "@/lib/kuxfFlags";
 import { clearOwner, setActiveOwners } from "@/offline/queue";
 import { clearReadCache } from "@/offline/readCache";
 
@@ -98,6 +99,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => { if (ready) setActiveOwners(Object.values(sessions).map((s) => s!.email)); }, [ready, sessions]);
+  // KUXF kill switches (`kuxf.*`, default ON) come from the flags the product bootstraps already carry.
+  useEffect(() => { setKuxfFlagSnapshot(Object.values(sessions).map((s) => s?.bootstrap?.flags)); }, [sessions]);
 
   useEffect(() => {
     configureClient({

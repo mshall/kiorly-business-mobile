@@ -6,6 +6,7 @@ import { shouldAccept } from "@kiorly/barcode/scan";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { fontFamily, MIN_TOUCH, radius, useTheme } from "@/theme";
 import { haptic } from "@/lib/haptics";
+import { isBarcodeOn } from "@/lib/kuxfFlags";
 import { Button, Row, T } from "./ui";
 import { Icon } from "./Icon";
 
@@ -29,7 +30,8 @@ export function ScannerSheet({ visible, onClose, onCode, title, hint }: { visibl
     const keep = await onCode(code);
     if (keep !== false) onClose();
   }, [onCode, onClose]);
-  const canCamera = !!perm?.granted;
+  // Kill switch `kuxf.barcode` (default ON): OFF removes camera scanning only; typing the code below keeps working and routing is unchanged.
+  const canCamera = !!perm?.granted && isBarcodeOn();
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose} statusBarTranslucent>
       <View style={{ flex: 1, backgroundColor: "#2A2A2A", paddingTop: insets.top }} testID="scanner">
@@ -43,7 +45,7 @@ export function ScannerSheet({ visible, onClose, onCode, title, hint }: { visibl
           ) : (
             <View style={{ padding: 24, alignItems: "center", gap: 12 }}>
               <Icon name="scan" size={56} color="#7DD3FC" />
-              <T color="#fff" style={{ textAlign: "center" }}>{Platform.OS === "web" && !perm ? t("scan.unsupported") : t("scan.permission")}</T>
+              <T color="#fff" style={{ textAlign: "center" }}>{(Platform.OS === "web" && !perm) || !isBarcodeOn() ? t("scan.unsupported") : t("scan.permission")}</T>
               {perm && !perm.granted ? <Button title={t("scan.grant")} onPress={() => void requestPerm()} /> : null}
             </View>
           )}
