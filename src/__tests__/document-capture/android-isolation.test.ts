@@ -17,21 +17,31 @@ function walk(dir: string, accept: (f: string) => boolean, out: string[] = []): 
   return out;
 }
 const read = (p: string) => fs.readFileSync(p, "utf8");
+/** An import, require or dynamic import of the adapter source. A path inside a fixture string or a comment is not a reference. */
+const IMPORTS_ADAPTER = /(?:from\s*|require\(\s*|import\(\s*|import\s+)["'][^"']*(?:document-capture\/adapters\/android|document-capture-android\/src|\.\.?\/adapters\/android|@kiorly\/document-capture-android)/;
 const rel = (p: string) => path.relative(ROOT, p);
 
 describe("build isolation: the Google adapter exists only in Google (play-gms) builds", () => {
   it("nothing outside the adapter folder, its plugin and its own tests references the adapter source", () => {
     const own = (f: string) => f.startsWith(ADAPTER + path.sep) || f.startsWith(path.join(ROOT, "plugins/document-capture-android") + path.sep) || path.basename(f).startsWith("android-");
     const offenders = walk(ROOT, (f) => /\.(ts|tsx|js|jsx|mjs|cjs|json)$/.test(f) && !own(f))
-      .filter((f) => /adapters[\\/]android|document-capture-android\/src|@kiorly\/document-capture-android/.test(read(f)))
+      .filter((f) => IMPORTS_ADAPTER.test(read(f)))
       .map(rel);
     expect(offenders).toEqual([]);
+  });
+
+  it("the import detector catches the usual ways of pulling the adapter in, and ignores fixture strings", () => {
+    for (const bad of [
+      'import { x } from "../../packages/document-capture/adapters/android/src";', 'const a = require("./packages/document-capture/adapters/android");',
+      'await import("../adapters/android/src/entry")', 'import "@kiorly/document-capture-android";',
+    ]) expect(IMPORTS_ADAPTER.test(bad)).toBe(true);
+    expect(IMPORTS_ADAPTER.test('put("packages/document-capture/src/adapters/android.ts", `x`)')).toBe(false);
   });
 
   it("core and the other adapters never import the Google adapter", () => {
     const core = walk(path.join(ROOT, "packages/document-capture"), (f) => /\.(ts|tsx|js)$/.test(f) && !f.startsWith(ADAPTER + path.sep));
     expect(core.length).toBeGreaterThan(5);
-    for (const f of core) expect(read(f)).not.toMatch(/adapters\/android|android-mlkit.*require\(|from ["'][^"']*adapters\/android/);
+    for (const f of core) expect(`${rel(f)}:${IMPORTS_ADAPTER.test(read(f))}`).toBe(`${rel(f)}:false`);
   });
 
   it("the Gradle file links Google code only inside the `if (gms)` block and only for the exact play-gms flavour", () => {
