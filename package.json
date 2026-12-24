@@ -24,7 +24,9 @@
     "gen:env-icons": "node -e \"require('@kiorly/mobile-foundation/env-icons')(require('sharp'), 'assets')\"",
     "gen:guides": "node tools/guides/bundle.mjs",
     "build:document-capture": "node packages/document-capture/scripts/build.mjs",
-    "pack:document-capture": "node packages/document-capture/scripts/pack-vendor.mjs"
+    "pack:document-capture": "node packages/document-capture/scripts/pack-vendor.mjs",
+    "build:network-adaptation": "node packages/network-adaptation/scripts/build.mjs",
+    "pack:network-adaptation": "node packages/network-adaptation/scripts/pack-vendor.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/ibm-plex-sans-arabic": "^0.4.2",
