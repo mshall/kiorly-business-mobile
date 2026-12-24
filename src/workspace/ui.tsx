@@ -8,7 +8,7 @@ import { Button, Screen } from "@/components/ui";
 import { EmptyState, ErrorState, LoadingState, UnavailableState } from "@/components/states";
 import { useTheme } from "@/theme";
 import { usePlatformConnection } from "./hooks";
-import { PLATFORM_API } from "./platform";
+import { WORKSPACE_API_CONFIGURED } from "./platform";
 import { humanise } from "./format";
 
 /** `t` for an API enum: the translation when it exists, else a readable form of the code (never a raw key). */
@@ -22,7 +22,7 @@ export function PlatformState({ q }: { q: Pick<UseQueryResult<unknown, ApiError>
   const { t } = useTranslation();
   const router = useRouter();
   const { ready, connected } = usePlatformConnection();
-  if (!PLATFORM_API) return <EmptyState icon="shield" title={t("ws.connectTitle")} hint={t("ws.platformUnavailable")} />;
+  if (!WORKSPACE_API_CONFIGURED) return <EmptyState icon="shield" title={t("ws.connectTitle")} hint={t("ws.platformUnavailable")} />;
   if (!ready) return <LoadingState />;
   if (!connected) return <EmptyState icon="shield" title={t("ws.connectTitle")} hint={t("ws.connectBody")} action={<Button title={t("ws.connect")} onPress={() => router.push("/sign-in" as never)} testID="platform-connect" />} />;
   const e = q.error;

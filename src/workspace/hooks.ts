@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient, type UseQueryResult } from "@tan
 import { ApiError } from "@/api/errors";
 import { useSessions } from "@/auth/SessionProvider";
 import { prefs } from "@/lib/storage";
-import { lendProductToken, loadPlatformGrant, platform, platformState, platformVersion, subscribePlatform } from "./platform";
+import { PLATFORM_API, lendProductToken, loadPlatformGrant, platform, platformState, platformVersion, subscribePlatform } from "./platform";
 import { buildWorkspaces, type AgencyRow, type OrgList, type RoleRow, type Workspace } from "./workspaces";
 
 const ACTIVE_KEY = "kw-active-workspace";
@@ -53,7 +53,8 @@ export function useWorkspaces() {
   const qc = useQueryClient();
   const roles = usePlatformRead<{ roles: RoleRow[] }>("/professional/me/roles");
   const orgs = usePlatformRead<OrgList>("/professional/organizations");
-  const agencies = usePlatformRead<AgencyRow[]>("/medical-travel/agencies");
+  // Marketplace-owned and optional: with no Marketplace origin it is not asked at all and never blocks workspace discovery.
+  const agencies = usePlatformRead<AgencyRow[]>("/medical-travel/agencies", !!PLATFORM_API);
   const list = useMemo(() => buildWorkspaces({ products, sessions, roles: roles.data?.roles, orgs: orgs.data, agencies: agencies.data }), [products, sessions, roles.data, orgs.data, agencies.data]);
   const id = useActiveId();
   const active: Workspace | null = list.find((w) => w.id === id) ?? list[0] ?? null;
