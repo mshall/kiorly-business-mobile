@@ -1,0 +1,24 @@
+{
+  "name": "@kiorly/secure-sharing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kiorly secure sharing client core (KUXF CAP-09): share model with bounded expiry, strict PHI-free preview contract, link shape only through the deep-links builder port, recipient verification flow, one-time code handling and four-language messages. Pure TypeScript, zero runtime dependencies.",
+  "main": "dist/cjs/index.js",
+  "types": "dist/types/index.d.ts",
+  "module": "dist/esm/index.js",
+  "files": ["dist", "README.md", "CHANGELOG.md"],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/cjs/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:vendor": "node scripts/pack-vendor.mjs"
+  }
+}

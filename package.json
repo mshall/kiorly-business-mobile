@@ -38,7 +38,9 @@
     "build:biometrics": "node packages/biometrics/scripts/build.mjs",
     "pack:biometrics": "node packages/biometrics/scripts/pack-vendor.mjs",
     "build:signature": "node packages/signature/scripts/build.mjs",
-    "pack:signature": "node packages/signature/scripts/pack-vendor.mjs"
+    "pack:signature": "node packages/signature/scripts/pack-vendor.mjs",
+    "build:secure-sharing": "node packages/secure-sharing/scripts/build.mjs",
+    "pack:secure-sharing": "node packages/secure-sharing/scripts/pack-vendor.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/ibm-plex-sans-arabic": "^0.4.2",
