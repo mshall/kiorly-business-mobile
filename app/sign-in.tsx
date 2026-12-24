@@ -17,7 +17,7 @@ import { PASSPORT_ENABLED, PassportError, discover, passportFailureKind } from "
 import { initialSignInEntry, initialSignInMethod, loadSignInEntry, loadSignInMethod, rememberSignInEntry, rememberSignInMethod, type SignInMethod } from "@/auth/signInMethod";
 import { ApiError } from "@/api/errors";
 import { haptic } from "@/lib/haptics";
-import { PLATFORM_API, signInPlatform } from "@/workspace/platform";
+import { WORKSPACE_API_CONFIGURED, signInPlatform } from "@/workspace/platform";
 
 
 export default function SignIn() {
@@ -154,13 +154,13 @@ export default function SignIn() {
           )}
         </View>
 
-        {PASSPORT_ENABLED && PLATFORM_API ? (
+        {PASSPORT_ENABLED && WORKSPACE_API_CONFIGURED ? (
           <View style={{ marginHorizontal: space[4], gap: space[2] }}>
             <Button variant="secondary" icon="navigation" title={t("ws.signInPlatform")} onPress={() => void submitPlatform()} loading={busyPlatform} testID="signin-platform" />
             <T variant="caption" muted style={{ textAlign: "center" }}>{t("ws.signInPlatformHint")}</T>
           </View>
         ) : null}
-        {PASSPORT_ENABLED && !PLATFORM_API ? <T variant="caption" muted style={{ textAlign: "center", marginHorizontal: space[4] }} testID="platform-unavailable">{t("ws.platformUnavailable")}</T> : null}
+        {PASSPORT_ENABLED && !WORKSPACE_API_CONFIGURED ? <T variant="caption" muted style={{ textAlign: "center", marginHorizontal: space[4] }} testID="platform-unavailable">{t("ws.platformUnavailable")}</T> : null}
 
         <View style={{ height: insets.bottom + space[5] }} />
       </ScrollView>

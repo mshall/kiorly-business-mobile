@@ -21,3 +21,7 @@ Labels: FIXTURE_TESTED = Jest with a faked API, plus a web build against a mock 
 | Staff and workforce management | not built | none for mobile | roster and shift API |
 
 Platform reads are never written to disk, and switching workspace drops them.
+
+## Provider origin (AH-C2.b S8)
+
+`EXPO_PUBLIC_PROVIDER_API` is optional. When set, Business paths (`/professional/*`) go to Provider Services; Marketplace-only paths (`/medical-travel`, `/revenue-assurance`, `/surgical`) still use `EXPO_PUBLIC_PLATFORM_API` and are never sent to the provider origin. With only the provider origin set, workspace discovery lists roles and organisations and does not request agencies. No env profile sets it yet: adding it to `config/` and `eas.json` is a separate step after the provider API has a Business service id (BUILT, FIXTURE_TESTED, not DEPLOYED).
