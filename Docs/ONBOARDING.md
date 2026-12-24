@@ -2,7 +2,7 @@
 
 **Where:** Me tab → "Onboarding and credentials" (`/onboarding`).
 
-**Flag:** ON by default since 26 Dec 2026. Kill switches: the build variable `EXPO_PUBLIC_KIORLY_ONBOARDING=off` (or `false`, `0`), or a product bootstrap carrying `kiorex.staff_onboarding: false`; an explicit `false` always wins. That key is proposed: it isn't in the contracts catalogue yet. The entry shows only when `EXPO_PUBLIC_PROVIDER_API` is configured (no build profile sets it yet), and the server keeps its own applicant-portal flag, ownership checks and document scan, so ON here opens nothing by itself.
+**Flag:** ON by default since 26 Dec 2026. Kill switches: the build variable `EXPO_PUBLIC_KIORLY_ONBOARDING=off` (or `false`, `0`), or a product bootstrap carrying `kiorly.staff_onboarding: false`; an explicit `false` always wins. That key is proposed: it isn't in the contracts catalogue yet. The entry shows only when `EXPO_PUBLIC_PROVIDER_API` is configured (no build profile sets it yet), and the server keeps its own applicant-portal flag, ownership checks and document scan, so ON here opens nothing by itself.
 
 **What the professional sees:**
 - **Application:** status, verified steps, and steps that need them. Every status comes from the server; a step becomes verified only when a person verifies it.
