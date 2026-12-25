@@ -8,7 +8,7 @@ describe("CAP-22 catalogue, flag helper and Unsupported union", () => {
   it("closed 10 types in exact discovery order; flag default ON unless strict false; 5 unsupported reasons", () => {
     expect(HEALTH_TYPES).toEqual(["steps", "heart_rate", "resting_heart_rate", "blood_pressure", "blood_glucose", "oxygen_saturation", "body_temperature", "weight", "height", "sleep_session"]);
     expect(HEALTH_DATA_FLAG_KEY).toBe("kuxf.health_data");
-    expect(HEALTH_VERSION).toBe("0.1.0");
+    expect(HEALTH_VERSION).toBe("0.2.0");
     expect(isHealthDataEnabled(undefined)).toBe(true);
     expect(isHealthDataEnabled(null)).toBe(true);
     expect(isHealthDataEnabled(true)).toBe(true);

@@ -20,6 +20,9 @@ export const HEALTH_MESSAGES = {
     "status.limited": "Partial history available",
     "status.consumer_wellness": "Wellness data, not a clinical measurement",
     "status.cached_offline": "Showing cached wellness samples",
+    "freshness.fresh": "Recent sample",
+    "freshness.stale": "Older sample, not current",
+    "freshness.never": "No sample timestamp yet",
   },
   ar: {
     "purpose.clinic_review": "{item} لمراجعتها مع العيادة",
@@ -39,6 +42,9 @@ export const HEALTH_MESSAGES = {
     "status.limited": "سجل جزئي متاح",
     "status.consumer_wellness": "بيانات عافية وليست قياسا سريريا",
     "status.cached_offline": "عرض عينات العافية المخزنة مؤقتا",
+    "freshness.fresh": "عينة حديثة",
+    "freshness.stale": "عينة قديمة وليست حالية",
+    "freshness.never": "لا توجد عينة بوقت مسجل بعد",
   },
   fr: {
     "purpose.clinic_review": "{item} pour les examiner avec la clinique",
@@ -58,6 +64,9 @@ export const HEALTH_MESSAGES = {
     "status.limited": "Historique partiel disponible",
     "status.consumer_wellness": "Données de bien-être, pas une mesure clinique",
     "status.cached_offline": "Affichage des données de bien-être en cache",
+    "freshness.fresh": "Échantillon récent",
+    "freshness.stale": "Échantillon ancien, non actuel",
+    "freshness.never": "Pas encore d'horodatage d'échantillon",
   },
   es: {
     "purpose.clinic_review": "{item} para revisarlos con la clínica",
@@ -77,6 +86,9 @@ export const HEALTH_MESSAGES = {
     "status.limited": "Historial parcial disponible",
     "status.consumer_wellness": "Dato de bienestar, no una medición clínica",
     "status.cached_offline": "Mostrando datos de bienestar en caché",
+    "freshness.fresh": "Muestra reciente",
+    "freshness.stale": "Muestra antigua, no actual",
+    "freshness.never": "Sin hora de muestra todavía",
   },
 } as const;
 

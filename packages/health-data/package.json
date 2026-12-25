@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/health-data",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "KUXF CAP-22 health platform data pure consent and sample client (first slice): closed 10-type catalogue, minimum-necessary consent planner with ar/en/fr/es MACHINE_DRAFT purpose text, injected native HealthPort contract, canonical-unit validation and consumer_wellness assurance labels, class-A cache purge on kill switch and disconnect. Pure TypeScript, zero runtime dependencies, no native module.",
   "main": "dist/cjs/index.js",
