@@ -24,7 +24,7 @@ describe("contrastRatio", () => {
   });
   it("is symmetric for opaque colours", () => { expect(contrastRatio("#123456", "#fedcba")).toBeCloseTo(contrastRatio("#fedcba", "#123456")!, 10); });
   it("ORACLE: equals the staff app helper (src/theme/a11y.ts) on opaque colours", () => {
-    const set = ["#000", "#fff", "#362fa2", "#0b6e4f", "#d64545", "#767676", "#eef", "#123", "#ffd166", "#1b1b1b"];
+    const set = ["#000", "#fff", "#3730a3", "#0b6e4f", "#d64545", "#767676", "#eef", "#123", "#ffd166", "#1b1b1b"];
     for (const a of set) for (const b of set) expect(contrastRatio(a, b)).toBeCloseTo(bizContrast(a, b), 10);
   });
   it("composites a translucent foreground over the background", () => {
