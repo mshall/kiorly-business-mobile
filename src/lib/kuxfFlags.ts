@@ -8,8 +8,10 @@ import { isBarcodeEnabled } from "@kiorly/barcode/flag";
 export const KUXF_DEEP_LINKS = "kuxf.deep_links" as const;
 export const KUXF_BARCODE = "kuxf.barcode" as const;
 export const KUXF_OFFLINE = "kuxf.offline" as const;
-export type KuxfKey = typeof KUXF_DEEP_LINKS | typeof KUXF_BARCODE | typeof KUXF_OFFLINE;
-const KEYS: readonly KuxfKey[] = [KUXF_DEEP_LINKS, KUXF_BARCODE, KUXF_OFFLINE];
+export const KUXF_WALLET = "kuxf.wallet" as const;
+export const KUXF_NFC = "kuxf.nfc" as const;
+export type KuxfKey = typeof KUXF_DEEP_LINKS | typeof KUXF_BARCODE | typeof KUXF_OFFLINE | typeof KUXF_WALLET | typeof KUXF_NFC;
+const KEYS: readonly KuxfKey[] = [KUXF_DEEP_LINKS, KUXF_BARCODE, KUXF_OFFLINE, KUXF_WALLET, KUXF_NFC];
 
 let off: ReadonlySet<string> = new Set();
 

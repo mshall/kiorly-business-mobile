@@ -6,7 +6,7 @@ import { ApiError } from "@/api/errors";
 import i18n from "@/i18n";
 import { ThemeProvider } from "@/theme";
 import { resolveStaffLink, HOME } from "@/lib/deepLink";
-import { KUXF_BARCODE, KUXF_DEEP_LINKS, KUXF_OFFLINE, isBarcodeOn, isKuxfOn, resetKuxfFlagsForTests, setKuxfFlagSnapshot } from "@/lib/kuxfFlags";
+import { KUXF_BARCODE, KUXF_DEEP_LINKS, KUXF_NFC, KUXF_OFFLINE, KUXF_WALLET, isBarcodeOn, isKuxfOn, resetKuxfFlagsForTests, setKuxfFlagSnapshot } from "@/lib/kuxfFlags";
 import * as q from "@/offline/queue";
 import { cacheKey, clearReadCache, readCache, writeCache } from "@/offline/readCache";
 import { __forgetKeyForTests } from "@/offline/vault";
@@ -102,5 +102,25 @@ describe("kuxf.barcode", () => {
     expect(screen.queryByTestId("camera-view")).toBeNull();
     expect(screen.getByTestId("scanner-manual")).toBeTruthy();
     expect(screen.getByText(i18n.t("scan.unsupported"))).toBeTruthy();
+  });
+});
+
+describe("kuxf.wallet and kuxf.nfc flags (WN-10, default ON, explicit false OFF)", () => {
+  it("default ON with absent or undefined and independent OFF per key", () => {
+    expect(isKuxfOn(KUXF_WALLET)).toBe(true);
+    expect(isKuxfOn(KUXF_NFC)).toBe(true);
+    setKuxfFlagSnapshot([{ "kuxf.wallet": true, "kuxf.nfc": undefined }]);
+    expect(isKuxfOn(KUXF_WALLET)).toBe(true);
+    expect(isKuxfOn(KUXF_NFC)).toBe(true);
+    setKuxfFlagSnapshot([{ "kuxf.wallet": false }, { "kuxf.nfc": true }]);
+    expect(isKuxfOn(KUXF_WALLET)).toBe(false);
+    expect(isKuxfOn(KUXF_NFC)).toBe(true);
+    expect(isBarcodeOn()).toBe(true);
+    setKuxfFlagSnapshot([{ "kuxf.nfc": false }]);
+    expect(isKuxfOn(KUXF_WALLET)).toBe(true);
+    expect(isKuxfOn(KUXF_NFC)).toBe(false);
+    setKuxfFlagSnapshot([{}]);
+    expect(isKuxfOn(KUXF_WALLET)).toBe(true);
+    expect(isKuxfOn(KUXF_NFC)).toBe(true);
   });
 });
