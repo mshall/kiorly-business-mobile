@@ -32,7 +32,7 @@ describe("WN-05 iOS wallet ports contract over PassKit-like bridge", () => {
   it("compile-time compatible with wallet WalletPorts; exports version 0.1.0", () => {
     const p: WalletPorts = createWalletIosPorts(null);
     expect(p.platform()).toBe("ios");
-    expect(NATIVE_ADAPTERS_VERSION).toBe("0.1.0");
+    expect(NATIVE_ADAPTERS_VERSION).toBe("0.2.0");
   });
 
   it("null or malformed bridge: probe unsupported NO_NATIVE_PORT, addPass unsupported with in_app_code, never added, UI never says added", async () => {

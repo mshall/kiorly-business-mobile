@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/native-adapters",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "KUXF native adapter bridge ports (WN-05): wallet iOS and Android adapters implementing injected wallet and device-capability probe ports over injected native module bridges. Pure TypeScript, zero runtime dependencies; never reports success unless the native operation ran and confirmed.",
   "main": "dist/cjs/index.js",
@@ -30,6 +30,18 @@
       "import": "./dist/esm/wallet-android.js",
       "require": "./dist/cjs/wallet-android.js",
       "default": "./dist/cjs/wallet-android.js"
+    },
+    "./nfc-ios": {
+      "types": "./dist/types/nfc-ios.d.ts",
+      "import": "./dist/esm/nfc-ios.js",
+      "require": "./dist/cjs/nfc-ios.js",
+      "default": "./dist/cjs/nfc-ios.js"
+    },
+    "./nfc-android": {
+      "types": "./dist/types/nfc-android.d.ts",
+      "import": "./dist/esm/nfc-android.js",
+      "require": "./dist/cjs/nfc-android.js",
+      "default": "./dist/cjs/nfc-android.js"
     },
     "./package.json": "./package.json"
   },
