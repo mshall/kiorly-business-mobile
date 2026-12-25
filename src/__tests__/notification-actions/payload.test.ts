@@ -148,7 +148,7 @@ describe("links built ONLY through deep-links build()", () => {
 describe("flag constants", () => {
   it("kill switch key is kuxf.notification_actions and default ON unless strict false", () => {
     expect(NOTIFICATION_ACTIONS_FLAG_KEY).toBe("kuxf.notification_actions");
-    expect(NOTIFICATION_ACTIONS_VERSION).toBe("0.1.0");
+    expect(NOTIFICATION_ACTIONS_VERSION).toBe("0.2.0");
     expect(isNotificationActionsEnabled(undefined)).toBe(true);
     expect(isNotificationActionsEnabled(false)).toBe(false);
   });

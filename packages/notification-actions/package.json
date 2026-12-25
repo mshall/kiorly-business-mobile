@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/notification-actions",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "KUXF notification actions core (CAP-18): closed category model, quiet lock-screen payloads with static strings and opaque references, links built only through injected deep-links build(), tap routing via deep-links resolve(), opaque action ids and replay-safe class B acknowledgements by key. Pure TypeScript, zero runtime dependencies.",
   "main": "dist/cjs/index.js",
