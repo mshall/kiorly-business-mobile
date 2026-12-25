@@ -1,0 +1,113 @@
+export const QUEUE_LOCALES = ["ar", "en", "fr", "es"] as const;
+export type QueueLocale = (typeof QUEUE_LOCALES)[number];
+
+export const QUEUE_MESSAGES = {
+  en: {
+    "queue.state.waiting": "Waiting",
+    "queue.state.called": "Called",
+    "queue.state.in_progress": "In service",
+    "queue.state.done": "Completed",
+    "queue.state.no_show": "Missed turn",
+    "queue.state.cancelled": "Cancelled",
+    "queue.about_minutes": "about {n} min",
+    "queue.ahead": "{n} people ahead",
+    "queue.live": "Live queue position",
+    "queue.stale": "Last known position (updating)",
+    "queue.offline": "Offline: showing last known position",
+    "queue.reconnecting": "Reconnecting to queue updates",
+    "queue.not_in_queue": "Your ticket is not in the active queue",
+    "queue.front_desk": "Please check the front desk screen for your turn",
+    "queue.unsupported.platform": "Live queue surface is not available on this device",
+    "queue.unsupported.no_native_port": "Live queue surface is not available in this build",
+    "queue.unsupported.kill_switch": "Live queue updates are paused by the clinic",
+    "queue.unsupported.transport_unavailable": "No live queue update channel is available",
+    "queue.surface_ok": "Live queue surface updated",
+    "queue.surface_refused": "Live queue surface update was not applied",
+    "queue.surface_failed": "Live queue surface could not be updated",
+  },
+  ar: {
+    "queue.state.waiting": "قيد الانتظار",
+    "queue.state.called": "تم النداء",
+    "queue.state.in_progress": "قيد الخدمة",
+    "queue.state.done": "مكتمل",
+    "queue.state.no_show": "فات الدور",
+    "queue.state.cancelled": "ملغي",
+    "queue.about_minutes": "حوالي {n} دقيقة",
+    "queue.ahead": "{n} أشخاص قبلك",
+    "queue.live": "الترتيب المباشر في الطابور",
+    "queue.stale": "آخر ترتيب معروف (جار التحديث)",
+    "queue.offline": "غير متصل: يتم عرض آخر ترتيب معروف",
+    "queue.reconnecting": "جار إعادة الاتصال بتحديثات الطابور",
+    "queue.not_in_queue": "تذكرتك ليست في قائمة الانتظار الحالية",
+    "queue.front_desk": "يرجى مراجعة شاشة الاستقبال لمعرفة دورك",
+    "queue.unsupported.platform": "واجهة الطابور المباشرة غير متاحة على هذا الجهاز",
+    "queue.unsupported.no_native_port": "واجهة الطابور المباشرة غير متاحة في هذا الإصدار",
+    "queue.unsupported.kill_switch": "تحديثات الطابور المباشرة متوقفة مؤقتا من العيادة",
+    "queue.unsupported.transport_unavailable": "لا توجد قناة متاحة لتحديثات الطابور المباشرة",
+    "queue.surface_ok": "تم تحديث واجهة الطابور المباشرة",
+    "queue.surface_refused": "لم يتم تطبيق تحديث واجهة الطابور المباشرة",
+    "queue.surface_failed": "تعذر تحديث واجهة الطابور المباشرة",
+  },
+  fr: {
+    "queue.state.waiting": "En attente",
+    "queue.state.called": "Appelé",
+    "queue.state.in_progress": "En cours",
+    "queue.state.done": "Terminé",
+    "queue.state.no_show": "Tour manqué",
+    "queue.state.cancelled": "Annulé",
+    "queue.about_minutes": "environ {n} min",
+    "queue.ahead": "{n} personnes devant vous",
+    "queue.live": "Position en file en direct",
+    "queue.stale": "Dernière position connue (mise à jour)",
+    "queue.offline": "Hors ligne : dernière position connue affichée",
+    "queue.reconnecting": "Reconnexion aux mises à jour de la file",
+    "queue.not_in_queue": "Votre ticket n'est pas dans la file active",
+    "queue.front_desk": "Veuillez consulter l'écran de l'accueil pour votre tour",
+    "queue.unsupported.platform": "Surface de file en direct non disponible sur cet appareil",
+    "queue.unsupported.no_native_port": "Surface de file en direct non disponible dans cette version",
+    "queue.unsupported.kill_switch": "Mises à jour de la file suspendues par la clinique",
+    "queue.unsupported.transport_unavailable": "Aucun canal de mise à jour de file disponible",
+    "queue.surface_ok": "Surface de file mise à jour",
+    "queue.surface_refused": "Mise à jour de la surface de file refusée",
+    "queue.surface_failed": "Impossible de mettre à jour la surface de file",
+  },
+  es: {
+    "queue.state.waiting": "En espera",
+    "queue.state.called": "Llamado",
+    "queue.state.in_progress": "En atención",
+    "queue.state.done": "Completado",
+    "queue.state.no_show": "Turno perdido",
+    "queue.state.cancelled": "Cancelado",
+    "queue.about_minutes": "aprox. {n} min",
+    "queue.ahead": "{n} personas delante",
+    "queue.live": "Posición en la cola en vivo",
+    "queue.stale": "Última posición conocida (actualizando)",
+    "queue.offline": "Sin conexión: mostrando la última posición conocida",
+    "queue.reconnecting": "Reconectando con las actualizaciones de la cola",
+    "queue.not_in_queue": "Su ticket no está en la cola activa",
+    "queue.front_desk": "Consulte la pantalla de recepción para su turno",
+    "queue.unsupported.platform": "Superficie de cola en vivo no disponible en este dispositivo",
+    "queue.unsupported.no_native_port": "Superficie de cola en vivo no disponible en esta compilación",
+    "queue.unsupported.kill_switch": "Actualizaciones de la cola pausadas por la clínica",
+    "queue.unsupported.transport_unavailable": "No hay canal disponible de actualizaciones de cola",
+    "queue.surface_ok": "Superficie de cola actualizada",
+    "queue.surface_refused": "Actualización de la superficie de cola no aplicada",
+    "queue.surface_failed": "No se pudo actualizar la superficie de cola",
+  },
+} as const;
+
+export type QueueMessageKey = keyof (typeof QUEUE_MESSAGES)["en"];
+
+export const QUEUE_MESSAGE_KEYS = Object.freeze(Object.keys(QUEUE_MESSAGES.en)) as readonly QueueMessageKey[];
+
+export const QUEUE_STRING_REVIEW_STATUS = Object.freeze({
+  ar: "DRAFT",
+  en: "DRAFT",
+  fr: "MACHINE_DRAFT",
+  es: "MACHINE_DRAFT",
+});
+
+export function queueMessage(locale: QueueLocale | string, key: QueueMessageKey): string {
+  const table: Record<string, string> | undefined = (QUEUE_MESSAGES as Record<string, Record<string, string>>)[locale];
+  return table?.[key] ?? QUEUE_MESSAGES.en[key];
+}
