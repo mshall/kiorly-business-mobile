@@ -1,4 +1,4 @@
-# `@kiorly/wallet` 0.2.0
+# `@kiorly/wallet` 0.2.1 (supersedes 0.2.0; see CHANGELOG 0.2.1 revoke rule)
 
 Pure TypeScript client helpers for KUXF wallet passes (CAP-17, unit WN-04). Zero runtime dependencies, no native module import, no signing, no keys or certificates. Server-side issuance and signing live in the platform issuance module; native wallet SDK calls live in separate native adapter packages.
 
@@ -15,3 +15,6 @@ Pure TypeScript client helpers for KUXF wallet passes (CAP-17, unit WN-04). Zero
 
 ## Support and evidence boundary
 All templates and matrix cells here are **FIXTURE_TESTED** pure logic only. No physical wallet, native adapter, issuer account or signing key is configured. Device and provider behaviour on iOS, Android and Huawei remains **UNVERIFIED** until human physical-device matrix rows exist. `private: true` — consumed by vendoring `vendor/kiorly-wallet-0.2.0.tgz` and checking its `.sha256`.
+
+## 0.2.1 correction
+When `kuxf.wallet` is OFF, revocation request building (`buildRevokeRequest`) still succeeds for valid input so consent withdrawal or staff revocation is never blocked. Issuance (`addPass`) and updates (`buildUpdateRequest`) stay blocked with `in_app_code` fallback. Packaged as `vendor/kiorly-wallet-0.2.1.tgz` (0.1.0 and 0.2.0 tarballs remain in `vendor/`).

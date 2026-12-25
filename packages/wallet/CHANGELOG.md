@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (revoke never blocked by kill switch)
+
+- `buildRevokeRequest` now builds a valid revoke request even when `isEnabled` is `false`: kill switches (`kuxf.wallet` and per-provider flags) stop issuance and updates only and must never block revocation. `buildUpdateRequest` and `addPass` remain blocked on kill switch OFF with `in_app_code` fallback. Additive patch over 0.2.0 (same exports).
+
 ## 0.2.0 (WN-04)
 
 - Added six templates alongside the existing `appointment`, `queue_ticket`, `membership`: `patient_identity_ref`, `passport_ref` (`kq2_` opaque ref), `loyalty`, `provider_identification`, `facility_access` (7 day cap), `event_service` (90 day cap; `startsAt` required like `appointment`); `queue_ticket` keeps 1 day cap and `appointment` 90 day cap. Closed payload keys unchanged (`kind`, `opaqueRef`, `startsAt`, `expiresAt`); unknown fields refused.

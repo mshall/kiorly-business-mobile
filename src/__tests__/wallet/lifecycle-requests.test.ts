@@ -17,7 +17,7 @@ describe("WN-04 revoke and update pure request builders", () => {
     if (r.ok) expect(JSON.stringify(r.request.path)).not.toContain(REF);
   });
 
-  it("revoke builder refuses unknown fields, bad refs, bad reasons and kill-switch OFF with codes only and in_app_code fallback", () => {
+  it("revoke builder refuses unknown fields, bad refs and bad reasons with codes only, but NEVER blocks revoke when kill switch is OFF", () => {
     const base = { passRef: REF, reasonCode: "CONSENT_WITHDRAWN", requestId: "req_0123456789abcdef" };
     for (const bad of [
       { ...base, actorName: "Jane Doe" },
@@ -29,7 +29,9 @@ describe("WN-04 revoke and update pure request builders", () => {
       expect(r).toEqual({ ok: false, code: "INVALID", fallback: "in_app_code" });
       expect(JSON.stringify(r)).not.toContain("Jane Doe");
     }
-    expect(buildRevokeRequest(base, { isEnabled: false })).toEqual({ ok: false, code: "UNSUPPORTED", fallback: "in_app_code" });
+    const offRevoke = buildRevokeRequest(base, { isEnabled: false });
+    expect(offRevoke.ok).toBe(true);
+    if (offRevoke.ok) expect(offRevoke.request.body).toEqual({ passRef: REF, reasonCode: "CONSENT_WITHDRAWN", requestId: "req_0123456789abcdef" });
     expect(buildRevokeRequest(base, { basePath: "https://evil.example/x" })).toEqual({ ok: false, code: "INVALID", fallback: "in_app_code" });
   });
 
