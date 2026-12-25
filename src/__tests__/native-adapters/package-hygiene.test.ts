@@ -32,7 +32,7 @@ describe("native-adapters package hygiene", () => {
     expect(pkg.private).toBe(true);
     expect(pkg.dependencies).toBeUndefined();
     expect(pkg.peerDependencies).toBeUndefined();
-    expect(Object.keys(pkg.exports)).toEqual([".", "./wallet-ios", "./wallet-android", "./nfc-ios", "./nfc-android", "./package.json"]);
+    expect(Object.keys(pkg.exports)).toEqual([".", "./wallet-ios", "./wallet-android", "./nfc-ios", "./nfc-android", "./wallet-huawei", "./nfc-huawei", "./package.json"]);
     expect(pkg.scripts.build).toBe("node scripts/build.mjs");
     expect(pkg.scripts["pack:vendor"]).toBe("node scripts/pack-vendor.mjs");
     expect(existsSync(join(root, "README.md")) && existsSync(join(root, "CHANGELOG.md"))).toBe(true);

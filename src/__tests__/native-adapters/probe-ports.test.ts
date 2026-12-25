@@ -18,7 +18,7 @@ describe("WN-05 device-capabilities wallet probe ports", () => {
     expect((await probeCapability("wallet_apple", throws)).available).toBe(false);
   });
 
-  it("wallet_google works for android; huawei and unknown platforms never report available in WN-05", async () => {
+  it("wallet_google works for android; huawei explicit UNSUPPORTED path never reports available", async () => {
     const g = createWalletCapabilityProbePorts("android", { canAddPasses: async () => true, containsPass: async () => false, savePassToWallet: async () => "added" });
     expect(await probeCapability("wallet_google", g)).toMatchObject({ status: "available" });
     expect((await probeCapability("wallet_google", createWalletCapabilityProbePorts("android", null))).available).toBe(false);

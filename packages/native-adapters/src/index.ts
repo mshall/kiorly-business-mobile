@@ -12,3 +12,7 @@ export type { NfcAndroidNativeBridge } from "./nfc-android";
 export { createNfcCapabilityProbePorts } from "./nfc-probe";
 export type { NfcProbePortsShape } from "./nfc-probe";
 export type { NfcPortsShape, NfcStateName, NfcPlatformShape } from "./nfc-shared";
+export { createWalletHuaweiPorts, HUAWEI_WALLET_ADAPTER_STATUS } from "./wallet-huawei";
+export { createNfcHuaweiPorts, HUAWEI_NFC_ADAPTER_STATUS } from "./nfc-huawei";
+export { HUAWEI_SUPPORT_RESEARCH, HUAWEI_RESEARCH_DATE } from "./huawei-research";
+export type { HuaweiResearchSource } from "./huawei-research";

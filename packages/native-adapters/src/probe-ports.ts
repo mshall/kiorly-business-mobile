@@ -7,5 +7,6 @@ export function createWalletCapabilityProbePorts(platform: string, bridge?: unkn
   const fn = ok ? () => bridge.canAddPasses() : undefined;
   if (platform === "ios") return makeProbePorts("wallet_apple", fn);
   if (platform === "android") return makeProbePorts("wallet_google", fn);
+  if (platform === "huawei") return makeProbePorts("wallet_huawei");
   return makeProbePorts(null);
 }
