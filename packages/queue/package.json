@@ -1,0 +1,34 @@
+{
+  "name": "@kiorly/queue",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KUXF digital queue patient live-position client (CAP-25): pure deriveView and board adapters (KVF and Clinic display without clinician/room text), transport fallback push then SSE then poll to offline with CAP-05 backoff, class A single-ticket cache, closed LiveSurfaceContent with 4KB bound, explicit UNSUPPORTED union and kill switch kuxf.queue. Pure TypeScript, zero runtime dependencies.",
+  "main": "dist/cjs/index.js",
+  "types": "dist/types/index.d.ts",
+  "module": "dist/esm/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/cjs/index.js"
+    },
+    "./testing": {
+      "types": "./dist/types/testing.d.ts",
+      "import": "./dist/esm/testing.js",
+      "require": "./dist/cjs/testing.js",
+      "default": "./dist/cjs/testing.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:vendor": "node scripts/pack-vendor.mjs"
+  }
+}
