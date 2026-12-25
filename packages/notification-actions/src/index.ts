@@ -15,3 +15,7 @@ export { buildQuietPayload } from "./payload";
 export { routeNotificationTap } from "./tap";
 export { dispatchClassBAck } from "./ack";
 export type { AckDispatchDeps } from "./ack";
+export { WIDGETS_FLAG_KEY, WIDGET_SURFACES, WIDGET_KINDS, isWidgetsEnabled, buildWidgetSnapshot } from "./widgets-policy";
+export type { WidgetSurface, WidgetKind, WidgetSnapshotInput, WidgetSnapshot, WidgetPolicyOutcome } from "./widgets-policy";
+export { WIDGET_MESSAGE_KEYS, WIDGET_MESSAGES, WIDGET_STRING_REVIEW_STATUS, WIDGET_LOCALES, widgetMessage } from "./widget-messages";
+export type { WidgetMessageKey } from "./widget-messages";

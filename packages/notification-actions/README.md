@@ -1,6 +1,6 @@
 # @kiorly/notification-actions
 
-Pure TypeScript notification category, quiet payload, tap routing and class B acknowledgement core for KUXF CAP-18 (KUXF-18) 0.1.0. Zero runtime dependencies, no Expo/React Native/DOM imports, no push sender and no app resolver edits.
+Pure TypeScript notification category, quiet payload, tap routing and class B acknowledgement core for KUXF CAP-18 (KUXF-18), now at 0.2.0 adding the CAP-20 pure widgets policy slice. Zero runtime dependencies, no Expo/React Native/DOM imports, no push sender and no app resolver edits.
 
 ## Scope (first library item only)
 - Merging the two app `push.ts` copies and editing app resolvers (`W381` adoption lane) are **NOT** in this item.
@@ -31,3 +31,14 @@ Closed built-in categories (`DEFAULT_NOTIFICATION_CATEGORIES`): `general`, `remi
 
 ## Strings and entries
 `notificationMessage(locale, key)` (22 keys across `ar`, `en`, `fr`, `es`; `fr`/`es` `MACHINE_DRAFT`, Latin digits only; quiet strings have no placeholder braces; explicit English fallback for unknown locale). Entries: `.` and `./testing` (link build/resolve spies, atomic ack ledger fake, send spy). Build: `node packages/notification-actions/scripts/build.mjs`; pack + real deep-links tarball smoke + vendor sha256: `node packages/notification-actions/scripts/pack-vendor.mjs`.
+
+## CAP-20 pure widgets policy (0.2.0)
+
+`buildWidgetSnapshot(input, links?, cfg?)` implements the wave 4 pure widgets policy (`OWNERSHIP_AND_FILE_MAP` row `CAP-18, 20, 24`, `WAVE_PLAN`, `PLATFORM_FACTS` section 4). Because iOS Lock Screen widgets are visible without unlocking and Android lock-screen widget facts remain UNVERIFIED, the policy permits **no** patient or clinical data on any widget or shortcut surface:
+
+- Closed `surface` values: `lock_screen`, `home_screen`, `app_shortcut`, `app_intent`. Closed `kind` values: `open_app`, `general_update`, `general_reminder`.
+- `title`, `body` and `shortcutLabel` come strictly from static `WIDGET_MESSAGES` strings in `ar`/`en`/`fr`/`es` (`WIDGET_STRING_REVIEW_STATUS = "MACHINE_DRAFT"`; native/human review is a release step). Caller-supplied `title`, `body` or any unknown input key returns `refused/unexpected_field` without echoing the key or values.
+- `reference` must pass CAP-18 `isOpaqueReference` (12-64 chars `[A-Za-z0-9_-]`) and is carried only as `reference`, never rendered into text. Snapshots carry literal `containsSensitiveData: false`.
+- Optional `target` link is built only by delegating to `buildQuietPayload` with injected `links.buildLink`; target `id`/`key` must also pass `isOpaqueToken` and extra target keys are refused. Target kind validation stays in `buildQuietPayload`.
+- Kill switch: `cfg.isEnabled()` (fail-closed on false or throw) plus exported `WIDGETS_FLAG_KEY = "kuxf.widgets"` and `isWidgetsEnabled(flag)` (default ON unless strict `false`). `kuxf.widgets` is not yet registered in contracts (`flags/catalogue.json` held by another claim).
+- Scope: policy only. Native WidgetKit / App Intents / Glance adapters and store declarations are separate future work requiring device evidence.
