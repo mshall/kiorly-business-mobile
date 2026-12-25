@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/device-capabilities",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "KUXF device capability core (CAP-16 and CAP-29 first slice): clipboard copy helper, explicit user-gesture-only paste with non-echoing validation, permission broker model, capability probe with explicit UNKNOWN absence-as-default, kill switch kuxf.device_capabilities and four-language strings. Pure TypeScript, zero runtime dependencies, native access via injected ports only.",
   "main": "dist/cjs/index.js",

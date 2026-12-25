@@ -85,7 +85,10 @@ export type CapabilityName =
   | "barcode_scan"
   | "push_apns_fcm"
   | "push_hms"
-  | "bluetooth_le";
+  | "bluetooth_le"
+  | "wallet_apple"
+  | "wallet_google"
+  | "wallet_huawei";
 
 export type CapabilityProbePort = () => unknown | Promise<unknown>;
 
@@ -100,6 +103,9 @@ export interface CapabilityProbePorts {
   push_apns_fcm?: CapabilityProbePort;
   push_hms?: CapabilityProbePort;
   bluetooth_le?: CapabilityProbePort;
+  wallet_apple?: CapabilityProbePort;
+  wallet_google?: CapabilityProbePort;
+  wallet_huawei?: CapabilityProbePort;
 }
 
 export type CapabilityStatus = "available" | "unavailable" | "unknown";
