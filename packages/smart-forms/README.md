@@ -1,0 +1,33 @@
+# @kiorly/smart-forms
+
+Pure TypeScript core for KUXF CAP-07 smart forms (KUXF-11). Zero runtime dependencies, no React Native or DOM import, no network or transport call, no storage engine and no cipher of its own.
+
+## Safety model (ratified offline classes A-E)
+
+| Class | What the package does |
+|---|---|
+| A (read cache) | Refused as a form draft class (`SMART_FORMS_CLASS_NOT_DRAFT`): read caches belong to `@kiorly/offline` read-cache, not draft autosave |
+| B (idempotent ack) | Refused as a form draft class (`SMART_FORMS_CLASS_NOT_DRAFT`): acknowledgements belong to the offline write queue |
+| C (local draft) | Accepted. A local draft is **not a record** until a person submits it and the server validates it. Autosave writes local drafts only and never marks them server-clean and never auto-submits |
+| D (queued write) | Refused for local draft autosave (`SMART_FORMS_CLASS_NOT_DRAFT`): queued writes go through `@kiorly/offline` queue with FIFO and conflict parking, never repeated autosave writes |
+| E (online only) | Refused with `SmartFormsError` code `SMART_FORMS_CLASS_E_REFUSED`. Also refused by `category` for all eight online-only categories (`payment`, `dispensing`, `prescription_sign`, `prescription_send`, `clinical_order`, `identity_change`, `result_approval`, `result_release`) even if labelled class C |
+
+- **Encryption at rest is a port.** `DraftVaultPort` (`encryptsAtRest`, `seal`, `open`, `isSealed`) and `KeyValueStorePort` (`get`, `set`, `remove`) are structurally identical to `@kiorly/offline`'s `VaultPort` and `KeyValueStore`: an app passes the exact `vault` and `storage` objects it already gives `@kiorly/offline`. The package never sees keys or plaintext storage on disk; `createVaultDraftPersistence` refuses `encryptsAtRest !== true` (`SMART_FORMS_VAULT_UNENCRYPTED`), never writes on `seal` failure, and never overwrites stored data when `open` throws or returns `null` (`SMART_FORMS_VAULT_UNREADABLE`). Owner identifiers never appear in storage keys (all drafts live inside one sealed JSON array).
+- **Base revision and conflict parking.** Every stored draft carries a monotonic `revision` and the `baseRevision` of the server record. `save` is compare-and-set on `expectedRevision`. A stale expected revision parks the conflict (`conflictParked: true`), stops further autosave writes, and leaves local and stored values untouched. `resolveConflict` refuses without `humanConfirmed === true` (`SMART_FORMS_REVIEW_REQUIRED`) and offers only an explicit human choice (`reload_stored` or `keep_local_explicit`). Last-write-wins is never used. The server record itself is additionally protected by `baseRevision` passed to offline submission preconditions.
+- **Dirty state has two levels.** `isDirty` compares current values against the **server baseline** (unchanged by local autosave). `hasUnsavedLocalChanges` compares current values against the last **persisted local draft**. A person can see that local draft saving happened without mistaking it for a server record. Only `completeAfterServerAccept` (called by the app after the server accepted) or `resolveConflict` advances local state explicitly.
+- **Idempotent coalesced autosave.** Debounce (`debounceMs`) plus maximum wait cap (`maxWaitMs`). Identical canonical JSON (key order independent) never writes twice (`unchanged`). Saves are serialized on one internal queue; edits arriving during an in-flight save schedule one coalesced follow-up rather than parallel writes. Transient persistence errors retry with bounded backoff up to `maxAttempts` then stop until the next edit or explicit `saveNow`. Config/vault unreadability errors fail immediately without pointless retries.
+- **Idempotency key and human submit.** One stable `idempotencyKey` per local draft (restored on `init` from persisted state) survives retries. `prepareSubmit` refuses `humanConfirmed !== true`, refuses while a conflict is parked or client validation fails, and returns a plain `PreparedFormSubmission` (`opClass: "C"`, `baseRevision`, `idempotencyKey`, `humanConfirmed: true`) for the caller to hand to its `@kiorly/offline` submission path (offline queue still enforces human review flag and server precondition). The package itself has no transport and never submits.
+- **Latin digits in input masks.** Arabic-Indic (`U+0660-0669`), Extended Arabic-Indic (`U+06F0-06F9`) and fullwidth (`U+FF10-FF19`) digits normalize to ASCII `0-9` (`toLatinDigits`), matching `@kiorly/search`'s `toAsciiDigits` digit mapping (verified by an oracle test in repo tests). Mask tokens: `9` digit, `A` Unicode letter, `*` alphanumeric; everything else is a literal. Formatted output always uses Latin digits in all four locales and never mirrors or reorders letters (clinical left/right untouched). Output reports `complete`, `valid` and `overflow` explicitly — extra input is never silently dropped without flagging. Mask length <= 128, input length <= 1024, linear-time formatting (no backtracking regex).
+- **Kill switch.** Flag `kuxf.smart_forms` (contracts minor `2.19.0`, class `Module`, default ON). `isSmartFormsEnabled(flagValue)` is true unless the value is strictly `false`. When `isEnabled()` returns false, autosave and `saveNow` write nothing and `prepareSubmit` refuses (`SMART_FORMS_DISABLED`); stored drafts are never deleted and sign-out purge/discard still work.
+- **Four-language strings.** `smartforms.*` message keys and strings in `ar`, `en`, `fr`, `es` (`fr`/`es` marked `MACHINE_DRAFT` pending native review; Latin digits only; unknown locale falls back explicitly to English). Errors carry codes and `messageKey` only — never field values, names or record content.
+
+## Entries and build
+
+`@kiorly/smart-forms` (core + ports + policies) and `@kiorly/smart-forms/testing` (in-memory persistence fake, memory key-value store, reversible test vault that is **not** encryption, plaintext test vault for refusal tests, manual clock, sequential ids). Build: `node packages/smart-forms/scripts/build.mjs`; pack + smoke + tarball + sha256 into `vendor/`: `node packages/smart-forms/scripts/pack-vendor.mjs`.
+
+## Not in 0.1.0 (explicit non-goals)
+
+- No web or React Native UI field components (ui-components field entry is a separate REQUEST/lane per `OWNERSHIP_AND_FILE_MAP`).
+- No native `Keychain`/`Keystore` adapter (injected by apps via their existing offline vault port).
+- No app adoption (`Clinic visit-record form` first adopter is a separate task); no transport or offline-queue import inside the core; no cross-device sync engine (`@kiorly/sync` lane).
+- No workspace R2 allowlist entry yet (required before a cross-product consumer imports the vendored package; added with the first consumer pin or coordinator batch).

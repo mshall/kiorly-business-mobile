@@ -1,0 +1,128 @@
+/**
+ * Port fakes for tests and fixtures ONLY. `createReversibleTestVault` is a reversible encoding, NOT encryption.
+ * Production apps supply their real offline vault/storage ports. Pure TypeScript (no node or DOM globals).
+ */
+import { SmartFormsError } from "./errors";
+import { cloneJson } from "./json";
+import type { DraftPersistencePort, DraftVaultPort, KeyValueStorePort, PersistedFormDraft } from "./types";
+
+export function createMemoryKeyValueStore(initial: Record<string, string> = {}): KeyValueStorePort & { dump(): Record<string, string> } {
+  const m = new Map<string, string>(Object.entries(initial));
+  return {
+    async get(k) { return m.has(k) ? m.get(k)! : null; },
+    async set(k, v) { m.set(k, v); },
+    async remove(k) { m.delete(k); },
+    dump: () => Object.fromEntries(m),
+  };
+}
+
+const TEST_PREFIX = "sf-test-sealed:";
+
+export function createReversibleTestVault(): DraftVaultPort & { failNextSeal(e?: Error): void; failNextOpen(e?: Error): void; forgetKey(): void } {
+  let failSeal: Error | null = null;
+  let failOpen: Error | null = null;
+  let keyGone = false;
+  return {
+    encryptsAtRest: true,
+    isSealed: (s) => s.startsWith(TEST_PREFIX),
+    async seal(text) {
+      if (failSeal) { const e = failSeal; failSeal = null; throw e; }
+      return TEST_PREFIX + encodeURIComponent(text);
+    },
+    async open(stored) {
+      if (failOpen) { const e = failOpen; failOpen = null; throw e; }
+      if (keyGone) return null;
+      if (!stored.startsWith(TEST_PREFIX)) return stored;
+      try { return decodeURIComponent(stored.slice(TEST_PREFIX.length)); } catch { return null; }
+    },
+    failNextSeal: (e = new Error("test seal failure")) => { failSeal = e; },
+    failNextOpen: (e = new Error("test open failure")) => { failOpen = e; },
+    forgetKey: () => { keyGone = true; },
+  };
+}
+
+export function createPlaintextTestVault(): DraftVaultPort {
+  return { encryptsAtRest: false, isSealed: () => false, seal: async (t) => t, open: async (s) => s };
+}
+
+export function createManualClock(startMs = 0): { now: () => number; advance: (ms: number) => number; set: (ms: number) => void } {
+  let t = startMs;
+  return {
+    now: () => t,
+    advance: (ms) => { t += ms; return t; },
+    set: (ms) => { t = ms; },
+  };
+}
+
+export function createSequentialIds(prefix = "id"): { next: () => string; count: () => number } {
+  let n = 0;
+  return {
+    next: () => { n += 1; return `${prefix}-${n}`; },
+    count: () => n,
+  };
+}
+
+export function createMemoryDraftPersistence(): DraftPersistencePort & {
+  saveCalls: number;
+  loadCalls: number;
+  removeCalls: number;
+  maxConcurrentSaves: number;
+  failNextSaves(count: number, error?: Error): void;
+  dumpAll(): PersistedFormDraft[];
+} {
+  const map = new Map<string, PersistedFormDraft>();
+  const k = (owner: string, formId: string) => `${owner}\u001f${formId}`;
+  let failRemaining = 0;
+  let failError: Error | null = null;
+  let active = 0;
+
+  const api = {
+    saveCalls: 0,
+    loadCalls: 0,
+    removeCalls: 0,
+    maxConcurrentSaves: 0,
+    failNextSaves(count: number, error?: Error) { failRemaining = count; failError = error ?? new Error("test store failure"); },
+    dumpAll: () => [...map.values()].map((d) => cloneJson(d)),
+    async load(owner: string, formId: string) {
+      api.loadCalls += 1;
+      const d = map.get(k(owner, formId));
+      return d ? cloneJson(d) : null;
+    },
+    async save(input: import("./types").DraftPersistenceSaveInput): Promise<PersistedFormDraft> {
+      api.saveCalls += 1;
+      active += 1;
+      api.maxConcurrentSaves = Math.max(api.maxConcurrentSaves, active);
+      try {
+        await Promise.resolve();
+        if (failRemaining > 0) {
+          failRemaining -= 1;
+          throw failError ?? new Error("test store failure");
+        }
+        const prev = map.get(k(input.owner, input.formId));
+        const curRev = prev ? prev.revision : null;
+        if (curRev !== input.expectedRevision) throw new SmartFormsError("SMART_FORMS_CONFLICT");
+        const next: PersistedFormDraft = {
+          owner: input.owner,
+          formId: input.formId,
+          product: input.product,
+          kind: input.kind,
+          values: cloneJson(input.values),
+          baseRevision: input.baseRevision,
+          revision: curRev === null ? 1 : curRev + 1,
+          idempotencyKey: prev ? prev.idempotencyKey : input.idempotencyKey,
+          createdAtMs: prev ? prev.createdAtMs : input.nowMs,
+          updatedAtMs: input.nowMs,
+        };
+        map.set(k(input.owner, input.formId), next);
+        return cloneJson(next);
+      } finally {
+        active -= 1;
+      }
+    },
+    async remove(owner: string, formId: string) {
+      api.removeCalls += 1;
+      return map.delete(k(owner, formId));
+    },
+  };
+  return api;
+}
