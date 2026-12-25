@@ -1,0 +1,79 @@
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
+import { esmEntriesSmoke } from "../../../scripts/esm-pack-smoke.mjs";
+
+const pkgDir = join(dirname(fileURLToPath(import.meta.url)), "..");
+const repo = join(pkgDir, "../..");
+const pkg = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8"));
+const skipTests = process.argv.includes("--skip-tests");
+const sh = (cmd, args, cwd, extra = {}) => { const r = spawnSync(cmd, args, { cwd, stdio: "inherit", ...extra }); if (r.status !== 0) { console.error(`FAILED: ${cmd} ${args.join(" ")}`); process.exit(r.status ?? 1); } return r; };
+
+console.log(`== 1. build ${pkg.name}@${pkg.version}`);
+sh(process.execPath, [join(pkgDir, "scripts/build.mjs")], repo);
+if (!skipTests) {
+  console.log("== 2. tests");
+  sh("npx", ["jest", "src/__tests__/medical-devices", "--ci", "--maxWorkers=4"], repo);
+} else console.log("== 2. tests skipped by flag");
+
+console.log("== 3. npm pack");
+const work = mkdtempSync(join(tmpdir(), "mdev-pack-"));
+try {
+  const packed = spawnSync("npm", ["pack", "--pack-destination", work, "--json"], { cwd: pkgDir, encoding: "utf8" });
+  if (packed.status !== 0) { console.error(packed.stderr); process.exit(1); }
+  const info = JSON.parse(packed.stdout)[0];
+  const tgz = join(work, info.filename);
+  const names = info.files.map((f) => f.path);
+  const bad = names.filter((n) => /(^|\/)(__tests__|scripts|tsconfig[^/]*\.json)(\/|$)|\.test\.|\.map$/.test(n));
+  if (bad.length) { console.error("tarball contains files that must not ship:", bad); process.exit(1); }
+  for (const must of ["package.json", "README.md", "CHANGELOG.md", "dist/cjs/index.js", "dist/esm/index.js", "dist/types/index.d.ts", "dist/cjs/testing.js", "dist/esm/testing.js", "dist/types/testing.d.ts"]) {
+    if (!names.includes(must)) { console.error("tarball is missing", must); process.exit(1); }
+  }
+  console.log(`   ${info.filename}: ${names.length} files, ${info.size} bytes packed`);
+
+  console.log("== 4. smoke install in an empty project");
+  const proj = join(work, "smoke"); mkdirSync(proj);
+  writeFileSync(join(proj, "package.json"), JSON.stringify({ name: "mdev-smoke", version: "0.0.0", private: true }));
+  sh("npm", ["install", tgz, "--ignore-scripts", "--no-audit", "--no-fund", "--no-package-lock"], proj, { stdio: "pipe" });
+  const installed = JSON.parse(readFileSync(join(proj, "node_modules/@kiorly/medical-devices/package.json"), "utf8"));
+  if (installed.dependencies && Object.keys(installed.dependencies).length) { console.error("runtime dependencies found"); process.exit(1); }
+  writeFileSync(join(proj, "smoke.cjs"), `
+    const assert = require("node:assert");
+    const m = require("@kiorly/medical-devices");
+    const t = require("@kiorly/medical-devices/testing");
+    void (async () => {
+      assert.strictEqual(m.MEDICAL_DEVICES_VERSION, ${JSON.stringify(pkg.version)});
+      assert.strictEqual(m.MEDICAL_DEVICES_FLAG_KEY, "kuxf.medical_devices");
+      assert.strictEqual(m.DEVICE_KINDS.length, 5);
+      const rawGlucose = t.bytesOf(0x02, t.u16le(42), t.dateTimeBytes({ year: 2026, month: 12, day: 25, hours: 8, minutes: 30, seconds: 0 }), t.sfloatLe(100, -5), 0x11);
+      const port = t.createBlePortFake({ devices: [{ handle: "opaque-handle-1" }], measurements: { glucose: [rawGlucose] } }).port;
+      const client = m.createMedicalDevices({ ble: port, killSwitch: () => false, hashHandle: (h) => "hash-" + h.length });
+      const p = await client.pair("glucose");
+      assert.strictEqual(p.status, "paired");
+      const c = await client.capture("glucose");
+      assert.strictEqual(c.status, "captured");
+      assert.strictEqual(c.readings.length, 1);
+      assert.strictEqual(c.readings[0].unit, "mmol/L");
+      assert.strictEqual(c.readings[0].assurance, "consumer_wellness");
+      assert.strictEqual(c.readings[0].confirmedByHuman, false);
+      assert.ok(!JSON.stringify(c).includes("opaque-handle-1"));
+      const nanRes = m.parseMeasurement("blood_pressure", t.bytesOf(0, t.u16le(0x07ff), t.sfloatLe(80, 0), t.sfloatLe(93, 0)));
+      assert.strictEqual(nanRes.status, "parsed");
+      assert.strictEqual(nanRes.reading.systolic, null);
+    })().then(() => { process.stdout.write("packed medical-devices smoke ok\\n"); }).catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });
+  `);
+  sh(process.execPath, [join(proj, "smoke.cjs")], proj);
+
+  esmEntriesSmoke(proj, JSON.parse(readFileSync(join(proj, "node_modules", pkg.name, "package.json"), "utf8")));
+
+  console.log("== 5. vendor copy and checksum");
+  const sum = createHash("sha256").update(readFileSync(tgz)).digest("hex");
+  mkdirSync(join(repo, "vendor"), { recursive: true });
+  const dest = join(repo, "vendor", info.filename);
+  copyFileSync(tgz, dest);
+  writeFileSync(`${dest}.sha256`, `${sum}  ${info.filename}\n`);
+  console.log(`   ${dest}\n   sha256 ${sum}`);
+} finally { rmSync(work, { recursive: true, force: true }); }
