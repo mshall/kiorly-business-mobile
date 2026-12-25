@@ -18,6 +18,7 @@ import { haptic } from "@/lib/haptics";
 import { SignOutSheet, type SignOutTarget } from "@/components/SignOutSheet";
 import { LiteBadge } from "@/components/lite";
 import { isLite } from "@/lite/logic";
+import { walletNfcLabels } from "@/lib/walletNfcLabels";
 import { onboardingAvailable, onboardingEnabled } from "@/modules/onboarding/logic";
 import { usePlatformConnection } from "@/workspace/hooks";
 import { signOutPlatform } from "@/workspace/platform";
@@ -95,6 +96,7 @@ export default function Me() {
       </Card>
       {__DEV__ ? <DevPushPanel /> : null}
       {row("device", t("me.devices"), t("me.devicesHint"), "/devices")}
+      {row("device", walletNfcLabels(i18n.language).menuTitle, walletNfcLabels(i18n.language).menuHint, "/wallet-nfc")}
 
       <SectionTitle title={t("me.preferences")} />
       <Card style={{ gap: 12 }}>
