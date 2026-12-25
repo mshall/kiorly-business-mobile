@@ -1,25 +1,17 @@
-# @kiorly/wallet 0.1.0
+# `@kiorly/wallet` 0.2.0
 
-Wallet pass handling (KUXF capability CAP-17). Pure TypeScript, zero runtime dependencies, no native module, no React Native or DOM import. Status: BUILT and FIXTURE_TESTED (fake ports). **UNVERIFIED on device**: no native adapter exists and none was run on iOS, Android or Huawei hardware. Not adopted by any app; nothing deployed.
+Pure TypeScript client helpers for KUXF wallet passes (CAP-17, unit WN-04). Zero runtime dependencies, no native module import, no signing, no keys or certificates. Server-side issuance and signing live in the platform issuance module; native wallet SDK calls live in separate native adapter packages.
 
-## Rules
-| Topic | Rule |
-|---|---|
-| Pass content | Closed shape: `kind`, opaque `opaqueRef` (20 to 64 handle characters, never digits only), `startsAt` (appointment only), `expiresAt`. No name, phone, clinic, doctor, specialty, location or free text. The visible title is a generic string from the table, not from the draft. Unknown fields are refused, never stripped. |
-| Lifetime | Appointment 90 days, queue ticket 1 day, membership 366 days from now. The server voids the pass at expiry. |
-| Signing | A server-side `PassIssuer` port signs (`.pkpass`, Google Wallet save token, Huawei pass). The package holds no certificate or key. No paid signing service is proposed or approved. |
-| Support | `unsupported` (platform is web or unknown, no issuer, no native port), `unavailable` (native port did not say `true`), `disabled` (kill switch). All three carry `fallback: "in_app_code"`: show the code in the app. |
-| Privacy | Results and events carry status, provider and a reason code only. Error text from a port or the server is dropped. The package never logs and never sends anything. |
-| Kill switch | `kuxf.wallet`, default ON, only an explicit `false` disables. |
+## What is in 0.2.0
+- **Nine closed templates** (`WALLET_TEMPLATE_IDS`): `patient_identity_ref`, `passport_ref`, `appointment`, `membership`, `loyalty`, `provider_identification`, `facility_access`, `event_service`, `queue_ticket`. A `PassDraft` carries ONLY `kind`, `opaqueRef` (opaque handle; `kq2_` prefix for `passport_ref`), optional `startsAt` (required for `appointment` and `event_service` only) and `expiresAt`. Unknown fields, names, clinic or doctor text, locations, amounts and free text are refused. Never-eligible kinds (receipts, payments, documents, insurance, money, clinical) are refused.
+- **Lifetime caps** (`MAX_PASS_LIFETIME_MS`): `queue_ticket` 1 day, `appointment` and `event_service` 90 days, `facility_access` 7 days, other six templates 366 days (`passport_ref` capped at 366 days proposal while Passport card lifetime alignment and 60 s server revocation stay server-side).
+- **Capability matrix lookup** (`lookupWalletCapability`, `createDefaultCapabilityMatrix`): lookup by platform, template id and region (ISO-3166-1 alpha-2 style code such as `EG`, `SA`, `AE`). Default for web, unknown platform or unknown template is `UNSUPPORTED`. Initial cells are `PLANNED` (iOS, Android) or `UNVERIFIED` (Huawei, HarmonyOS; mobile regions `UNVERIFIED`) — never verified or enabled, and `operations` is empty because nothing is verified. `shouldShowWalletEntry(flag, cell)` hides an entry point when `kuxf.wallet` is OFF or the cell is `UNSUPPORTED`.
+- **Revoke and update request builders and status mapping**: `buildRevokeRequest` and `buildUpdateRequest` are pure builders returning static-path POST request specs (`/wallet/passes/revoke`, `/wallet/passes/update`) with opaque refs in the body (never in URL paths). `mapPassStatus` maps all 11 lifecycle states to honest UI status and string keys: `INSTALL_REPORTED` and `DISTRIBUTED` have `installedConfirmed: false` and never report `active` — a client report is a claim, not proof. `mapOperationResponse` maps server/adapter responses to clean codes with `fallback: "in_app_code"` and never copies provider error text.
+- **Contracts vocabulary parity**: `WALLET_PASS_STATES`, `WALLET_TEMPLATE_IDS`, `WALLET_ERROR_CODES`, `WALLET_NEVER_ELIGIBLE`, `WALLET_PASS_TRANSITIONS`, `canWalletTransition` and `isWalletTerminalState` are verified in `vocabulary-parity.test.ts` against the byte-exact upstream contracts `src/wallet-issuance.ts` file (git blob SHA-1 pinned and checked) so local copies cannot drift, while `src/` keeps zero runtime dependencies.
+- **Strings and review status**: `WALLET_MESSAGES` covers all four locales (`ar`, `en`, `fr`, `es`). All 22 strings added in 0.2.0 are `MACHINE_DRAFT` in all four locales via `walletStringReviewStatus` and `WALLET_KEY_REVIEW_STATUS`; locale-level `WALLET_STRING_REVIEW_STATUS` from 0.1.0 is unchanged for compatibility. Lock-screen titles come only from `pass.title.<templateId>` keys, never from pass data.
 
-## Platform facts
-See Clinic `_docs/kuxf/PLATFORM_FACTS.md` section 5. UNVERIFIED: Apple PassKit signing and the NFC-pass entitlement, Google Wallet issuer cost and country availability, Huawei Wallet Kit availability in Egypt and MENA. UNSUPPORTED here: signing, pass update pushes, removing a pass from the wallet (not possible programmatically on iOS), NFC passes, web wallet buttons, lock-screen relevance notifications (would carry content).
+## Kill switch and fallback
+`kuxf.wallet` (already in contracts catalogue; default ON, only strict `false` disables). When OFF: `addPass` returns `disabled` with `in_app_code` fallback; request builders return `UNSUPPORTED` with `in_app_code` fallback; `shouldShowWalletEntry` returns `false`.
 
-## Use
-```ts
-import { addPass, messageForResult } from "@kiorly/wallet";
-const result = await addPass({ isEnabled: flags["kuxf.wallet"], now: Date.now, ports, issuer }, { kind: "appointment", opaqueRef, startsAt, expiresAt });
-if (result.fallback === "in_app_code") showCodeInApp();
-toast(messageForResult(result, "ar"));
-```
-Build and vendor tarball: `node packages/wallet/scripts/pack-vendor.mjs` (build, tests, pack, smoke install under native ESM and CJS, sha256).
+## Support and evidence boundary
+All templates and matrix cells here are **FIXTURE_TESTED** pure logic only. No physical wallet, native adapter, issuer account or signing key is configured. Device and provider behaviour on iOS, Android and Huawei remains **UNVERIFIED** until human physical-device matrix rows exist. `private: true` — consumed by vendoring `vendor/kiorly-wallet-0.2.0.tgz` and checking its `.sha256`.

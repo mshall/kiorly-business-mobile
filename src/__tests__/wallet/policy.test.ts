@@ -39,7 +39,10 @@ describe("pass payload policy: closed, PHI-free shape", () => {
     expect(code(appt({ startsAt: NOW + 3 * DAY, expiresAt: NOW + 3 * DAY }))).toBe("OK");
   });
   it("lifetime caps per kind (a pass is never a permanent record of care)", () => {
-    expect(MAX_PASS_LIFETIME_MS).toEqual({ appointment: 90 * DAY, queue_ticket: DAY, membership: 366 * DAY });
+    expect(MAX_PASS_LIFETIME_MS).toEqual({
+      patient_identity_ref: 366 * DAY, passport_ref: 366 * DAY, appointment: 90 * DAY, membership: 366 * DAY, loyalty: 366 * DAY,
+      provider_identification: 366 * DAY, facility_access: 7 * DAY, event_service: 90 * DAY, queue_ticket: DAY,
+    });
     expect(code(queue({ expiresAt: NOW + DAY }))).toBe("OK");
     expect(code(queue({ expiresAt: NOW + DAY + 1 }))).toBe("TOO_LONG_LIVED");
     expect(code(appt({ startsAt: NOW + 89 * DAY, expiresAt: NOW + 90 * DAY }))).toBe("OK");

@@ -13,3 +13,15 @@ export { addPass } from "./flow";
 export type { WalletResult } from "./flow";
 export { WALLET_LOCALES, WALLET_MESSAGES, WALLET_MESSAGE_KEYS, WALLET_STRING_REVIEW_STATUS, walletString, passTitle, messageForResult } from "./messages";
 export type { WalletMessageKey } from "./messages";
+export {
+  WALLET_PASS_STATES, WALLET_TEMPLATE_IDS, WALLET_ERROR_CODES, WALLET_NEVER_ELIGIBLE, WALLET_PASS_TRANSITIONS,
+  canWalletTransition, isWalletTerminalState,
+} from "./vocabulary";
+export type { WalletPassState, WalletTemplateId, WalletErrorCode } from "./vocabulary";
+export { lookupWalletCapability, createDefaultCapabilityMatrix, shouldShowWalletEntry } from "./capability-matrix";
+export type { CapabilityCellStatus, CapabilityOperation, WalletCapabilityCell } from "./capability-matrix";
+export {
+  WALLET_REVOKE_REASONS, buildRevokeRequest, buildUpdateRequest, mapPassStatus, mapOperationResponse,
+} from "./lifecycle";
+export type { WalletRevokeReason, WalletRequestSpec, BuildRequestResult, PassUiStatus, PassStatusView, OperationResponseView } from "./lifecycle";
+export { WALLET_KEY_REVIEW_STATUS, walletStringReviewStatus } from "./messages";

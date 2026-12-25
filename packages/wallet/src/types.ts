@@ -1,7 +1,8 @@
 export type WalletPlatform = "ios" | "android" | "huawei" | "web" | "unknown";
 export const WALLET_PLATFORMS: readonly WalletPlatform[] = ["ios", "android", "huawei", "web", "unknown"];
 export type WalletProvider = "apple_wallet" | "google_wallet" | "huawei_wallet";
-export type PassKind = "appointment" | "queue_ticket" | "membership";
+import type { WalletTemplateId } from "./vocabulary";
+export type PassKind = WalletTemplateId;
 export type WalletLocale = "ar" | "en" | "fr" | "es";
 
 /**
