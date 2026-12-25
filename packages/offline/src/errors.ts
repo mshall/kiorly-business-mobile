@@ -29,7 +29,11 @@ export type OfflineMessageKey =
   | "offline.draft_not_found"
   | "offline.draft_locked"
   | "offline.queued"
-  | "offline.conflict_parked";
+  | "offline.conflict_parked"
+  | "offline.cash.tender_online_only"
+  | "offline.cash.cashier_unauthorized"
+  | "offline.cash.item_not_offlineable"
+  | "offline.cash.tender_mismatch";
 
 const KEYS: Record<OfflineErrorCode, OfflineMessageKey> = {
   OFFLINE_CLASS_E_REFUSED: "offline.refused.online_only",

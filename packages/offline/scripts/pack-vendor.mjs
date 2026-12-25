@@ -36,7 +36,7 @@ try {
   const names = info.files.map((f) => f.path);
   const bad = names.filter((n) => /(^|\/)(__tests__|scripts|tsconfig[^/]*\.json)(\/|$)|\.test\.|\.map$/.test(n));
   if (bad.length) { console.error("tarball contains files that must not ship:", bad); process.exit(1); }
-  for (const must of ["package.json", "README.md", "CHANGELOG.md", "dist/cjs/index.js", "dist/esm/index.js", "dist/types/index.d.ts", "dist/cjs/testing.js", "dist/esm/testing.js", "dist/types/testing.d.ts", "dist/cjs/queue.js", "dist/cjs/classes.js", "dist/cjs/messages.js"]) {
+  for (const must of ["package.json", "README.md", "CHANGELOG.md", "dist/cjs/index.js", "dist/esm/index.js", "dist/types/index.d.ts", "dist/cjs/testing.js", "dist/esm/testing.js", "dist/types/testing.d.ts", "dist/cjs/queue.js", "dist/cjs/classes.js", "dist/cjs/messages.js", "dist/cjs/cash/index.js", "dist/esm/cash/index.js", "dist/types/cash/index.d.ts"]) {
     if (!names.includes(must)) { console.error("tarball is missing", must, "(partial build)"); process.exit(1); }
   }
   console.log(`   ${info.filename}: ${names.length} files, ${info.size} bytes packed`);
@@ -65,11 +65,27 @@ try {
       const r = await q.flush({ owner: "a@x.test", send: async () => ({}) });
       assert.strictEqual(r.sent, 1);
       for (const l of ["ar", "en", "fr", "es"]) assert.ok(off.offlineMessage("offline.refused.online_only", l).length > 5);
+      const cash = require("@kiorly/offline/cash");
+      assert.strictEqual(cash.CASH_MOVEMENT_KIND, "CASH_RECEIVED");
+      assert.strictEqual(cash.cashOfflineFlagOn({}), true);
+      assert.strictEqual(cash.cashOfflineFlagOn({ "kuxf.offline": false }), false);
+      const cs = t.createMemoryStorage();
+      const cc = cash.createOfflineCashClient({ storage: cs, vault: t.createTestVault() });
+      const auth = { actorId: "u1", tenantId: "t1", permissions: [cash.CASH_SALE_PERMISSION], activeShiftId: "sh1" };
+      const sale = { tenantId: "t1", branchId: "b1", shiftId: "sh1", deviceId: "d1", localSaleId: "s1", createdAtIso: "2026-12-26T00:00:00.000Z", currency: "EGP", lines: [{ itemId: "i1", quantity: 1, unitPriceMinor: 1250 }], payments: [{ method: "CASH", amountMinor: 2000 }] };
+      const en = await cc.enqueue({ auth, sale, offlineBundleIds: new Set(["i1"]) });
+      assert.strictEqual(en.receipt.cashRetainedMinor, 1250);
+      assert.strictEqual(en.receipt.changeDueMinor, 750);
+      assert.ok(Object.values(cs.dump())[0].startsWith("enc-test:"));
+      assert.ok(!Object.values(cs.dump())[0].includes("totalMinor"));
+      await assert.rejects(() => cc.enqueue({ auth, sale: { ...sale, localSaleId: "s2", payments: [{ method: "CARD", amountMinor: 1250 }] }, offlineBundleIds: new Set(["i1"]) }), (e) => e.code === "CASH_ELECTRONIC_TENDER_REFUSED");
+      const fl = await cc.flush({ owner: "u1", tenantId: "t1", post: async () => ({ results: [{ idempotencyKey: en.op.idempotencyKey, status: "APPLIED", saleId: "srv1" }] }) });
+      assert.strictEqual(fl.sent, 1);
       console.log("smoke ok");
     })().catch((e) => { console.error(e); process.exit(1); });
   `);
   sh(process.execPath, [join(proj, "smoke.cjs")], proj);
-  for (const rel of ["dist/esm/index.js", "dist/esm/testing.js", "dist/types/testing.d.ts"]) if (!existsSync(join(proj, "node_modules/@kiorly/offline", rel))) { console.error("missing after install", rel); process.exit(1); }
+  for (const rel of ["dist/esm/index.js", "dist/esm/testing.js", "dist/types/testing.d.ts", "dist/esm/cash/index.js", "dist/cjs/cash/index.js", "dist/types/cash/index.d.ts"]) if (!existsSync(join(proj, "node_modules/@kiorly/offline", rel))) { console.error("missing after install", rel); process.exit(1); }
 
   // Native Node ESM and CJS import of every exports-map entry (W410, shared helper).
   esmEntriesSmoke(proj, JSON.parse(readFileSync(join(proj, "node_modules", pkg.name, "package.json"), "utf8")));

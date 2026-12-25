@@ -1,6 +1,6 @@
-# @kiorly/offline 0.1.1
+# @kiorly/offline 0.2.0
 
-Offline-first core (KUXF capability CAP-03) for the Kiorly apps. Pure TypeScript, zero runtime dependencies, no React Native or DOM import. Encryption and storage are **ports**: the package holds no key and no algorithm. Status: BUILT and FIXTURE_TESTED only; not adopted by any app, not deployed, no device evidence.
+Offline-first core (KUXF capability CAP-03) for the Kiorly apps. Pure TypeScript, zero runtime dependencies, no React Native or DOM import. Encryption and storage are **ports**: the package holds no key and no algorithm. Status: core 0.1.x adopted by the pharmacy till offline queue and staff app; 0.2.0 `/cash` subpath is BUILT and FIXTURE_TESTED only (library, not deployed by itself, no device evidence, strings MACHINE_DRAFT).
 
 ## Safety classes (ratified 25 Dec 2026)
 | Class | Meaning | What this package does |
@@ -42,3 +42,15 @@ Every queued write gets an idempotency key (sent again unchanged on every retry)
 - POLICY-03: the Clinic PWA runtime cache is class A with a sign-out purge; an encryption-at-rest review item is open with the Clinic owner.
 - No app migrated: Biz adoption is a later, separate PR (the existing Biz offline tests already pass against this package, see `src/__tests__/offline/biz-*.test.ts`). Clinic drafts, pharmacy POS and lab phlebotomy engines keep their own code until their own adoption PRs.
 - No OS background replay (that is `@kiorly/sync`, KUXF-06); no web IndexedDB adapter; no device evidence for the encrypted store.
+
+## Offline cash subpath (`@kiorly/offline/cash`, 0.2.0, KUXF-OFFLINE-CASH-1)
+
+Records **physically received cash only** (`CASH_RECEIVED`, offline capability category / safety **Class D**). It never records electronic card, wallet debit, payout or electronic refund (`CASH_ELECTRONIC_TENDER_REFUSED` / `CASH_MOVEMENT_NOT_RECEIPT`), and never treats offline cash as an electronically authorised or settled payment. Only items in the caller-supplied `offlineBundleIds` may be recorded offline (`CASH_ITEM_OUTSIDE_BUNDLE`); `payment.take` stays Class E in the cash operation registry.
+
+- Built on the package's own `createOfflineQueue` and `VaultPort` (composition, no second queue or encryption algorithm): unencrypted vaults are refused (`CASH_VAULT_REQUIRED`), `allowPlaintextStore` is never exposed, and the kill switch `kuxf.offline` follows the shared rule — OFF stops new offline cash entries while already-stored entries still flush and are never discarded.
+- Cashier and tenant guards (`authorizeOfflineCashSale`): `tenantId` match, `pos.sell` permission, active shift equal to the sale shift. Sync `send` refuses cross-tenant bodies and cross-tenant responses before treating them as success.
+- Money is integer minor units only (`parseDecimalMinor` / `formatMinorUnits` exact decimal-string conversion, never floats); change is explicit (`changeDueMinor`, `cashRetainedMinor`); idempotency key is deterministic per `(tenantId, deviceId, localSaleId)` and refuses payload changes under the same key (`CASH_IDEMPOTENCY_PAYLOAD_MISMATCH`).
+- Local inventory (`planOfflineCashInventoryDeltas`, `applyLocalInventoryDeltas`, `resolveServerInventoryConflict`) is compare-and-set by base revision and never overwrites server stock without a manager approver (otherwise `PARK_FOR_MANAGER`).
+- Immutable audit chain (`appendCashAudit`, `verifyCashAudit`): sequence + `prevHash` chain with an injected hash port; `reasonCode` is uppercase snake-case only (free text refused). Recognition ledger (`applyCashSyncToRecognition`, `summarizeTenantCash`) recognises a tenant+key at most once: replays are `DUPLICATE_IGNORED`, and a post-discard apply is blocked (`DUPLICATE_AFTER_DISCARD_BLOCKED`, never recognised). Drawer reconciliation (`reconcileOfflineCashDrawer`) separates recognised server cash from unconfirmed local cash and ignores parked/discarded records.
+- Sealed discard tombstones (`createCashTombstoneStore`, `discardFailedOfflineCashSale`, `reportCashDiscardTombstones`): tombstone stored before asking the server, marked confirmed only on server confirmation, dropped only on `acknowledged: true` for the same tenant and owner. Manager approval itself happens in the app's server port, never with credentials inside this package.
+- Statutory receipt wording is separate (`statutoryWording: null`, `STATUTORY_WORDING_STATUS`): the adopting product supplies validated statutory text after legal review. All new `offline.cash.*` strings are `MACHINE_DRAFT` (ar/en/fr/es parity tested; human native review not claimed).

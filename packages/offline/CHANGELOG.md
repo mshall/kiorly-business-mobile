@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 (KUXF-OFFLINE-CASH-1, Kimi) additive minor
+
+Additive subpath `@kiorly/offline/cash` (`./cash` export, root exports unchanged apart from `OFFLINE_VERSION`): offline recording of physically received cash (`CASH_RECEIVED`, class D) built on `createOfflineQueue` and `VaultPort` — provisional receipts with explicit change and no statutory wording, local inventory deltas with manager-only server conflict rebase, pure sync classification on the existing queue (401/network stop flush and keep pending, conflicts park, discard is final), idempotency payload-mismatch guard, tenant/cashier authorisation, vault-sealed discard tombstones, hash-chained audit port, once-only recognition ledger and drawer reconciliation. Four `offline.cash.*` message keys in ar/en/fr/es (all `MACHINE_DRAFT`). Zero runtime dependencies, no plaintext store option. Status: BUILT, FIXTURE_TESTED only; nothing deployed by the package, no device evidence.
+
 ## 0.1.1 (W410) patch, build only
 
 Native Node ESM: `dist/esm` relative specifiers now carry explicit `.js` / `/index.js` (shared post-build step `scripts/esm-explicit-specifiers.mjs`). 0.x.0 failed `import "<pkg>"` with `ERR_MODULE_NOT_FOUND` in a native ESM process. `dist/cjs`, `dist/types`, the exports map and runtime behaviour are unchanged apart from the version constant.

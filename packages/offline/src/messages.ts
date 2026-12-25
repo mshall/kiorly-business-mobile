@@ -5,9 +5,10 @@ export const OFFLINE_LOCALES: readonly OfflineLocale[] = ["ar", "en", "fr", "es"
 export const OFFLINE_MESSAGE_KEYS: readonly OfflineMessageKey[] = [
   "offline.refused.online_only", "offline.refused.class_unknown", "offline.refused.not_queueable", "offline.refused.precondition_required", "offline.refused.review_required",
   "offline.store_unavailable", "offline.vault_unencrypted", "offline.disabled", "offline.draft_not_found", "offline.draft_locked", "offline.queued", "offline.conflict_parked",
+  "offline.cash.tender_online_only", "offline.cash.cashier_unauthorized", "offline.cash.item_not_offlineable", "offline.cash.tender_mismatch",
 ];
 
-/** UI-safe text: no record content, no technical detail. Clinical and legal wording review is a human step (UNVERIFIED until a reviewer signs off). */
+/** UI-safe text: no record content, no technical detail. Cash keys added in 0.2.0 are MACHINE_DRAFT (never human review). Clinical and legal wording review is a human step (UNVERIFIED until a reviewer signs off). */
 export const OFFLINE_MESSAGES: Readonly<Record<OfflineLocale, Readonly<Record<OfflineMessageKey, string>>>> = Object.freeze({
   en: {
     "offline.refused.online_only": "This action needs an internet connection. Connect and try again.",
@@ -22,6 +23,10 @@ export const OFFLINE_MESSAGES: Readonly<Record<OfflineLocale, Readonly<Record<Of
     "offline.draft_locked": "This draft was already submitted and is waiting to be sent.",
     "offline.queued": "Saved on this device. It will be sent when you are back online.",
     "offline.conflict_parked": "This record changed on the server. Review both versions before deciding.",
+    "offline.cash.tender_online_only": "Only cash already received can be recorded offline. Card or wallet payments need an internet connection.",
+    "offline.cash.cashier_unauthorized": "Your session or shift does not allow recording offline cash here.",
+    "offline.cash.item_not_offlineable": "One or more items cannot be recorded offline. Connect to the internet to continue.",
+    "offline.cash.tender_mismatch": "The cash amount or item quantities do not match. Check the amounts before trying again.",
   },
   ar: {
     "offline.refused.online_only": "هذا الإجراء يحتاج إلى اتصال بالإنترنت. اتصل ثم حاول مرة أخرى.",
@@ -36,6 +41,10 @@ export const OFFLINE_MESSAGES: Readonly<Record<OfflineLocale, Readonly<Record<Of
     "offline.draft_locked": "تم إرسال هذه المسودة بالفعل وهي بانتظار الإرسال.",
     "offline.queued": "تم الحفظ على هذا الجهاز وسيُرسل عند عودة الاتصال.",
     "offline.conflict_parked": "تغيّر هذا السجل على الخادم. راجع النسختين قبل أن تقرر.",
+    "offline.cash.tender_online_only": "يمكن تسجيل النقد المستلم فعلياً فقط دون اتصال. أما الدفع بالبطاقة أو المحفظة فيتطلب اتصالاً بالإنترنت.",
+    "offline.cash.cashier_unauthorized": "جلستك أو ورديتك لا تسمح بتسجيل النقد دون اتصال هنا.",
+    "offline.cash.item_not_offlineable": "لا يمكن تسجيل بعض الأصناف دون اتصال. اتصل بالإنترنت للمتابعة.",
+    "offline.cash.tender_mismatch": "مبلغ النقد أو كميات الأصناف غير متطابقة. راجع المبالغ قبل المحاولة مرة أخرى.",
   },
   fr: {
     "offline.refused.online_only": "Cette action nécessite une connexion Internet. Connectez-vous et réessayez.",
@@ -50,6 +59,10 @@ export const OFFLINE_MESSAGES: Readonly<Record<OfflineLocale, Readonly<Record<Of
     "offline.draft_locked": "Ce brouillon a déjà été soumis et attend d'être envoyé.",
     "offline.queued": "Enregistré sur cet appareil. Il sera envoyé dès le retour de la connexion.",
     "offline.conflict_parked": "Ce dossier a changé sur le serveur. Comparez les deux versions avant de décider.",
+    "offline.cash.tender_online_only": "Seul l'argent liquide déjà reçu peut être enregistré hors ligne. Les paiements par carte ou portefeuille exigent une connexion.",
+    "offline.cash.cashier_unauthorized": "Votre session ou votre équipe ne permet pas d'enregistrer de l'argent hors ligne ici.",
+    "offline.cash.item_not_offlineable": "Certains articles ne peuvent pas être enregistrés hors ligne. Connectez-vous pour continuer.",
+    "offline.cash.tender_mismatch": "Le montant en espèces ou les quantités ne correspondent pas. Vérifiez les montants avant de réessayer.",
   },
   es: {
     "offline.refused.online_only": "Esta acción necesita conexión a Internet. Conéctese e inténtelo de nuevo.",
@@ -64,6 +77,10 @@ export const OFFLINE_MESSAGES: Readonly<Record<OfflineLocale, Readonly<Record<Of
     "offline.draft_locked": "Este borrador ya se envió y está esperando a enviarse.",
     "offline.queued": "Guardado en este dispositivo. Se enviará cuando vuelva la conexión.",
     "offline.conflict_parked": "Este registro cambió en el servidor. Revise ambas versiones antes de decidir.",
+    "offline.cash.tender_online_only": "Solo se puede registrar en efectivo ya recibido sin conexión. Los pagos con tarjeta o billetera requieren conexión.",
+    "offline.cash.cashier_unauthorized": "Su sesión o turno no permite registrar efectivo sin conexión aquí.",
+    "offline.cash.item_not_offlineable": "Algunos artículos no se pueden registrar sin conexión. Conéctese a Internet para continuar.",
+    "offline.cash.tender_mismatch": "El importe en efectivo o las cantidades no coinciden. Revise los importes antes de volver a intentarlo.",
   },
 });
 
