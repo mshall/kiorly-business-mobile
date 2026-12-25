@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/offline",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "Kiorly offline-first core (CAP-03): safety classes A-E, encrypted write queue with idempotency keys, FIFO per owner, base-revision preconditions and conflict parking, class A read cache with sign-out purge, class C drafts, typed refusal of online-only operations. Vault and storage are ports. Zero runtime dependencies.",
   "main": "dist/cjs/index.js",
@@ -24,6 +24,12 @@
       "import": "./dist/esm/testing.js",
       "require": "./dist/cjs/testing.js",
       "default": "./dist/cjs/testing.js"
+    },
+    "./cash": {
+      "types": "./dist/types/cash/index.d.ts",
+      "import": "./dist/esm/cash/index.js",
+      "require": "./dist/cjs/cash/index.js",
+      "default": "./dist/cjs/cash/index.js"
     },
     "./package.json": "./package.json"
   },
