@@ -29,7 +29,7 @@ try {
   const names = info.files.map((f) => f.path);
   const bad = names.filter((n) => /(^|\/)(__tests__|scripts|tsconfig[^/]*\.json)(\/|$)|\.test\.|\.map$/.test(n));
   if (bad.length) { console.error("tarball contains files that must not ship:", bad); process.exit(1); }
-  for (const must of ["package.json", "README.md", "CHANGELOG.md", "dist/cjs/index.js", "dist/esm/index.js", "dist/types/index.d.ts", "dist/cjs/wallet-ios.js", "dist/esm/wallet-ios.js", "dist/cjs/wallet-android.js", "dist/esm/wallet-android.js", "dist/types/wallet-ios.d.ts", "dist/types/wallet-android.d.ts", "dist/cjs/nfc-ios.js", "dist/esm/nfc-ios.js", "dist/types/nfc-ios.d.ts", "dist/cjs/nfc-android.js", "dist/esm/nfc-android.js", "dist/types/nfc-android.d.ts"]) {
+  for (const must of ["package.json", "README.md", "CHANGELOG.md", "dist/cjs/index.js", "dist/esm/index.js", "dist/types/index.d.ts", "dist/cjs/wallet-ios.js", "dist/esm/wallet-ios.js", "dist/cjs/wallet-android.js", "dist/esm/wallet-android.js", "dist/types/wallet-ios.d.ts", "dist/types/wallet-android.d.ts", "dist/cjs/nfc-ios.js", "dist/esm/nfc-ios.js", "dist/types/nfc-ios.d.ts", "dist/cjs/nfc-android.js", "dist/esm/nfc-android.js", "dist/types/nfc-android.d.ts", "dist/cjs/wallet-huawei.js", "dist/esm/wallet-huawei.js", "dist/types/wallet-huawei.d.ts", "dist/cjs/nfc-huawei.js", "dist/esm/nfc-huawei.js", "dist/types/nfc-huawei.d.ts"]) {
     if (!names.includes(must)) { console.error("tarball is missing", must); process.exit(1); }
   }
   console.log(`   ${info.filename}: ${names.length} files, ${info.size} bytes packed`);
@@ -53,6 +53,8 @@ try {
     const nfc = require("@kiorly/nfc");
     const nios = require("@kiorly/native-adapters/nfc-ios");
     const nand = require("@kiorly/native-adapters/nfc-android");
+    const wh = require("@kiorly/native-adapters/wallet-huawei");
+    const nh = require("@kiorly/native-adapters/nfc-huawei");
     assert.strictEqual(na.NATIVE_ADAPTERS_VERSION, ${JSON.stringify(pkg.version)});
     assert.strictEqual(typeof ios.createWalletIosPorts, "function");
     assert.strictEqual(typeof andr.createWalletAndroidPorts, "function");
@@ -76,7 +78,13 @@ try {
       assert.strictEqual(nr.status, "unsupported");
       assert.strictEqual(nr.reason, "NOT_ENTITLED");
       assert.strictEqual(typeof nand.createNfcAndroidPorts, "function");
-      assert.strictEqual(na.NATIVE_ADAPTERS_VERSION, "0.2.0");
+      const hwP = wh.createWalletHuaweiPorts();
+      assert.strictEqual(hwP.platform(), "huawei");
+      const hwProbe = await w.probeWallet({ isEnabled: true, now: () => now, ports: hwP, issuer: { issue: async () => ({ provider: "huawei_wallet", token: "tok" }) } });
+      assert.strictEqual(hwProbe.status, "unsupported");
+      const hwNfc = await nfc.createNfcReader({ isEnabled: true, ports: nh.createNfcHuaweiPorts() }).read({ purpose: "link" });
+      assert.strictEqual(hwNfc.status, "unsupported");
+      assert.strictEqual(wh.HUAWEI_WALLET_ADAPTER_STATUS.status, "UNSUPPORTED");
     })().then(() => { process.stdout.write("packed adapter smoke ok\\n"); }).catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });
   `);
   sh(process.execPath, [join(proj, "smoke.cjs")], proj);
