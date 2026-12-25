@@ -54,7 +54,7 @@ export function buildRevokeRequest(
   input: unknown,
   options?: { readonly isEnabled?: boolean | null; readonly basePath?: string },
 ): BuildRequestResult {
-  if (!isWalletEnabled(options?.isEnabled)) return disabled();
+  // Revocation never stops on kill switch OFF (server issuance core rule: kuxf.wallet stops issuance and updates only).
   const base = basePathOf(options);
   if (!base || !isRecord(input)) return invalid();
   for (const k of Object.keys(input)) if (k !== "passRef" && k !== "reasonCode" && k !== "requestId") return invalid();
