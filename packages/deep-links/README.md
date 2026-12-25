@@ -1,4 +1,4 @@
-# @kiorly/deep-links 0.1.0
+# @kiorly/deep-links 0.1.1
 
 KUXF CAP-10: deep links and handoff for Kiorly mobile apps. Pure TypeScript, zero runtime dependencies (no React, no React Native, no Expo, no URL global, no storage, no environment reads). Independent semver. Kill switch: flag `kuxf.deep_links` in the contracts flag catalogue.
 

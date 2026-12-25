@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { esmEntriesSmoke } from "../../../scripts/esm-pack-smoke.mjs";
 
 const pkgDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const repo = join(pkgDir, "../..");
@@ -73,6 +74,9 @@ try {
   `.replace('const reactEntry = require("@kiorly/document-capture/react"); // loads only because react is resolvable from this project below', "// react entry is covered by the repository tests (needs the optional peer)"));
   sh(process.execPath, [join(proj, "smoke.cjs")], proj);
   for (const rel of ["dist/esm/index.js", "dist/esm/session/index.js", "dist/types/web/index.d.ts"]) if (!existsSync(join(proj, "node_modules/@kiorly/document-capture", rel))) { console.error("missing after install", rel); process.exit(1); }
+
+  // Native Node ESM and CJS import of every exports-map entry (W410, shared helper).
+  esmEntriesSmoke(proj, JSON.parse(readFileSync(join(proj, "node_modules", pkg.name, "package.json"), "utf8")));
 
   console.log("== 5. vendor copy and checksum");
   const sum = createHash("sha256").update(readFileSync(tgz)).digest("hex");

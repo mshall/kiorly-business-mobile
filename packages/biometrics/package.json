@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/biometrics",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Kiorly biometrics and step-up (CAP-02): screen-lock policy and controller (grace, enabled state), step-up challenge/verdict/grant types with server-verified assurance levels, native biometric behind a port. A local biometric result is a screen lock and can never satisfy a step-up. Never stores, transmits or logs biometric data. Zero runtime dependencies.",
   "main": "dist/cjs/index.js",

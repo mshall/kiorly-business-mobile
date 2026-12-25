@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/sync",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Kiorly background sync and replay engine (CAP-04): drains the @kiorly/offline queue through a transport port with an idempotency key on every request, FIFO per owner, bounded concurrency, retry and backoff from @kiorly/network-adaptation, a typed conflict envelope that parks operations for a person, and an OS background-task port. Class E operations never reach the transport. Zero runtime dependencies.",
   "main": "dist/cjs/index.js",

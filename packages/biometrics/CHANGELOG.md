@@ -2,6 +2,10 @@
 
 Semver. A new capability or entry point is a minor.
 
+## 0.1.1 (W410) patch, build only
+
+Native Node ESM: `dist/esm` relative specifiers now carry explicit `.js` / `/index.js` (shared post-build step `scripts/esm-explicit-specifiers.mjs`). 0.x.0 failed `import "<pkg>"` with `ERR_MODULE_NOT_FOUND` in a native ESM process. `dist/cjs`, `dist/types`, the exports map and runtime behaviour are unchanged apart from the version constant.
+
 ## 0.1.0 (KUXF-03 / W370, CAP-02) first release
 
 Pure TypeScript, zero runtime dependencies, no native code, no React.

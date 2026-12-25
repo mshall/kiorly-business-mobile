@@ -1,4 +1,4 @@
-# @kiorly/offline 0.1.0
+# @kiorly/offline 0.1.1
 
 Offline-first core (KUXF capability CAP-03) for the Kiorly apps. Pure TypeScript, zero runtime dependencies, no React Native or DOM import. Encryption and storage are **ports**: the package holds no key and no algorithm. Status: BUILT and FIXTURE_TESTED only; not adopted by any app, not deployed, no device evidence.
 

@@ -3,6 +3,7 @@ import { rmSync, writeFileSync, readdirSync, statSync, readFileSync } from "node
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { fixEsmSpecifiers } from "../../../scripts/esm-explicit-specifiers.mjs";
 
 const pkgDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const tsc = join(pkgDir, "../../node_modules/typescript/bin/tsc");
@@ -17,6 +18,8 @@ run("esm", ["--module", "esnext", "--moduleResolution", "bundler", "--declaratio
 run("types", ["--module", "esnext", "--moduleResolution", "bundler", "--emitDeclarationOnly"]);
 writeFileSync(join(pkgDir, "dist/cjs/package.json"), '{"type":"commonjs"}\n');
 writeFileSync(join(pkgDir, "dist/esm/package.json"), '{"type":"module","sideEffects":false}\n');
+// Native Node ESM (no bundler) needs explicit file specifiers (shared step, W410).
+fixEsmSpecifiers(join(pkgDir, "dist/esm"));
 const count = (d) => readdirSync(d).reduce((n, f) => n + (statSync(join(d, f)).isDirectory() ? count(join(d, f)) : 1), 0);
 console.log(`built dist: cjs ${count(join(pkgDir, "dist/cjs"))} files, esm ${count(join(pkgDir, "dist/esm"))} files, types ${count(join(pkgDir, "dist/types"))} files`);
 console.log(`version ${JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8")).version}`);

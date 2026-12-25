@@ -4,7 +4,7 @@
  * class A read cache with sign-out purge, class C drafts that are never auto-final, and a typed refusal of every class E (online-only) operation.
  * Encryption and storage are ports: this package holds no key and imports no platform module.
  */
-export const OFFLINE_VERSION = "0.1.0";
+export const OFFLINE_VERSION = "0.1.1";
 /** Kill switch key in the contracts flag catalogue (default ON after validation). Off: no new offline writes or caches; stored work still replays and nothing is discarded. */
 export const OFFLINE_FLAG_KEY = "kuxf.offline";
 

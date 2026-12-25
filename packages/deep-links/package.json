@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/deep-links",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Kiorly deep links and handoff (KUXF CAP-10): a closed route-table builder and resolver (open-redirect free, opaque ids only), link builder from the same table, pending-route replay after sign-in, and the route tables of the staff and patient apps as presets. Pure TypeScript, zero runtime dependencies.",
   "main": "dist/cjs/index.js",

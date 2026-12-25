@@ -2,6 +2,10 @@
 
 Semver. A new capability or entry point is a minor. Nothing in 0.1.0 changed behaviour; `SDK_VERSION` moved to the new version (one line in `src/index.ts`, noted to the contract owner DC-01).
 
+## 0.3.1 (W410) patch, build only
+
+Native Node ESM: `dist/esm` relative specifiers now carry explicit `.js` / `/index.js` (shared post-build step `scripts/esm-explicit-specifiers.mjs`). 0.3.0 (and earlier) failed `import "@kiorly/document-capture"` with `ERR_MODULE_NOT_FOUND` in a native ESM process. `dist/cjs`, `dist/types`, the exports map and runtime behaviour are unchanged apart from the version constant.
+
 ## 0.3.0 (DC-10 slice 1 / W409, plus DC-12 / W402), minor, additive
 
 - `web` entry, live camera for desktop browsers: `LiveCameraController` (states IDLE, REQUESTING, LIVE, REVIEW, DONE, CANCELLED, FAILED), `createLiveCameraPort`, and the optional `WebHost.liveCamera`. getUserMedia with a constraint fallback chain and no audio, one permission prompt per refusal, the stream stopped on every exit (shoot, confirm, cancel, failure, abort, unmount, a stream that arrives after cancel), the still held in memory for review and handed over only by `confirm()`, nothing transformed (browser photo API first, else one frame at the camera's own size, quality 1 for clinical-original modes and 0.97 for paper-document modes), delegated and raw-camera-forbidden modes never open the camera. Where the browser honours the `capture` attribute (phones) the adapter still uses the OS camera through the file input; the live camera is the desktop path. `detect().rawCamera` is true when either exists. File names are still never read.

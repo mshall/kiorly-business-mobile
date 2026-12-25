@@ -36,7 +36,7 @@ describe("messages (ar, en, fr, es)", () => {
 
 describe("package fitness", () => {
   test("zero runtime and peer dependencies, own semver, kill switch key", () => {
-    expect(pkg.name).toBe("@kiorly/sync"); expect(pkg.version).toBe(SYNC_VERSION); expect(SYNC_VERSION).toBe("0.1.0");
+    expect(pkg.name).toBe("@kiorly/sync"); expect(pkg.version).toBe(SYNC_VERSION); expect(SYNC_VERSION).toBe("0.1.1");
     expect(pkg.dependencies).toBeUndefined(); expect(pkg.peerDependencies).toBeUndefined(); expect(SYNC_FLAG_KEY).toBe("kuxf.sync");
   });
   test("source imports only its own files", () => {

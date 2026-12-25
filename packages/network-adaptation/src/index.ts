@@ -1,5 +1,5 @@
 /** @kiorly/network-adaptation: connection quality classes, retry and backoff policy, data-saver rules and transfer budgets. Pure TypeScript, zero dependencies. */
-export const SDK_VERSION = "0.1.0";
+export const SDK_VERSION = "0.1.1";
 export * from "./types";
 export * from "./sanitize";
 export * from "./estimator";

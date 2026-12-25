@@ -1,4 +1,4 @@
-# @kiorly/printing 0.1.0
+# @kiorly/printing 0.1.1
 
 Kiorly printing and labels (KUXF CAP-08). Independent semver, vendored by tarball (`vendor/kiorly-printing-0.1.0.tgz` + `.sha256`), no runtime dependencies, no Marketplace dependency. Kill switch: `kuxf.printing` (contracts flag catalogue).
 
