@@ -1,6 +1,6 @@
 # @kiorly/device-capabilities
 
-Pure TypeScript first slice of KUXF CAP-16 (clipboard-assisted entry) and CAP-29 (device capabilities broker/probe), package 0.1.0. Zero runtime dependencies, no React Native or DOM import, no native module loaded by the core. Native calls happen only through injected ports.
+Pure TypeScript first slice of KUXF CAP-16 (clipboard-assisted entry) and CAP-29 (device capabilities broker/probe), package 0.2.0 (0.2.0 adds wallet probe names `wallet_apple`, `wallet_google`, `wallet_huawei`; `nfc_reader` stays the single NFC probe). Zero runtime dependencies, no React Native or DOM import, no native module loaded by the core. Native calls happen only through injected ports.
 
 **Platform evidence rule:** all tests use port fakes (`FIXTURE_TESTED`). Nothing here is device evidence on iOS, Android, Huawei HMS or HarmonyOS. `PLATFORM_FACTS` notes (`expo-clipboard` iOS 16 empty-value paste prompt, Async Clipboard transient activation, HMS push token uncertainty) are recorded context for adapters, not measured device facts of this package.
 

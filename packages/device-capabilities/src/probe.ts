@@ -3,7 +3,7 @@ import { emitCodeEvent, isPackageEnabled } from "./policy";
 import type { CapabilityName, CapabilityProbePorts, CapabilityProbeResult, CapabilityProbePort, CapabilityStatus, DeviceCapCommonConfig } from "./types";
 
 export const CAPABILITY_NAMES: readonly CapabilityName[] = Object.freeze([
-  "clipboard_write", "haptics", "secure_storage", "biometrics", "camera", "nfc_reader", "barcode_scan", "push_apns_fcm", "push_hms", "bluetooth_le",
+  "clipboard_write", "haptics", "secure_storage", "biometrics", "camera", "nfc_reader", "barcode_scan", "push_apns_fcm", "push_hms", "bluetooth_le", "wallet_apple", "wallet_google", "wallet_huawei",
 ]);
 
 export const isCapabilityName = (v: unknown): v is CapabilityName =>

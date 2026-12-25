@@ -53,11 +53,19 @@ describe("capability probe (explicit UNKNOWN and absence-as-default)", () => {
     }
   });
 
-  it("probeCapabilities preserves requested order and exposes closed 10-capability list", async () => {
+  it("probeCapabilities preserves requested order and exposes closed 13-capability list including 3 wallet probes", async () => {
     const ports = { camera: createProbeFake(true), haptics: createProbeFake(false) };
     const list = await probeCapabilities(["haptics", "camera", "nfc_reader"], ports);
     expect(list.map((r) => r.capability)).toEqual(["haptics", "camera", "nfc_reader"]);
     expect(list.map((r) => r.status)).toEqual(["unavailable", "available", "unknown"]);
-    expect(CAPABILITY_NAMES).toHaveLength(10);
+    expect(CAPABILITY_NAMES).toHaveLength(13);
+    expect(CAPABILITY_NAMES.filter((n) => n.startsWith("wallet_")).sort()).toEqual(["wallet_apple", "wallet_google", "wallet_huawei"]);
+    expect(CAPABILITY_NAMES.filter((n) => n.startsWith("nfc_"))).toEqual(["nfc_reader"]);
+    for (const w of ["wallet_apple", "wallet_google", "wallet_huawei"] as const) {
+      const r = await probeCapability(w, { [w]: async () => true });
+      expect(r).toMatchObject({ capability: w, status: "available", available: true });
+      const missing = await probeCapability(w, {});
+      expect(missing).toMatchObject({ capability: w, status: "unknown", reason: "adapter_missing", available: false });
+    }
   });
 });
