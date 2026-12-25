@@ -1,4 +1,4 @@
-# `@kiorly/health-data` 0.1.0 (KUXF CAP-22 pure client slice)
+# `@kiorly/health-data` 0.2.0 (KUXF CAP-22 client slice + CAP-23 pure wearable metadata)
 
 Pure TypeScript, zero runtime dependencies, `private: true` (consumed via vendored tarball `vendor/kiorly-health-data-0.1.0.tgz`). No native module, no HealthKit/Health Connect/Huawei SDK import, no network, no analytics, no storage global access. Native health stores are injected through `HealthPort` implementations; storage and consent persistence through injected ports.
 
@@ -15,3 +15,9 @@ Pure TypeScript, zero runtime dependencies, `private: true` (consumed via vendor
 
 ## Evidence and support boundary
 `BUILT` / `FIXTURE_TESTED` (pure logic and fake ports only). Physical store reads, HealthKit/Health Connect/Huawei scopes and store declarations are **UNVERIFIED** and belong to native adapters plus human release/store steps. No physical device or platform support is claimed.
+
+## 0.2.0 additions (CAP-23 pure entry point)
+Placed inside `@kiorly/health-data` per execution tracker CAP-23 plan (`small entry point inside health-data after CAP-22; no native watch apps without founder decision`):
+- `describeSources(samples)`: pure source cards grouped by `(viaStore, kind)` in first-seen order, aggregating max valid `lastSampleAt` (from `lastSampleAt` or sample `start`) and `lastSyncAt` and first non-null `deviceLabel` (display text only, capped 100 chars). `viaStore` derived from valid explicit `viaStore` (`healthkit`, `health_connect`, `huawei_health`, `ble_direct`) or sample `source`; items with neither are skipped (never guess a store). `kind` only from explicit valid `wearableKind` — **missing or invalid `wearableKind` becomes `unknown`, never guessed from `deviceLabel` text** (e.g. a label "Apple Watch" with no kind metadata stays `unknown`).
+- `freshness(source, nowIso, policy)`: `never` when `lastSampleAt` null/unparseable; `stale` on invalid `now` or future sample timestamp (`age < 0` clock skew — future never shown as current) or invalid negative/non-finite threshold; exact `age <= staleAfterMinutes*60000` boundary is `fresh`, +1 ms is `stale`.
+- Kill switch `kuxf.wearables` (default ON via `isWearablesEnabled` and `WEARABLES_FLAG_KEY`): `wearableSummary(flagValue, samples, nowIso, policy)` returns exact `unsupported` reason `kill_switch` when flag is `false`, else `{ status: "ok", items }` with per-item `freshness` state and `messageKey` and `wearableFreshnessLabel(locale, state)` for ar/en/fr/es (`MACHINE_DRAFT`). All wearable data remains `consumer_wellness`; staleness prevents presenting an old sample as current. Native watch apps and BLE adapters are NOT in scope.
