@@ -1,0 +1,15 @@
+/**
+ * @kiorly/wallet: wallet pass handling (CAP-17) for the Kiorly staff and patient apps. Pure TypeScript, zero runtime dependencies, no native module, no React Native or DOM import.
+ * Native wallets are injected ports. A pass carries only an opaque handle and times (closed shape, no name, no health detail). Signing is a server-side issuer port; this package holds no key.
+ * Where the platform, the issuer or the native port is missing the result is `unsupported` with an in-app code fallback; support is never faked.
+ */
+export { WALLET_FLAG_KEY, WALLET_VERSION, isWalletEnabled } from "./flag";
+export * from "./types";
+export { validatePassDraft, MAX_PASS_LIFETIME_MS, PASS_KINDS } from "./policy";
+export type { PolicyCode, PolicyResult } from "./policy";
+export { providerFor, probeWallet } from "./provider";
+export type { WalletAvailability } from "./provider";
+export { addPass } from "./flow";
+export type { WalletResult } from "./flow";
+export { WALLET_LOCALES, WALLET_MESSAGES, WALLET_MESSAGE_KEYS, WALLET_STRING_REVIEW_STATUS, walletString, passTitle, messageForResult } from "./messages";
+export type { WalletMessageKey } from "./messages";
