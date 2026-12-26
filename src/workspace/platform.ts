@@ -19,7 +19,7 @@ export const PROVIDER_API: string = (process.env.EXPO_PUBLIC_PROVIDER_API ?? "")
 /** True when at least one origin is configured; the workspace works with either alone. */
 export const WORKSPACE_API_CONFIGURED: boolean = !!(PROVIDER_API || PLATFORM_API);
 /** Marketplace-only paths (medical travel, revenue assurance, surgical care). Everything else is Business: provider zone. */
-export const isMarketplacePath = (path: string): boolean => /^\/(medical-travel|revenue-assurance|surgical)(\/|$)/.test(path);
+export const isMarketplacePath = (path: string): boolean => /^\/(medical-travel|revenue-assurance|surgical(?:-care)?)(\/|$)/.test(path);
 /** The origin that serves a path. Business paths prefer the provider origin; Marketplace paths never go there. */
 export function originFor(path: string, provider: string = PROVIDER_API, platformApi: string = PLATFORM_API): string {
   if (isMarketplacePath(path)) return platformApi;
