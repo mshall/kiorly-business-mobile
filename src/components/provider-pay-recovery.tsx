@@ -3,14 +3,14 @@ import { View, useWindowDimensions } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Badge, Banner, Button, Card, Chip, Field, Row, Stack, T } from "@/components/ui";
 import { space } from "@/theme";
-import { isKuxfOn, PAY_PROVIDER_VIEWS, KUXF_ACCESSIBILITY, KUXF_ADAPTIVE_LAYOUT } from "@/lib/kuxfFlags";
+import { isKuxfOn, isSmartFormsOn, PAY_PROVIDER_VIEWS, KUXF_ACCESSIBILITY, KUXF_ADAPTIVE_LAYOUT } from "@/lib/kuxfFlags";
 import { composeA11yLabel, numberOfLinesProps, recoveryBalanceGrid } from "@/lib/kuxfScreenAdoption";
 import { providerPayLabels as labelsFor } from "@/lib/providerPayLabels";
 import type { LabelKey } from "@/lib/providerPayRecoveryModel";
 import { createNotIntegratedPayRecoveryApi, UNINTEGRATED_EMPTY_SNAPSHOT } from "@/lib/providerPayFixtures";
 import {
   APPEAL_REASON_CODES, DISPUTE_REASON_CODES, appealReasonLabelKey, buildProviderPayViewModel, disputeReasonLabelKey,
-  runAppealAttempt, runDisputeAttempt, runDownloadAttempt, type AttemptOutcome, type PayRecoveryApi,
+  runAppealAttempt, runDisputeAttempt, runDownloadAttempt, smartFormFieldState, type AttemptOutcome, type PayRecoveryApi,
   type ProviderFinanceSnapshot,
 } from "@/lib/providerPayRecoveryModel";
 
@@ -34,6 +34,7 @@ export function ProviderPayRecoveryContent(props: ProviderPayRecoveryContentProp
   const win = useWindowDimensions();
   const accessOn = isKuxfOn(KUXF_ACCESSIBILITY);
   const adaptiveOn = isKuxfOn(KUXF_ADAPTIVE_LAYOUT);
+  const smartOn = isSmartFormsOn();
   const grid = recoveryBalanceGrid({ width: props.windowWidth ?? win.width, fontScale: props.fontScale ?? win.fontScale, lang, enabled: adaptiveOn });
 
   const [dSubject, setDSubject] = useState("");
@@ -42,6 +43,10 @@ export function ProviderPayRecoveryContent(props: ProviderPayRecoveryContentProp
   const [aReason, setAReason] = useState<string>(APPEAL_REASON_CODES[0]);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ textKey: LabelKey; code: string | null } | null>(null);
+  const dField = smartOn ? smartFormFieldState({ providerRef: snap.providerRef, country: snap.country, subjectRef: dSubject, reasonCode: dReason }, { subjectRef: "", reasonCode: DISPUTE_REASON_CODES[0] }, "dispute") : null;
+  const aField = smartOn ? smartFormFieldState({ providerRef: snap.providerRef, country: snap.country, subjectRef: aSubject, reasonCode: aReason }, { subjectRef: "", reasonCode: APPEAL_REASON_CODES[0] }, "appeal") : null;
+  const dSubjErr = dField && dField.dirtyFields.includes("subjectRef") ? dField.subjectErrorKey : null;
+  const aSubjErr = aField && aField.dirtyFields.includes("subjectRef") ? aField.subjectErrorKey : null;
 
   const runAttempt = async (run: () => Promise<AttemptOutcome>) => {
     if (busy) return;
@@ -137,7 +142,8 @@ export function ProviderPayRecoveryContent(props: ProviderPayRecoveryContentProp
 
       <Card testID="provider-dispute-card" style={{ gap: space[2] }}>
         <T variant="h2">{labels.disputeTitle}</T>
-        <Field label={labels.subjectLabel} placeholder={labels.subjectPlaceholder} value={dSubject} onChangeText={setDSubject} testID="dispute-subject-input" />
+        <Field label={labels.subjectLabel} placeholder={labels.subjectPlaceholder} value={dSubject} onChangeText={setDSubject} testID="dispute-subject-input" {...(dSubjErr ? { accessibilityHint: labels[dSubjErr] } : {})} />
+        {dSubjErr ? <T variant="caption" testID="dispute-subject-field-error">{labels[dSubjErr]}</T> : null}
         <T variant="label">{labels.reasonLabel}</T>
         <Row gap={space[2]} style={{ flexWrap: "wrap" }}>
           {DISPUTE_REASON_CODES.map((c) => (
@@ -149,7 +155,8 @@ export function ProviderPayRecoveryContent(props: ProviderPayRecoveryContentProp
 
       <Card testID="provider-appeal-card" style={{ gap: space[2] }}>
         <T variant="h2">{labels.appealTitle}</T>
-        <Field label={labels.subjectLabel} placeholder={labels.subjectPlaceholder} value={aSubject} onChangeText={setAReasonSubject} testID="appeal-subject-input" />
+        <Field label={labels.subjectLabel} placeholder={labels.subjectPlaceholder} value={aSubject} onChangeText={setAReasonSubject} testID="appeal-subject-input" {...(aSubjErr ? { accessibilityHint: labels[aSubjErr] } : {})} />
+        {aSubjErr ? <T variant="caption" testID="appeal-subject-field-error">{labels[aSubjErr]}</T> : null}
         <T variant="label">{labels.reasonLabel}</T>
         <Row gap={space[2]} style={{ flexWrap: "wrap" }}>
           {APPEAL_REASON_CODES.map((c) => (
