@@ -4,6 +4,8 @@
 // one product session saying `false` is enough (a kill switch is conservative). Before any session is known everything is ON. Never used for revocation,
 // withdrawal, sign-out or sign-in paths; each call site below says what OFF does.
 import { isBarcodeEnabled } from "@kiorly/barcode/flag";
+import { isAccessibilityEnabled } from "../../packages/accessibility/src/flag/flag";
+import { isAdaptiveLayoutEnabled } from "../../packages/adaptive-layout/src/flag/flag";
 
 export const KUXF_DEEP_LINKS = "kuxf.deep_links" as const;
 export const KUXF_BARCODE = "kuxf.barcode" as const;
@@ -11,8 +13,10 @@ export const KUXF_OFFLINE = "kuxf.offline" as const;
 export const KUXF_WALLET = "kuxf.wallet" as const;
 export const KUXF_NFC = "kuxf.nfc" as const;
 export const PAY_PROVIDER_VIEWS = "pay.provider_balance_views_v1" as const;
-export type KuxfKey = typeof KUXF_DEEP_LINKS | typeof KUXF_BARCODE | typeof KUXF_OFFLINE | typeof KUXF_WALLET | typeof KUXF_NFC | typeof PAY_PROVIDER_VIEWS;
-const KEYS: readonly KuxfKey[] = [KUXF_DEEP_LINKS, KUXF_BARCODE, KUXF_OFFLINE, KUXF_WALLET, KUXF_NFC, PAY_PROVIDER_VIEWS];
+export const KUXF_ACCESSIBILITY = "kuxf.accessibility" as const;
+export const KUXF_ADAPTIVE_LAYOUT = "kuxf.adaptive_layout" as const;
+export type KuxfKey = typeof KUXF_DEEP_LINKS | typeof KUXF_BARCODE | typeof KUXF_OFFLINE | typeof KUXF_WALLET | typeof KUXF_NFC | typeof PAY_PROVIDER_VIEWS | typeof KUXF_ACCESSIBILITY | typeof KUXF_ADAPTIVE_LAYOUT;
+const KEYS: readonly KuxfKey[] = [KUXF_DEEP_LINKS, KUXF_BARCODE, KUXF_OFFLINE, KUXF_WALLET, KUXF_NFC, PAY_PROVIDER_VIEWS, KUXF_ACCESSIBILITY, KUXF_ADAPTIVE_LAYOUT];
 
 let off: ReadonlySet<string> = new Set();
 
@@ -26,4 +30,6 @@ export function setKuxfFlagSnapshot(maps: ReadonlyArray<Readonly<Record<string, 
 /** Default ON: only an explicit `false` from a session turns a capability off. */
 export const isKuxfOn = (key: KuxfKey): boolean => !off.has(key);
 export const isBarcodeOn = (): boolean => isBarcodeEnabled({ [KUXF_BARCODE]: !off.has(KUXF_BARCODE) });
+export const isAccessibilityOn = (): boolean => isAccessibilityEnabled(isKuxfOn(KUXF_ACCESSIBILITY));
+export const isAdaptiveLayoutOn = (): boolean => isAdaptiveLayoutEnabled(isKuxfOn(KUXF_ADAPTIVE_LAYOUT));
 export const resetKuxfFlagsForTests = (): void => { off = new Set(); };
