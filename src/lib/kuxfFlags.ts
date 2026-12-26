@@ -10,8 +10,9 @@ export const KUXF_BARCODE = "kuxf.barcode" as const;
 export const KUXF_OFFLINE = "kuxf.offline" as const;
 export const KUXF_WALLET = "kuxf.wallet" as const;
 export const KUXF_NFC = "kuxf.nfc" as const;
-export type KuxfKey = typeof KUXF_DEEP_LINKS | typeof KUXF_BARCODE | typeof KUXF_OFFLINE | typeof KUXF_WALLET | typeof KUXF_NFC;
-const KEYS: readonly KuxfKey[] = [KUXF_DEEP_LINKS, KUXF_BARCODE, KUXF_OFFLINE, KUXF_WALLET, KUXF_NFC];
+export const PAY_PROVIDER_VIEWS = "pay.provider_balance_views_v1" as const;
+export type KuxfKey = typeof KUXF_DEEP_LINKS | typeof KUXF_BARCODE | typeof KUXF_OFFLINE | typeof KUXF_WALLET | typeof KUXF_NFC | typeof PAY_PROVIDER_VIEWS;
+const KEYS: readonly KuxfKey[] = [KUXF_DEEP_LINKS, KUXF_BARCODE, KUXF_OFFLINE, KUXF_WALLET, KUXF_NFC, PAY_PROVIDER_VIEWS];
 
 let off: ReadonlySet<string> = new Set();
 
