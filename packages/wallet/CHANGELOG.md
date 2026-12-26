@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (KUXF-WALLET-ACCOUNTS-1 / BOARD-V1 2b country route policy)
+
+- Additive pure country-aware route policy (`country-routing.ts` exported from root barrel; exports map unchanged): `createCountryWalletPolicy` (default `EG`, `SA`, `AE` all `UNVERIFIED`, replaceable per-country entries, `VERIFIED` entries require a non-empty `evidenceRef` code), `resolveCountryWalletRoute` (platform integrity via `providerFor` — Huawei platform never falls back to Google/Apple; country/template/matrix/kill-switch/master + per-provider flags/adapter-registry checks) and `selectCountryWalletPorts` (returns ports only when `canAttemptNative` is true).
+- Every non-ready result has `canAttemptNative: false` and `fallback: "in_app_code"` — until a country has an explicit evidence-backed `VERIFIED` policy entry, wallet add routes to the in-app code per the founder resolution. Route readiness never claims device support (`DEVICE_VERIFIED` still requires human physical-device matrix rows) and never bypasses `addPass` closed pass validation (`UNKNOWN_FIELD` refuses PHI).
+- No new strings (all UI text continues to come from the existing `pass.title.*` and fallback strings, `MACHINE_DRAFT` review rules unchanged). Zero runtime dependencies, no `Date`/`console`/env/network reads. Packaged as `vendor/kiorly-wallet-0.3.0.tgz` (0.1.0, 0.2.0, 0.2.1 tarballs kept).
+
 ## 0.2.1 (revoke never blocked by kill switch)
 
 - `buildRevokeRequest` now builds a valid revoke request even when `isEnabled` is `false`: kill switches (`kuxf.wallet` and per-provider flags) stop issuance and updates only and must never block revocation. `buildUpdateRequest` and `addPass` remain blocked on kill switch OFF with `in_app_code` fallback. Additive patch over 0.2.0 (same exports).
