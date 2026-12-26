@@ -19,6 +19,8 @@ import { SignOutSheet, type SignOutTarget } from "@/components/SignOutSheet";
 import { LiteBadge } from "@/components/lite";
 import { isLite } from "@/lite/logic";
 import { walletNfcLabels } from "@/lib/walletNfcLabels";
+import { PAY_PROVIDER_VIEWS, isKuxfOn } from "@/lib/kuxfFlags";
+import { providerPayLabels } from "@/lib/providerPayLabels";
 import { onboardingAvailable, onboardingEnabled } from "@/modules/onboarding/logic";
 import { usePlatformConnection } from "@/workspace/hooks";
 import { signOutPlatform } from "@/workspace/platform";
@@ -97,6 +99,7 @@ export default function Me() {
       {__DEV__ ? <DevPushPanel /> : null}
       {row("device", t("me.devices"), t("me.devicesHint"), "/devices")}
       {row("device", walletNfcLabels(i18n.language).menuTitle, walletNfcLabels(i18n.language).menuHint, "/wallet-nfc")}
+      {isKuxfOn(PAY_PROVIDER_VIEWS) ? row("device", providerPayLabels(i18n.language).title, providerPayLabels(i18n.language).menuHint, "/provider-pay-recovery") : null}
 
       <SectionTitle title={t("me.preferences")} />
       <Card style={{ gap: 12 }}>
