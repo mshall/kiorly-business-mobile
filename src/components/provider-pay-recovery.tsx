@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { View } from "react-native";
+import { View, useWindowDimensions } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Badge, Banner, Button, Card, Chip, Field, Row, Stack, T } from "@/components/ui";
 import { space } from "@/theme";
-import { isKuxfOn, PAY_PROVIDER_VIEWS } from "@/lib/kuxfFlags";
+import { isKuxfOn, PAY_PROVIDER_VIEWS, KUXF_ACCESSIBILITY, KUXF_ADAPTIVE_LAYOUT } from "@/lib/kuxfFlags";
+import { composeA11yLabel, numberOfLinesProps, recoveryBalanceGrid } from "@/lib/kuxfScreenAdoption";
 import { providerPayLabels as labelsFor } from "@/lib/providerPayLabels";
 import type { LabelKey } from "@/lib/providerPayRecoveryModel";
 import { createNotIntegratedPayRecoveryApi, UNINTEGRATED_EMPTY_SNAPSHOT } from "@/lib/providerPayFixtures";
@@ -18,6 +19,8 @@ export interface ProviderPayRecoveryContentProps {
   readonly api?: PayRecoveryApi;
   /** Explicit language override for tests; default follows i18n language. */
   readonly lang?: string;
+  readonly windowWidth?: number;
+  readonly fontScale?: number;
 }
 
 export function ProviderPayRecoveryContent(props: ProviderPayRecoveryContentProps) {
@@ -28,6 +31,10 @@ export function ProviderPayRecoveryContent(props: ProviderPayRecoveryContentProp
   const snap = props.initialData ?? UNINTEGRATED_EMPTY_SNAPSHOT;
   const api = props.api ?? createNotIntegratedPayRecoveryApi();
   const vm = buildProviderPayViewModel({ snapshot: snap, flagOn, labels });
+  const win = useWindowDimensions();
+  const accessOn = isKuxfOn(KUXF_ACCESSIBILITY);
+  const adaptiveOn = isKuxfOn(KUXF_ADAPTIVE_LAYOUT);
+  const grid = recoveryBalanceGrid({ width: props.windowWidth ?? win.width, fontScale: props.fontScale ?? win.fontScale, lang, enabled: adaptiveOn });
 
   const [dSubject, setDSubject] = useState("");
   const [dReason, setDReason] = useState<string>(DISPUTE_REASON_CODES[0]);
@@ -87,12 +94,12 @@ export function ProviderPayRecoveryContent(props: ProviderPayRecoveryContentProp
         {vm.gateMissing.map((k) => <T key={k} variant="caption" forceLatin>{k}</T>)}
       </Card>
 
-      <View style={{ gap: space[2] }} testID="provider-balance-cards">
+      <View testID="provider-balance-cards" style={grid.containerStyle ? { gap: space[2], ...grid.containerStyle } : { gap: space[2] }}>
         {vm.currencyCards.length === 0 ? <Card style={{ padding: space[3] }}><T variant="small" muted>{labels.emptyText}</T></Card> : null}
         {vm.currencyCards.map((b) => (
-          <Card key={b.currency} testID={`provider-bal-${b.currency}`} style={{ gap: space[1] }}>
+          <Card key={b.currency} testID={`provider-bal-${b.currency}`} style={grid.cardWidth !== null ? { gap: space[1], width: grid.cardWidth } : { gap: space[1] }}>
             <T variant="h2" forceLatin>{b.currency}</T>
-            {b.lines.map((line, i) => <T key={i} variant="body">{line}</T>)}
+            {b.lines.map((line, i) => <T key={i} variant="body" {...numberOfLinesProps("clinical-value", accessOn)}>{line}</T>)}
           </Card>
         ))}
       </View>
@@ -111,7 +118,7 @@ export function ProviderPayRecoveryContent(props: ProviderPayRecoveryContentProp
         <T variant="h2">{labels.holdsTitle}</T>
         <T variant="small" muted>{labels.holdsNote}</T>
         {vm.holdRows.length ? vm.holdRows.map((h) => (
-          <View key={h.id} style={{ gap: space[1] }} testID={`provider-hold-${h.id}`}>
+          <View key={h.id} style={{ gap: space[1] }} testID={`provider-hold-${h.id}`} {...(accessOn ? { accessible: true, accessibilityLabel: composeA11yLabel([h.header, h.lines[0], h.lines[2], h.lines[3]], lang) } : {})}>
             <T variant="body" forceLatin weight="semibold">{h.id}</T>
             {h.lines.map((line, i) => <T key={i} variant="small">{line}</T>)}
           </View>
@@ -123,7 +130,7 @@ export function ProviderPayRecoveryContent(props: ProviderPayRecoveryContentProp
         {vm.statements.length ? vm.statements.map((s) => (
           <View key={s.id} style={{ gap: space[1] }}>
             <T variant="small" forceLatin>{s.text}</T>
-            <Button small variant="secondary" title={vm.downloadLabel} disabled={busy} testID={`download-${s.id}`} onPress={() => void runAttempt(() => runDownloadAttempt(api, { statementId: s.id, providerRef: snap.providerRef }))} />
+            <Button small variant="secondary" title={vm.downloadLabel} disabled={busy} testID={`download-${s.id}`} {...(accessOn ? { accessibilityLabel: composeA11yLabel([vm.downloadLabel, s.text], lang) } : {})} onPress={() => void runAttempt(() => runDownloadAttempt(api, { statementId: s.id, providerRef: snap.providerRef }))} />
           </View>
         )) : <T variant="small" muted>{labels.emptyText}</T>}
       </Card>
@@ -137,7 +144,7 @@ export function ProviderPayRecoveryContent(props: ProviderPayRecoveryContentProp
             <Chip key={c} label={labels[disputeReasonLabelKey(c)]} selected={dReason === c} onPress={() => setDReason(c)} testID={`dispute-reason-${c}`} />
           ))}
         </Row>
-        <Button title={labels.submitDispute} disabled={busy} testID="submit-dispute" onPress={() => void runAttempt(() => runDisputeAttempt(api, { providerRef: snap.providerRef, country: snap.country, subjectRef: dSubject, reasonCode: dReason }))} />
+        <Button title={labels.submitDispute} disabled={busy} testID="submit-dispute" {...(accessOn ? { accessibilityLabel: composeA11yLabel([labels.submitDispute, labels.disputeTitle], lang) } : {})} onPress={() => void runAttempt(() => runDisputeAttempt(api, { providerRef: snap.providerRef, country: snap.country, subjectRef: dSubject, reasonCode: dReason }))} />
       </Card>
 
       <Card testID="provider-appeal-card" style={{ gap: space[2] }}>
@@ -149,7 +156,7 @@ export function ProviderPayRecoveryContent(props: ProviderPayRecoveryContentProp
             <Chip key={c} label={labels[appealReasonLabelKey(c)]} selected={aReason === c} onPress={() => setAReason(c)} testID={`appeal-reason-${c}`} />
           ))}
         </Row>
-        <Button title={labels.submitAppeal} disabled={busy} testID="submit-appeal" onPress={() => void runAttempt(() => runAppealAttempt(api, { providerRef: snap.providerRef, country: snap.country, subjectRef: aSubject, reasonCode: aReason }))} />
+        <Button title={labels.submitAppeal} disabled={busy} testID="submit-appeal" {...(accessOn ? { accessibilityLabel: composeA11yLabel([labels.submitAppeal, labels.appealTitle], lang) } : {})} onPress={() => void runAttempt(() => runAppealAttempt(api, { providerRef: snap.providerRef, country: snap.country, subjectRef: aSubject, reasonCode: aReason }))} />
       </Card>
 
       <Card testID="provider-thread-card" style={{ gap: space[2] }}>
