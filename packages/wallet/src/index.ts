@@ -25,3 +25,9 @@ export {
 } from "./lifecycle";
 export type { WalletRevokeReason, WalletRequestSpec, BuildRequestResult, PassUiStatus, PassStatusView, OperationResponseView } from "./lifecycle";
 export { WALLET_KEY_REVIEW_STATUS, walletStringReviewStatus } from "./messages";
+export {
+  WALLET_PROVIDER_FLAG_KEYS, DEFAULT_COUNTRY_WALLET_POLICY, createCountryWalletPolicy, resolveCountryWalletRoute, selectCountryWalletPorts,
+} from "./country-routing";
+export type {
+  CountryRegionStatus, CountryWalletPolicyEntry, CountryWalletPolicy, CountryRouteReason, CountryWalletRouteResult, ResolveCountryWalletRouteInput,
+} from "./country-routing";

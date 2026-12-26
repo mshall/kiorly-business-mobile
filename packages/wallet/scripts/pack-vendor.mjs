@@ -58,6 +58,13 @@ try {
     const cfg = { isEnabled: true, now: () => now, ports: { platform: () => "web", add: async () => "added" } };
     w.addPass(cfg, { kind: "queue_ticket", opaqueRef: ref, expiresAt: now + 1000 }).then((r) => { assert.deepStrictEqual(r, { status: "unsupported", reason: "PLATFORM", fallback: "in_app_code" }); });
     for (const l of w.WALLET_LOCALES) for (const k of w.WALLET_MESSAGE_KEYS) assert.ok(w.walletString(l, k).length > 3);
+    const rEg = w.resolveCountryWalletRoute({ country: "EG", platform: "ios", templateId: "queue_ticket", adapters: { apple_wallet: { platform: () => "ios", add: async () => "added" } } });
+    assert.strictEqual(rEg.canAttemptNative, false); assert.strictEqual(rEg.reason, "REGION_UNVERIFIED"); assert.strictEqual(rEg.fallback, "in_app_code");
+    assert.strictEqual(w.selectCountryWalletPorts({ apple_wallet: { platform: () => "ios", add: async () => "added" } }, rEg), null);
+    const vp = w.createCountryWalletPolicy([{ country: "EG", allowedProviders: ["apple_wallet"], regionStatus: "VERIFIED", evidenceRef: "MATRIX:smoke-eg" }]);
+    const rOk = w.resolveCountryWalletRoute({ country: "EG", platform: "ios", templateId: "queue_ticket", policy: vp, adapters: { apple_wallet: { platform: () => "ios", add: async () => "added" } } });
+    assert.strictEqual(rOk.canAttemptNative, true);
+    assert.throws(() => w.createCountryWalletPolicy([{ country: "EG", allowedProviders: ["apple_wallet"], regionStatus: "VERIFIED" }]), /COUNTRY_POLICY_EVIDENCE_REQUIRED/);
   `);
   sh(process.execPath, [join(proj, "smoke.cjs")], proj);
   for (const rel of ["dist/esm/index.js", "dist/types/index.d.ts"]) if (!existsSync(join(proj, "node_modules/@kiorly/wallet", rel))) { console.error("missing after install", rel); process.exit(1); }

@@ -1,4 +1,4 @@
-# `@kiorly/wallet` 0.2.1 (supersedes 0.2.0; see CHANGELOG 0.2.1 revoke rule)
+# `@kiorly/wallet` 0.3.0 (supersedes 0.2.1; adds country route policy, see CHANGELOG 0.3.0 and 0.2.1 revoke rule)
 
 Pure TypeScript client helpers for KUXF wallet passes (CAP-17, unit WN-04). Zero runtime dependencies, no native module import, no signing, no keys or certificates. Server-side issuance and signing live in the platform issuance module; native wallet SDK calls live in separate native adapter packages.
 
@@ -18,3 +18,11 @@ All templates and matrix cells here are **FIXTURE_TESTED** pure logic only. No p
 
 ## 0.2.1 correction
 When `kuxf.wallet` is OFF, revocation request building (`buildRevokeRequest`) still succeeds for valid input so consent withdrawal or staff revocation is never blocked. Issuance (`addPass`) and updates (`buildUpdateRequest`) stay blocked with `in_app_code` fallback. Packaged as `vendor/kiorly-wallet-0.2.1.tgz` (0.1.0 and 0.2.0 tarballs remain in `vendor/`).
+
+## Country route policy (`0.3.0`)
+
+`resolveCountryWalletRoute` combines platform integrity (`providerFor`: `ios` -> `apple_wallet`, `android` -> `google_wallet`, `huawei` -> `huawei_wallet`, `web`/`unknown` unsupported), template check, master `kuxf.wallet` and per-provider flags (`WALLET_PROVIDER_FLAG_KEYS`), capability matrix lookup and an injectable `CountryWalletPolicy` over the caller's replaceable `adapters` registry (`WalletPorts` by provider). Default policy lists `EG`, `SA`, `AE` as `UNVERIFIED`; unknown countries and non-verified regions return `canAttemptNative: false` with `fallback: "in_app_code"`. Marking a country `VERIFIED` in policy requires an `evidenceRef` code — route readiness is never `DEVICE_VERIFIED` support and never replaces `addPass` policy/probe checks.
+
+## Rollback / status
+
+Server-side adapter selection (`WalletIssuanceService`) is already replaceable and country-gated through `describe().regions` (empty until verified), so this helper is for the pure client route layer only. Fixture-tested only; no issuer account or certificate is configured and all passes keep `in_app_code` fallback.
