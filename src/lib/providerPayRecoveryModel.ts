@@ -1,4 +1,5 @@
 import type { ProviderPayLabels } from "./providerPayLabels";
+import { dirtyFieldNames } from "../../packages/smart-forms/src/dirty";
 
 /** RN-safe pure view-model of provider finance/recovery (no React, no react-native, no DOM imports). */
 
@@ -224,3 +225,29 @@ export function buildProviderPayViewModel(input: { readonly snapshot: ProviderFi
     threadLines: Object.freeze(s.messages.map((m) => `${m.author === "PROVIDER" ? l.authorProvider : l.authorOps} — ${l[m.bodyKey]}`)),
   });
 }
+
+export interface SmartFormFieldState {
+  readonly dirtyFields: readonly string[];
+  readonly isDirty: boolean;
+  readonly subjectErrorKey: LabelKey | null;
+  readonly reasonErrorKey: LabelKey | null;
+  readonly hasError: boolean;
+}
+
+/** In-memory field/draft state via smart-forms dirtyFieldNames; delegates validation to existing validateReasonedDraft unchanged. Never persists or logs. */
+export function smartFormFieldState(draft: ReasonedDraftInput, baseline: { readonly subjectRef: string; readonly reasonCode: string }, kind: "dispute" | "appeal"): SmartFormFieldState {
+  const baseValues = { subjectRef: baseline.subjectRef, reasonCode: baseline.reasonCode };
+  const curValues = { subjectRef: draft.subjectRef, reasonCode: draft.reasonCode };
+  const dirty = dirtyFieldNames(baseValues, curValues);
+  const v = validateReasonedDraft(draft, kind === "appeal" ? APPEAL_REASON_CODES : DISPUTE_REASON_CODES);
+  const subjectErrorKey: LabelKey | null = v.ok || v.errorLabelKey !== "errorRef" ? null : "errorRef";
+  const reasonErrorKey: LabelKey | null = v.ok || v.errorLabelKey !== "errorReason" ? null : "errorReason";
+  return Object.freeze({
+    dirtyFields: Object.freeze([...dirty]),
+    isDirty: dirty.length > 0,
+    subjectErrorKey,
+    reasonErrorKey,
+    hasError: !v.ok,
+  });
+}
+

@@ -6,6 +6,7 @@
 import { isBarcodeEnabled } from "@kiorly/barcode/flag";
 import { isAccessibilityEnabled } from "../../packages/accessibility/src/flag/flag";
 import { isAdaptiveLayoutEnabled } from "../../packages/adaptive-layout/src/flag/flag";
+import { isSmartFormsEnabled } from "../../packages/smart-forms/src/flag";
 
 export const KUXF_DEEP_LINKS = "kuxf.deep_links" as const;
 export const KUXF_BARCODE = "kuxf.barcode" as const;
@@ -15,8 +16,9 @@ export const KUXF_NFC = "kuxf.nfc" as const;
 export const PAY_PROVIDER_VIEWS = "pay.provider_balance_views_v1" as const;
 export const KUXF_ACCESSIBILITY = "kuxf.accessibility" as const;
 export const KUXF_ADAPTIVE_LAYOUT = "kuxf.adaptive_layout" as const;
-export type KuxfKey = typeof KUXF_DEEP_LINKS | typeof KUXF_BARCODE | typeof KUXF_OFFLINE | typeof KUXF_WALLET | typeof KUXF_NFC | typeof PAY_PROVIDER_VIEWS | typeof KUXF_ACCESSIBILITY | typeof KUXF_ADAPTIVE_LAYOUT;
-const KEYS: readonly KuxfKey[] = [KUXF_DEEP_LINKS, KUXF_BARCODE, KUXF_OFFLINE, KUXF_WALLET, KUXF_NFC, PAY_PROVIDER_VIEWS, KUXF_ACCESSIBILITY, KUXF_ADAPTIVE_LAYOUT];
+export const KUXF_SMART_FORMS = "kuxf.smart_forms" as const;
+export type KuxfKey = typeof KUXF_DEEP_LINKS | typeof KUXF_BARCODE | typeof KUXF_OFFLINE | typeof KUXF_WALLET | typeof KUXF_NFC | typeof PAY_PROVIDER_VIEWS | typeof KUXF_ACCESSIBILITY | typeof KUXF_ADAPTIVE_LAYOUT | typeof KUXF_SMART_FORMS;
+const KEYS: readonly KuxfKey[] = [KUXF_DEEP_LINKS, KUXF_BARCODE, KUXF_OFFLINE, KUXF_WALLET, KUXF_NFC, PAY_PROVIDER_VIEWS, KUXF_ACCESSIBILITY, KUXF_ADAPTIVE_LAYOUT, KUXF_SMART_FORMS];
 
 let off: ReadonlySet<string> = new Set();
 
@@ -32,4 +34,5 @@ export const isKuxfOn = (key: KuxfKey): boolean => !off.has(key);
 export const isBarcodeOn = (): boolean => isBarcodeEnabled({ [KUXF_BARCODE]: !off.has(KUXF_BARCODE) });
 export const isAccessibilityOn = (): boolean => isAccessibilityEnabled(isKuxfOn(KUXF_ACCESSIBILITY));
 export const isAdaptiveLayoutOn = (): boolean => isAdaptiveLayoutEnabled(isKuxfOn(KUXF_ADAPTIVE_LAYOUT));
+export const isSmartFormsOn = (): boolean => isSmartFormsEnabled(isKuxfOn(KUXF_SMART_FORMS));
 export const resetKuxfFlagsForTests = (): void => { off = new Set(); };
